@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23004B3B'/%3E%3Cpath d='M 14 38 L 14 22 Q 14 14 23 14 L 82 14 L 68 28 L 26 28 L 14 38 Z' fill='%2350C878'/%3E%3Cpath d='M 18 86 L 32 76 L 74 76 L 86 64 L 86 76 Q 86 86 76 86 L 18 86 Z' fill='%2350C878'/%3E%3Cpath d='M 10 90 L 10 74 L 56 28 L 72 28 L 10 90 Z' fill='%23FF7A1A'/%3E%3Cpath d='M 88 14 L 88 32 L 44 76 L 28 76 L 88 14 Z' fill='%23FF9E22'/%3E%3C/svg%3E" />
 
   <!-- Supabase JS v2 SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -73,7 +73,6 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Full-width dark green hero with subtle geometric dot pattern */
     .hero-bg {
       background-color: #083D2E;
       background-image:
@@ -83,10 +82,10 @@
         linear-gradient(155deg, #04291E 0%, #083D2E 45%, #004B3B 100%);
       background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
     }
-    #appViewport > * { animation: fadeUp .35s ease both; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    .card-pop { transition: transform .25s ease, box-shadow .25s ease; box-shadow: 0 1px 2px rgba(15,31,28,.04); }
-    .card-pop:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -18px rgba(0,75,59,.28); }
+    #appViewport > * { animation: fadeUp .25s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .card-pop { transition: transform .2s ease, box-shadow .2s ease; box-shadow: 0 1px 2px rgba(15,31,28,.04); }
+    .card-pop:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -18px rgba(0,75,59,.28); }
     .card-pop:active { transform: scale(.98); }
     .skel { background: linear-gradient(90deg,#eef2f1 25%,#f8faf9 50%,#eef2f1 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
     @keyframes shimmer { to { background-position: -200% 0; } }
@@ -99,9 +98,7 @@
 </head>
 <body class="min-h-screen flex flex-col bg-white text-gray-900 selection:bg-zetma-orange selection:text-white">
 
-  <!-- ===================================================================== -->
-  <!-- REUSABLE ZETMA LOGO SVG (Bold Z with Orange Diagonal Stripes)          -->
-  <!-- ===================================================================== -->
+  <!-- REUSABLE ZETMA LOGO SVG -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <defs>
       <symbol id="zetma-logo-mark" viewBox="0 0 100 100">
@@ -114,15 +111,10 @@
     </defs>
   </svg>
 
-  <!-- ===================================================================== -->
-  <!-- SHARED TOP NAVIGATION BAR (White, 2 Rows)                             -->
-  <!-- ===================================================================== -->
+  <!-- SHARED TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-white border-b border-gray-200">
-    <!-- Row 1: Logo on left, Switch + Language + Auth/Account on right -->
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14">
       <div class="flex items-center justify-between h-16 gap-3">
-
-        <!-- 1. Brand Logo -->
         <a href="#/" class="flex items-center gap-2.5 shrink-0 group">
           <svg class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-sm group-hover:scale-105 transition-transform" aria-label="Zetma Logo">
             <use href="#zetma-logo-mark" />
@@ -133,28 +125,16 @@
           </div>
         </a>
 
-        <!-- 2. Right Side: Gigs/Rentals Switch + EN Language + Sign in / Join OR Logged-in Actions -->
         <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-
-          <!-- Gigs | Rentals Switch -->
           <div class="inline-flex items-center p-1 rounded-full bg-gray-100 border border-gray-200 shrink-0" role="tablist" aria-label="Marketplace Mode">
-            <a
-              href="#/gigs"
-              id="navSwitchGigs"
-              class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold transition"
-            >
+            <a href="#/gigs" id="navSwitchGigs" class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold transition">
               <span data-i18n="nav_gigs">Gigs</span>
             </a>
-            <a
-              href="#/rentals"
-              id="navSwitchRentals"
-              class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold transition"
-            >
+            <a href="#/rentals" id="navSwitchRentals" class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold transition">
               <span data-i18n="nav_rentals">Rentals</span>
             </a>
           </div>
 
-          <!-- EN Language Button -->
           <div class="relative" id="langMenuContainer">
             <button type="button" onclick="toggleLangMenu(event)" class="flex items-center gap-1.5 px-2.5 py-2 rounded-full hover:bg-gray-100 text-zetma-primary transition cursor-pointer" aria-label="Language" title="Language">
               <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
@@ -163,66 +143,37 @@
             <div id="langDropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white border border-gray-200 shadow-xl py-2 z-50 text-sm"></div>
           </div>
 
-          <!-- Signed-Out Actions: "Sign in" text link + dark green "Join" button -->
           <div id="headerAuthLinks" class="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onclick="switchAuthMode('signin'); openAuthDrawer();"
-              class="px-2 py-1.5 text-xs sm:text-sm font-display font-bold text-gray-700 hover:text-zetma-primary transition cursor-pointer"
-            >
+            <button type="button" onclick="switchAuthMode('signin'); openAuthDrawer();" class="px-2 py-1.5 text-xs sm:text-sm font-display font-bold text-gray-700 hover:text-zetma-primary transition cursor-pointer">
               Sign in
             </button>
-            <button
-              type="button"
-              onclick="switchAuthMode('signup'); openAuthDrawer();"
-              class="px-4 py-2 rounded-lg bg-zetma-primary hover:bg-zetma-deep text-white font-display font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer"
-            >
+            <button type="button" onclick="switchAuthMode('signup'); openAuthDrawer();" class="px-4 py-2 rounded-lg bg-zetma-primary hover:bg-zetma-deep text-white font-display font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
               Join
             </button>
           </div>
 
-          <!-- Signed-In Actions: Settings + Chat Notification Dot + Quick Post (+) + Profile Circle -->
           <div id="headerLoggedInActions" class="hidden flex items-center gap-1 sm:gap-1.5">
             <a href="#/settings" class="p-2 rounded-full hover:bg-gray-100 text-zetma-primary transition" aria-label="Settings" title="Settings">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
             </a>
 
-            <!-- Chat / Notifications with Orange Unread Dot -->
-            <a
-              href="#/messages"
-              class="relative p-2 rounded-full hover:bg-gray-100 text-zetma-primary transition"
-              title="Messages &amp; Notifications"
-              aria-label="Messages &amp; Notifications"
-            >
+            <a href="#/messages" class="relative p-2 rounded-full hover:bg-gray-100 text-zetma-primary transition" title="Messages &amp; Notifications" aria-label="Messages &amp; Notifications">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
               </svg>
-              <span
-                id="navUnreadBadge"
-                class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-zetma-orange text-white text-[10px] font-bold flex items-center justify-center shadow"
-              >0</span>
+              <span id="navUnreadBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-zetma-orange text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
             </a>
 
-            <!-- Quick post (+) -->
             <button type="button" onclick="openPostModal(location.hash.startsWith('#/rental') ? 'rental' : 'gig')" class="hidden sm:flex w-8 h-8 rounded-full bg-zetma-orange hover:bg-zetma-orangeHover text-white text-lg leading-none font-bold items-center justify-center cursor-pointer" title="Post" aria-label="Post">+</button>
 
-            <!-- Profile Circle Dropdown Menu -->
             <div class="relative" id="avatarMenuContainer">
-              <button
-                type="button"
-                onclick="toggleAvatarMenu(event)"
-                class="flex items-center gap-1.5 p-0.5 pr-2 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 transition cursor-pointer"
-                aria-haspopup="true"
-              >
-                <div id="navAvatarCircle" class="w-8 h-8 rounded-full bg-zetma-primary text-white font-display font-bold text-xs flex items-center justify-center overflow-hidden">
-                  Z
-                </div>
+              <button type="button" onclick="toggleAvatarMenu(event)" class="flex items-center gap-1.5 p-0.5 pr-2 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 transition cursor-pointer" aria-haspopup="true">
+                <div id="navAvatarCircle" class="w-8 h-8 rounded-full bg-zetma-primary text-white font-display font-bold text-xs flex items-center justify-center overflow-hidden">Z</div>
                 <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                 </svg>
               </button>
 
-              <!-- Dropdown Card -->
               <div id="avatarDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white border border-gray-200 shadow-xl py-2 z-50 text-sm">
                 <div class="px-4 py-2">
                   <div id="dropdownUserName" class="font-display font-bold text-gray-900 truncate">Guest</div>
@@ -250,12 +201,11 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>
 
-    <!-- Row 2: Category Links (Desktop bar + Mobile horizontally scrollable strip) -->
+    <!-- Row 2: Category Links -->
     <div class="border-t border-gray-100 bg-white">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14">
         <nav aria-label="Gig categories" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar py-2.5 text-xs sm:text-sm font-medium text-gray-600">
@@ -277,14 +227,10 @@
     <button onclick="document.getElementById('globalToast').classList.add('hidden')" class="text-emerald-200 hover:text-white font-bold cursor-pointer">✕</button>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN ROUTER VIEWPORT                                                  -->
-  <!-- ===================================================================== -->
+  <!-- MAIN ROUTER VIEWPORT -->
   <main id="appViewport" class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-6 sm:py-8"></main>
 
-  <!-- ===================================================================== -->
-  <!-- SLIDE-OVER AUTHENTICATION DRAWER (Preserves Exact Supabase Auth)      -->
-  <!-- ===================================================================== -->
+  <!-- AUTHENTICATION DRAWER -->
   <div id="authDrawer" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-200 relative">
       <button onclick="closeAuthDrawer()" class="absolute top-4 right-4 p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-bold cursor-pointer">✕</button>
@@ -295,7 +241,6 @@
         <p class="text-xs text-gray-500">Sign in or create an account to post, book, and message</p>
       </div>
 
-      <!-- Auth Error Box -->
       <div id="authErrorBox" class="hidden mb-4 p-3.5 rounded-2xl bg-red-50 border border-red-300 text-red-700 text-xs">
         <div class="font-bold flex items-center justify-between mb-1">
           <span>Unable to complete request</span>
@@ -304,7 +249,6 @@
         <p id="authErrorMessage" class="break-words"></p>
       </div>
 
-      <!-- Auth Success Box -->
       <div id="authSuccessBox" class="hidden mb-4 p-3.5 rounded-2xl bg-zetma-mint border border-zetma-emerald text-zetma-primary text-xs">
         <div class="font-bold flex items-center justify-between mb-1">
           <span>Account Notice</span>
@@ -313,7 +257,6 @@
         <p id="authSuccessMessage" class="break-words"></p>
       </div>
 
-      <!-- Password Recovery Panel -->
       <div id="recoveryPanel" class="hidden space-y-4">
         <div class="text-center">
           <h3 class="font-display font-bold text-base text-gray-900">Set a new password</h3>
@@ -337,7 +280,6 @@
         </form>
       </div>
 
-      <!-- Standard Sign In / Sign Up Panel -->
       <div id="signedOutPanel" class="space-y-4">
         <div id="authModeTabs" class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-gray-100">
           <button type="button" id="tabBtn-signin" onclick="switchAuthMode('signin')" class="py-2 rounded-xl text-xs font-bold transition bg-zetma-primary text-white shadow cursor-pointer">
@@ -348,11 +290,7 @@
           </button>
         </div>
 
-        <button
-          type="button"
-          onclick="handleGoogleSignIn()"
-          class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 font-display font-semibold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition cursor-pointer"
-        >
+        <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 font-display font-semibold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
             <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
@@ -396,9 +334,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- POST GIG / POST RENTAL MODAL                                          -->
-  <!-- ===================================================================== -->
+  <!-- POST / EDIT GIG OR RENTAL MODAL -->
   <div id="postModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-xl w-full border border-gray-200 shadow-2xl overflow-hidden my-8">
       <div class="px-6 py-4 bg-zetma-primary text-white flex items-center justify-between">
@@ -421,29 +357,29 @@
     <a href="#/profile" class="flex flex-col items-center gap-0.5 py-2 hover:text-zetma-primary"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Profile</a>
   </nav>
 
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & SUPABASE INTEGRATION                              -->
-  <!-- ===================================================================== -->
   <script>
-    // 1. Preserve Password Recovery Hash Detection Before Supabase Parses Hash
     let isRecoveryFlow = /[#&?]type=recovery/.test(window.location.hash);
+    const SUPABASE_URL = "https://xzbbxchxabizwautkhab.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_uTKseCd5YthVip8sbOREbA_5YO3LTCC";
+    const LISTINGS_CACHE_KEY = 'zetma_listings_cache_v1';
 
-    // 2. Preserve Existing Supabase Client & Connection
-    const sb = window.supabase.createClient(
-      "https://xzbbxchxabizwautkhab.supabase.co",
-      "sb_publishable_uTKseCd5YthVip8sbOREbA_5YO3LTCC",
-      { auth: { autoRefreshToken: true } }
-    );
+    let sb = null;
+    function getSupabaseClient() {
+      if (sb) return sb;
+      if (!window.supabase?.createClient) return null;
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { autoRefreshToken: true }
+      });
+      return sb;
+    }
 
-    // Columns with automatic fallback if optional columns haven't been added yet
     const EXTENDED_LISTING_COLUMNS =
       "id, owner_id, title, description, price, price_unit, landmark, category, type, bedrooms, photos, packages, amenities, available_from, available_to, access_code, created_at, profiles(id, full_name, is_verified, avatar_url)";
     const PUBLIC_LISTING_COLUMNS_WITH_PROFILE =
-      "id, title, description, price, price_unit, landmark, category, type, bedrooms, photos, profiles(full_name, is_verified)";
+      "id, owner_id, title, description, price, price_unit, landmark, category, type, bedrooms, photos, profiles(full_name, is_verified)";
     const PUBLIC_LISTING_COLUMNS_FALLBACK =
-      "id, title, description, price, price_unit, landmark, category, type, bedrooms, photos";
+      "id, owner_id, title, description, price, price_unit, landmark, category, type, bedrooms, photos";
 
-    // App State
     let authMode = 'signin';
     let currentSession = null;
     let myProfile = null;
@@ -453,7 +389,6 @@
     let readMessageIds = JSON.parse(localStorage.getItem('zetma_read_msgs') || '[]');
     let unreadTotal = 0;
 
-    // User Settings State (persisted locally + synced)
     let userSettings = JSON.parse(localStorage.getItem('zetma_settings') || JSON.stringify({
       lang: 'en',
       lowData: false,
@@ -462,19 +397,34 @@
       notifyBookings: true
     }));
 
-    // Browse Filter States
+    // Hydrate cached listings immediately for instant first paint
+    try {
+      const cached = JSON.parse(localStorage.getItem(LISTINGS_CACHE_KEY) || 'null');
+      if (cached?.listings && Array.isArray(cached.listings)) {
+        liveListings = cached.listings;
+        ratingsByListing = cached.ratings || {};
+      }
+    } catch (_) {}
+
     let gigBrowseState = { search: '', category: 'All', sort: 'best', verified: false, min: '', max: '', open: false, heroTab: 'quick' };
-    // Re-render a view without the typing box losing focus (the old bug: innerHTML wiped the input on every keystroke)
-    function rerenderKeepFocus(fn) {
-      const a = document.activeElement, id = a && a.id;
-      const st = a && a.selectionStart, en = a && a.selectionEnd;
-      fn();
-      if (!id) return;
-      const n = document.getElementById(id);
-      if (!n) return;
-      n.focus();
-      try { n.setSelectionRange(st, en); } catch (_) {}
+    let _filterRenderTimer = null;
+
+    function rerenderKeepFocus(fn, immediate = false) {
+      clearTimeout(_filterRenderTimer);
+      const run = () => {
+        const a = document.activeElement, id = a && a.id;
+        const st = a && a.selectionStart, en = a && a.selectionEnd;
+        fn();
+        if (!id) return;
+        const n = document.getElementById(id);
+        if (!n) return;
+        n.focus();
+        try { n.setSelectionRange(st, en); } catch (_) {}
+      };
+      if (immediate) run();
+      else _filterRenderTimer = setTimeout(run, 120);
     }
+
     function setGigSort(v) { gigBrowseState.sort = v; renderGigsBrowseView(); }
     function toggleGigSort() { gigBrowseState.open = !gigBrowseState.open; renderGigsBrowseView(); }
     function resetGigFilters() { Object.assign(gigBrowseState, { sort: 'best', verified: false, min: '', max: '' }); renderGigsBrowseView(); }
@@ -504,225 +454,182 @@
     }
     function submitHeroGigSearch(event) {
       event.preventDefault();
+      clearTimeout(_filterRenderTimer);
       const val = document.getElementById('gigHeroSearch')?.value?.trim() || '';
       gigBrowseState.search = val;
       renderGigsBrowseView();
       setTimeout(() => document.getElementById('gigsGridSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     }
+
     let rentalBrowseState = {
-  area: '',
-  stayType: 'all', // 'all' | 'night' | 'month'
-  maxPrice: '',
-  bedrooms: 'any', // 'any' | '1' | '2' | '3' | '4'
-  openMenu: null   // 'stay' | 'beds' | 'budget' | null
-};
+      area: '',
+      stayType: 'all',
+      maxPrice: '',
+      bedrooms: 'any',
+      openMenu: null
+    };
 
-const RENTAL_STAY_OPTIONS = [
-  {
-    value: 'all',
-    title: 'Any stay length',
-    shortLabel: 'Any stay',
-    shortSub: 'Nightly or monthly',
-    subtitle: 'Browse both short-term guest houses & monthly homes',
-    badge: '',
-    icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>`
-  },
-  {
-    value: 'night',
-    title: 'Short-term stay (Per night)',
-    shortLabel: 'Per night',
-    shortSub: 'Short-term stays',
-    subtitle: 'Furnished guest houses, B&Bs & daily stays',
-    badge: 'Popular for visitors',
-    icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`
-  },
-  {
-    value: 'month',
-    title: 'Long-term lease (Per month)',
-    shortLabel: 'Per month',
-    shortSub: 'Long-term leases',
-    subtitle: 'Residential apartments, condos & family homes',
-    badge: 'Long-term',
-    icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>`
-  }
-];
+    const RENTAL_STAY_OPTIONS = [
+      {
+        value: 'all',
+        title: 'Any stay length',
+        shortLabel: 'Any stay',
+        shortSub: 'Nightly or monthly',
+        subtitle: 'Browse both short-term guest houses & monthly homes',
+        badge: '',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>`
+      },
+      {
+        value: 'night',
+        title: 'Short-term stay (Per night)',
+        shortLabel: 'Per night',
+        shortSub: 'Short-term stays',
+        subtitle: 'Furnished guest houses, B&Bs & daily stays',
+        badge: 'Popular for visitors',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`
+      },
+      {
+        value: 'month',
+        title: 'Long-term lease (Per month)',
+        shortLabel: 'Per month',
+        shortSub: 'Long-term leases',
+        subtitle: 'Residential apartments, condos & family homes',
+        badge: 'Long-term',
+        icon: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>`
+      }
+    ];
 
-const RENTAL_BED_OPTIONS = [
-  { value: 'any', pill: 'Any', title: 'Any bedroom count', desc: 'Studios, apartments & houses of any size' },
-  { value: '1', pill: '1+', title: '1+ bedroom', desc: 'Solo travellers & couples' },
-  { value: '2', pill: '2+', title: '2+ bedrooms', desc: 'Small families or friends sharing' },
-  { value: '3', pill: '3+', title: '3+ bedrooms', desc: 'Families & larger groups' },
-  { value: '4', pill: '4+', title: '4+ bedrooms', desc: 'Big family homes & villas' }
-];
+    const RENTAL_BED_OPTIONS = [
+      { value: 'any', pill: 'Any', title: 'Any bedroom count', desc: 'Studios, apartments & houses of any size' },
+      { value: '1', pill: '1+', title: '1+ bedroom', desc: 'Solo travellers & couples' },
+      { value: '2', pill: '2+', title: '2+ bedrooms', desc: 'Small families or friends sharing' },
+      { value: '3', pill: '3+', title: '3+ bedrooms', desc: 'Families & larger groups' },
+      { value: '4', pill: '4+', title: '4+ bedrooms', desc: 'Big family homes & villas' }
+    ];
 
-const RENTAL_BUDGET_CHIPS = [
-  { value: '1500', label: 'ETB 1,500' },
-  { value: '3000', label: 'ETB 3,000' },
-  { value: '5000', label: 'ETB 5,000' },
-  { value: '10000', label: 'ETB 10,000' },
-  { value: '25000', label: 'ETB 25,000' },
-  { value: '50000', label: 'ETB 50,000' }
-];
+    const RENTAL_BUDGET_CHIPS = [
+      { value: '1500', label: 'ETB 1,500' },
+      { value: '3000', label: 'ETB 3,000' },
+      { value: '5000', label: 'ETB 5,000' },
+      { value: '10000', label: 'ETB 10,000' },
+      { value: '25000', label: 'ETB 25,000' },
+      { value: '50000', label: 'ETB 50,000' }
+    ];
 
-const POST_GIG_CATEGORIES = [
-  { value: 'Design & Creative', desc: 'Logos, branding, illustration',
-    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6"/></svg>` },
-  { value: 'Development & Tech', desc: 'Websites, apps, IT support',
-    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>` },
-  { value: 'Writing & Translation', desc: 'Copywriting, Amharic/English translation',
-    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>` },
-  { value: 'Photo & Video', desc: 'Shoots, editing, event coverage',
-    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>` },
-  { value: 'Home & Repairs', desc: 'Plumbing, electrical, cleaning',
-    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>` },
-  { value: 'Tutoring & Lessons', desc: 'School subjects, languages, music',
-    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></svg>` }
-];
+    const POST_GIG_CATEGORIES = [
+      { value: 'Design & Creative', desc: 'Logos, branding, illustration',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6"/></svg>` },
+      { value: 'Development & Tech', desc: 'Websites, apps, IT support',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>` },
+      { value: 'Writing & Translation', desc: 'Copywriting, Amharic/English translation',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>` },
+      { value: 'Photo & Video', desc: 'Shoots, editing, event coverage',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>` },
+      { value: 'Home & Repairs', desc: 'Plumbing, electrical, cleaning',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>` },
+      { value: 'Tutoring & Lessons', desc: 'School subjects, languages, music',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5"/></svg>` }
+    ];
 
-// ---------------------------------------------------------------------
-// RENTAL FILTER HELPERS
-// ---------------------------------------------------------------------
-function toggleRentalMenu(name, event) {
-  if (event) event.stopPropagation();
-  rentalBrowseState.openMenu = rentalBrowseState.openMenu === name ? null : name;
-  renderRentalsBrowseView();
-}
-
-function selectRentalStay(value, event) {
-  if (event) event.stopPropagation();
-  rentalBrowseState.stayType = value;
-  rentalBrowseState.openMenu = null;
-  renderRentalsBrowseView();
-}
-
-function selectRentalBedrooms(value, event) {
-  if (event) event.stopPropagation();
-  rentalBrowseState.bedrooms = value;
-  rentalBrowseState.openMenu = null;
-  renderRentalsBrowseView();
-}
-
-function selectRentalBudgetChip(value, event) {
-  if (event) event.stopPropagation();
-  rentalBrowseState.maxPrice = value;
-  renderRentalsBrowseView();
-}
-
-function resetRentalFilters(event) {
-  if (event) event.stopPropagation();
-  rentalBrowseState = { area: '', stayType: 'all', maxPrice: '', bedrooms: 'any', openMenu: null };
-  renderRentalsBrowseView();
-}
-
-// Close any open popover when clicking elsewhere
-document.addEventListener('click', (e) => {
-  if (rentalBrowseState.openMenu && !e.target.closest('[data-rental-popover]')) {
-    rentalBrowseState.openMenu = null;
-    if (typeof renderRentalsBrowseView === 'function' && document.getElementById('rentalArea')) {
+    function toggleRentalMenu(name, event) {
+      if (event) event.stopPropagation();
+      rentalBrowseState.openMenu = rentalBrowseState.openMenu === name ? null : name;
       renderRentalsBrowseView();
     }
-  }
-});
-
-// ---------------------------------------------------------------------
-// POST FORM HELPERS
-// ---------------------------------------------------------------------
-function togglePostCategoryMenu(event) {
-  if (event) event.stopPropagation();
-  const pop = document.getElementById('postCategoryPopover');
-  const chev = document.getElementById('postCategoryChevron');
-  if (!pop) return;
-  const nowHidden = pop.classList.toggle('hidden');
-  if (chev) chev.classList.toggle('rotate-180', !nowHidden);
-}
-
-function selectPostCategory(value, event) {
-  if (event) event.stopPropagation();
-  const cat = POST_GIG_CATEGORIES.find(c => c.value === value);
-  if (!cat) return;
-  document.getElementById('postCategoryInput').value = cat.value;
-  document.getElementById('postCategoryIcon').innerHTML = cat.icon;
-  document.getElementById('postCategoryLabel').textContent = cat.value;
-  document.getElementById('postCategoryDesc').textContent = cat.desc;
-
-  document.querySelectorAll('[data-post-cat-option]').forEach(btn => {
-    const active = btn.getAttribute('data-post-cat-option') === value;
-    btn.classList.toggle('bg-[#E6F7EF]/70', active);
-    btn.classList.toggle('border-[#004B3B]/30', active);
-    btn.classList.toggle('text-[#004B3B]', active);
-    btn.classList.toggle('border-transparent', !active);
-    btn.classList.toggle('text-gray-800', !active);
-    const check = btn.querySelector('[data-cat-check]');
-    if (check) check.classList.toggle('hidden', !active);
-  });
-  togglePostCategoryMenu();
-}
-
-function selectPostPriceUnit(unit, event) {
-  if (event) event.stopPropagation();
-  document.getElementById('postPriceUnitInput').value = unit;
-  document.querySelectorAll('[data-price-unit-card]').forEach(card => {
-    const active = card.getAttribute('data-price-unit-card') === unit;
-    card.classList.toggle('bg-[#E6F7EF]/70', active);
-    card.classList.toggle('border-[#004B3B]', active);
-    card.classList.toggle('text-[#004B3B]', active);
-    card.classList.toggle('bg-gray-50/70', !active);
-    card.classList.toggle('border-gray-200', !active);
-    card.classList.toggle('text-gray-700', !active);
-    const check = card.querySelector('[data-unit-check]');
-    if (check) {
-      check.classList.toggle('bg-[#004B3B]', active);
-      check.classList.toggle('text-white', active);
-      check.classList.toggle('border', !active);
-      check.classList.toggle('border-gray-300', !active);
-      check.classList.toggle('bg-white', !active);
-      check.classList.toggle('text-transparent', !active);
+    function selectRentalStay(value, event) {
+      if (event) event.stopPropagation();
+      rentalBrowseState.stayType = value;
+      rentalBrowseState.openMenu = null;
+      renderRentalsBrowseView();
     }
-  });
-}
+    function selectRentalBedrooms(value, event) {
+      if (event) event.stopPropagation();
+      rentalBrowseState.bedrooms = value;
+      rentalBrowseState.openMenu = null;
+      renderRentalsBrowseView();
+    }
+    function selectRentalBudgetChip(value, event) {
+      if (event) event.stopPropagation();
+      rentalBrowseState.maxPrice = value;
+      renderRentalsBrowseView();
+    }
+    function resetRentalFilters(event) {
+      if (event) event.stopPropagation();
+      rentalBrowseState = { area: '', stayType: 'all', maxPrice: '', bedrooms: 'any', openMenu: null };
+      renderRentalsBrowseView();
+    }
 
-    // Lightweight Translations (English, Amharic, Afaan Oromoo, Tigrinya)
-    const I18N = {
-      en: {
-        nav_gigs: 'Gigs',
-        nav_rentals: 'Rentals',
-        menu_profile: 'My profile',
-        menu_messages: 'Messages',
-        menu_settings: 'Settings',
-        menu_signout: 'Sign out',
-        menu_signin: 'Sign in / Sign up',
-        starting_at: 'Starting at ETB'
-      },
-      am: {
-        nav_gigs: 'ጊግስ (ስራዎች)',
-        nav_rentals: 'ኪራዮች',
-        menu_profile: 'የእኔ ፕሮፋይል',
-        menu_messages: 'መልእክቶች',
-        menu_settings: 'ቅንብሮች',
-        menu_signout: 'ውጣ',
-        menu_signin: 'ግባ / ተመዝገብ',
-        starting_at: 'መነሻ ዋጋ ETB'
-      },
-      om: {
-        nav_gigs: 'Hojiilee (Gigs)',
-        nav_rentals: 'Kireeffannaa',
-        menu_profile: 'Profaayilii Koo',
-        menu_messages: 'Ergaawwan',
-        menu_settings: 'Qindaaʼina',
-        menu_signout: 'Baʼi',
-        menu_signin: 'Seeni / Galmaaʼi',
-        starting_at: 'Gatiin jalqabaa ETB'
-      },
-      ti: {
-        nav_gigs: 'ጊግስ (ስራሕቲ)',
-        nav_rentals: 'ክራይ ገዛውቲ',
-        menu_profile: 'ናተይ ፕሮፋይል',
-        menu_messages: 'መልእኽትታት',
-        menu_settings: 'ምርጫታት',
-        menu_signout: 'ውጻእ',
-        menu_signin: 'እቶ / ተመዝገብ',
-        starting_at: 'መበገሲ ዋጋ ETB'
+    document.addEventListener('click', (e) => {
+      if (rentalBrowseState.openMenu && !e.target.closest('[data-rental-popover]')) {
+        rentalBrowseState.openMenu = null;
+        if (typeof renderRentalsBrowseView === 'function' && document.getElementById('rentalArea')) {
+          renderRentalsBrowseView();
+        }
       }
+    });
+
+    function togglePostCategoryMenu(event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('postCategoryPopover');
+      const chev = document.getElementById('postCategoryChevron');
+      if (!pop) return;
+      const nowHidden = pop.classList.toggle('hidden');
+      if (chev) chev.classList.toggle('rotate-180', !nowHidden);
+    }
+
+    function selectPostCategory(value, event) {
+      if (event) event.stopPropagation();
+      const cat = POST_GIG_CATEGORIES.find(c => c.value === value) || {
+        value,
+        desc: 'Custom category',
+        icon: POST_GIG_CATEGORIES[0].icon
+      };
+      document.getElementById('postCategoryInput').value = cat.value;
+      document.getElementById('postCategoryIcon').innerHTML = cat.icon;
+      document.getElementById('postCategoryLabel').textContent = cat.value;
+      document.getElementById('postCategoryDesc').textContent = cat.desc;
+
+      document.querySelectorAll('[data-post-cat-option]').forEach(btn => {
+        const active = btn.getAttribute('data-post-cat-option') === value;
+        btn.classList.toggle('bg-[#E6F7EF]/70', active);
+        btn.classList.toggle('border-[#004B3B]/30', active);
+        btn.classList.toggle('text-[#004B3B]', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-gray-800', !active);
+        const check = btn.querySelector('[data-cat-check]');
+        if (check) check.classList.toggle('hidden', !active);
+      });
+      togglePostCategoryMenu();
+    }
+
+    function selectPostPriceUnit(unit, event) {
+      if (event) event.stopPropagation();
+      document.getElementById('postPriceUnitInput').value = unit;
+      document.querySelectorAll('[data-price-unit-card]').forEach(card => {
+        const active = card.getAttribute('data-price-unit-card') === unit;
+        card.classList.toggle('bg-[#E6F7EF]/70', active);
+        card.classList.toggle('border-[#004B3B]', active);
+        card.classList.toggle('text-[#004B3B]', active);
+        card.classList.toggle('bg-gray-50/70', !active);
+        card.classList.toggle('border-gray-200', !active);
+        card.classList.toggle('text-gray-700', !active);
+        const check = card.querySelector('[data-unit-check]');
+        if (check) {
+          check.classList.toggle('bg-[#004B3B]', active);
+          check.classList.toggle('text-white', active);
+          check.classList.toggle('border', !active);
+          check.classList.toggle('border-gray-300', !active);
+          check.classList.toggle('bg-white', !active);
+          check.classList.toggle('text-transparent', !active);
+        }
+      });
+    }
+
+    const I18N = {
+      en: { nav_gigs: 'Gigs', nav_rentals: 'Rentals', starting_at: 'Starting at ETB' },
+      am: { nav_gigs: 'ጊግስ (ስራዎች)', nav_rentals: 'ኪራዮች', starting_at: 'መነሻ ዋጋ ETB' },
+      om: { nav_gigs: 'Hojiilee (Gigs)', nav_rentals: 'Kireeffannaa', starting_at: 'Gatiin jalqabaa ETB' },
+      ti: { nav_gigs: 'ጊግስ (ስራሕቲ)', nav_rentals: 'ክራይ ገዛውቲ', starting_at: 'መበገሲ ዋጋ ETB' }
     };
 
     function t(key) {
@@ -766,11 +673,12 @@ function selectPostPriceUnit(unit, event) {
       if (rawMsg.includes('already registered') || rawMsg.includes('already exists')) return 'An account with this email already exists. Try signing in instead.';
       if (rawMsg.includes('password should be at least') || rawMsg.includes('weak_password')) return 'Please choose a stronger password with at least 8 characters.';
       if (rawMsg.includes('rate limit') || rawMsg.includes('too many requests')) return 'Too many attempts. Please wait a moment before trying again.';
+      if (rawMsg.includes('row-level security') || rawMsg.includes('permission denied')) return 'Permission denied by Supabase Row Level Security. Check your policy on listings.';
       return error?.message || 'Something went wrong. Please try again.';
     }
 
     // =====================================================================
-    // AUTHENTICATION FLOWS (Unchanged Supabase Connection)
+    // AUTHENTICATION FLOWS
     // =====================================================================
     function openAuthDrawer() {
       document.getElementById('authDrawer').classList.remove('hidden');
@@ -837,6 +745,8 @@ function selectPostPriceUnit(unit, event) {
     async function handleAuthSubmit(event) {
       event.preventDefault();
       hideAuthAlerts();
+      const client = getSupabaseClient();
+      if (!client) return;
       const email = document.getElementById('authEmailInput').value.trim();
       const password = document.getElementById('authPasswordInput').value;
       const submitBtn = document.getElementById('authSubmitBtn');
@@ -850,13 +760,13 @@ function selectPostPriceUnit(unit, event) {
       submitBtn.classList.add('opacity-60');
       try {
         if (authMode === 'reset') {
-          const { error } = await sb.auth.resetPasswordForEmail(email, {
+          const { error } = await client.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin + window.location.pathname
           });
           if (error) showAuthError(error);
           else showAuthSuccess('Password reset link sent to ' + email);
         } else if (authMode === 'signup') {
-          const { data, error } = await sb.auth.signUp({ email, password });
+          const { data, error } = await client.auth.signUp({ email, password });
           if (error) showAuthError(error);
           else if (data?.session) {
             await updateSessionUI(data.session);
@@ -866,7 +776,7 @@ function selectPostPriceUnit(unit, event) {
             showAuthSuccess('Account created! Please check your email inbox to confirm.');
           }
         } else {
-          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          const { data, error } = await client.auth.signInWithPassword({ email, password });
           if (error) showAuthError(error);
           else {
             await updateSessionUI(data.session);
@@ -884,7 +794,9 @@ function selectPostPriceUnit(unit, event) {
 
     async function handleGoogleSignIn() {
       hideAuthAlerts();
-      const { error } = await sb.auth.signInWithOAuth({
+      const client = getSupabaseClient();
+      if (!client) return;
+      const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: window.location.origin + window.location.pathname }
       });
@@ -893,33 +805,37 @@ function selectPostPriceUnit(unit, event) {
 
     async function handleRecoverySubmit(event) {
       event.preventDefault();
+      const client = getSupabaseClient();
+      if (!client) return;
       const p1 = document.getElementById('recoveryPasswordInput').value;
       const p2 = document.getElementById('recoveryConfirmInput').value;
       if (p1.length < 8 || p1 !== p2) {
         showAuthError('Passwords must match and be at least 8 characters.');
         return;
       }
-      const { error } = await sb.auth.updateUser({ password: p1 });
+      const { error } = await client.auth.updateUser({ password: p1 });
       if (error) {
         showAuthError(error);
         return;
       }
       isRecoveryFlow = false;
       closeAuthDrawer();
-      const { data } = await sb.auth.getSession();
+      const { data } = await client.auth.getSession();
       await updateSessionUI(data?.session || null);
       showToast('Password updated!');
     }
 
     async function cancelRecovery() {
       isRecoveryFlow = false;
-      await sb.auth.signOut();
+      const client = getSupabaseClient();
+      if (client) await client.auth.signOut();
       await updateSessionUI(null);
       closeAuthDrawer();
     }
 
     async function handleSignOut() {
-      await sb.auth.signOut();
+      const client = getSupabaseClient();
+      if (client) await client.auth.signOut();
       myProfile = null;
       await updateSessionUI(null);
       showToast('Signed out.');
@@ -974,15 +890,16 @@ function selectPostPriceUnit(unit, event) {
     }
 
     async function fetchMyProfile() {
-      if (!currentSession?.user) return null;
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) return null;
       try {
-        const { data, error } = await sb.rpc('get_my_profile');
+        const { data, error } = await client.rpc('get_my_profile');
         if (!error && data) {
           myProfile = (Array.isArray(data) ? data[0] : data) || {};
           return myProfile;
         }
       } catch (e) {}
-      const { data: fallback } = await sb
+      const { data: fallback } = await client
         .from('profiles')
         .select('*')
         .eq('id', currentSession.user.id)
@@ -991,9 +908,6 @@ function selectPostPriceUnit(unit, event) {
       return myProfile;
     }
 
-    // =====================================================================
-    // TOP BAR HELPERS & UNREAD MESSAGE DOT
-    // =====================================================================
     function toggleAvatarMenu(e) {
       e.stopPropagation();
       document.getElementById('avatarDropdown').classList.toggle('hidden');
@@ -1022,14 +936,14 @@ function selectPostPriceUnit(unit, event) {
     }
 
     async function refreshUnreadCount() {
-      if (!currentSession?.user) {
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) {
         setUnreadBadge(0);
         return;
       }
       const uid = currentSession.user.id;
       try {
-        // Query messages sent to me (sender_id != uid)
-        const { data: msgs, error } = await sb
+        const { data: msgs, error } = await client
           .from('messages')
           .select('id, sender_id, is_read, conversation_id')
           .neq('sender_id', uid);
@@ -1040,8 +954,7 @@ function selectPostPriceUnit(unit, event) {
           return;
         }
 
-        // Fallback if `is_read` column isn't created yet
-        const { data: fallbackMsgs } = await sb
+        const { data: fallbackMsgs } = await client
           .from('messages')
           .select('id, sender_id, conversation_id')
           .neq('sender_id', uid);
@@ -1050,62 +963,55 @@ function selectPostPriceUnit(unit, event) {
           const unread = fallbackMsgs.filter(m => !readMessageIds.includes(m.id));
           setUnreadBadge(unread.length);
         }
-      } catch (e) {
-        console.warn('[Zetma Unread Check]:', e);
-      }
-    }
-
-    function handleTopSearch(event) {
-      event.preventDefault();
-      const qDesktop = document.getElementById('topSearchInput')?.value.trim() || '';
-      const qMobile = document.getElementById('topSearchInputMobile')?.value.trim() || '';
-      const q = qDesktop || qMobile;
-      const hash = window.location.hash || '#/gigs';
-      if (hash.startsWith('#/rental')) {
-        rentalBrowseState.area = q;
-        window.location.hash = '#/rentals';
-        handleRoute();
-      } else {
-        gigBrowseState.search = q;
-        window.location.hash = '#/gigs';
-        handleRoute();
-      }
+      } catch (e) {}
     }
 
     // =====================================================================
-    // DATA LOADING FROM SUPABASE (`listings`, `ratings`)
+    // DATA LOADING FROM SUPABASE + LOCAL CACHE
     // =====================================================================
-    async function loadListings() {
+    function saveListingsCache() {
       try {
-        let { data, error } = await sb
+        localStorage.setItem(LISTINGS_CACHE_KEY, JSON.stringify({
+          ts: Date.now(),
+          listings: liveListings.slice(0, 60),
+          ratings: ratingsByListing
+        }));
+      } catch (_) {}
+    }
+
+    async function loadListings() {
+      const client = getSupabaseClient();
+      if (!client) return;
+      try {
+        let { data, error } = await client
           .from('listings')
           .select(EXTENDED_LISTING_COLUMNS)
           .eq('status', 'active')
-          .order('created_at', { ascending: false });
+          .order('created_at', { ascending: false })
+          .limit(60);
 
         if (error) {
-          const res2 = await sb
+          const res2 = await client
             .from('listings')
             .select(PUBLIC_LISTING_COLUMNS_WITH_PROFILE)
             .eq('status', 'active')
-            .order('created_at', { ascending: false });
+            .order('created_at', { ascending: false })
+            .limit(60);
           data = res2.data;
           error = res2.error;
         }
 
         if (error) {
-          const res3 = await sb
+          const res3 = await client
             .from('listings')
             .select(PUBLIC_LISTING_COLUMNS_FALLBACK)
             .eq('status', 'active')
-            .order('created_at', { ascending: false });
+            .order('created_at', { ascending: false })
+            .limit(60);
           data = res3.data;
         }
 
-        liveListings = Array.isArray(data) ? data.map(normalizeListing) : [];
-
-        // Load ratings if available
-        const { data: rData } = await sb.from('ratings').select('*');
+        const { data: rData } = await client.from('ratings').select('*').limit(300);
         ratingsByListing = {};
         if (Array.isArray(rData)) {
           rData.forEach(r => {
@@ -1114,6 +1020,11 @@ function selectPostPriceUnit(unit, event) {
             if (!ratingsByListing[lid]) ratingsByListing[lid] = [];
             ratingsByListing[lid].push(r);
           });
+        }
+
+        if (Array.isArray(data)) {
+          liveListings = data.map(normalizeListing);
+          saveListingsCache();
         }
       } catch (err) {
         console.error('[Zetma loadListings]:', err);
@@ -1131,7 +1042,6 @@ function selectPostPriceUnit(unit, event) {
       const isRental = row.type === 'rental';
       const basePrice = Number(row.price) || 0;
 
-      // Default 3-tier packages if not stored in DB column yet
       const packages = row.packages && typeof row.packages === 'object' ? row.packages : {
         basic: { name: 'Basic', price: basePrice || 1500, days: 3, revisions: 1, desc: 'Essential delivery package' },
         standard: { name: 'Standard', price: Math.round((basePrice || 1500) * 1.6), days: 5, revisions: 3, desc: 'Complete standard package with extra revisions' },
@@ -1187,7 +1097,7 @@ function selectPostPriceUnit(unit, event) {
           </div>
         `;
       }
-      return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}" loading="lazy" class="${className}" />`;
+      return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" class="${className}" />`;
     }
 
     // =====================================================================
@@ -1230,7 +1140,7 @@ function selectPostPriceUnit(unit, event) {
         renderRentalsBrowseView();
       } else if (rawHash.startsWith('#/rental/')) {
         const id = decodeURIComponent(rawHash.slice('#/rental/'.length));
-        renderRentalDetailView(id);
+        await renderRentalDetailView(id);
       } else if (rawHash === '#/messages') {
         await renderMessagesListView();
       } else if (rawHash.startsWith('#/messages/')) {
@@ -1250,15 +1160,12 @@ function selectPostPriceUnit(unit, event) {
 
     window.addEventListener('hashchange', handleRoute);
 
-    // =====================================================================
-    // VIEW 0: HOME (`#/`) — Renders the Redesigned Gigs Home Page
-    // =====================================================================
     function renderHomeView() {
       renderGigsBrowseView();
     }
 
     // =====================================================================
-    // VIEW 1: GIGS HOME & BROWSE (`#/` & `#/gigs`)
+    // VIEW 1: GIGS HOME & BROWSE
     // =====================================================================
     function renderGigsBrowseView() {
       const gigs = liveListings.filter(l => l.type === 'gig');
@@ -1306,8 +1213,6 @@ function selectPostPriceUnit(unit, event) {
       const viewport = document.getElementById('appViewport');
       viewport.innerHTML = `
         <div class="space-y-10 sm:space-y-12">
-
-          <!-- 1. FULL-WIDTH HERO (Dark green gradient + subtle dot pattern, no photo) -->
           <section class="hero-bg w-screen relative left-1/2 -translate-x-1/2 -mt-6 sm:-mt-8 text-white">
             <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14 py-10 sm:py-14 lg:py-16">
               <div class="max-w-3xl mx-auto text-center space-y-6 sm:space-y-7">
@@ -1315,9 +1220,7 @@ function selectPostPriceUnit(unit, event) {
                   Hire trusted talent right here in Addis Ababa
                 </h1>
 
-                <!-- Frosted-Glass Panel -->
                 <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 sm:p-5 shadow-2xl text-left space-y-4">
-                  <!-- Large Rounded White Search Bar -->
                   <form onsubmit="submitHeroGigSearch(event)" class="flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 sm:pl-6 shadow-lg">
                     <input
                       id="gigHeroSearch"
@@ -1327,11 +1230,7 @@ function selectPostPriceUnit(unit, event) {
                       placeholder="Try: logo design for my cafe"
                       class="w-full text-sm sm:text-base text-gray-900 placeholder:text-gray-400 bg-transparent focus:outline-none"
                     />
-                    <button
-                      type="submit"
-                      aria-label="Search gigs"
-                      class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zetma-primary hover:bg-zetma-deep text-white flex items-center justify-center shrink-0 transition cursor-pointer shadow-sm"
-                    >
+                    <button type="submit" aria-label="Search gigs" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-zetma-primary hover:bg-zetma-deep text-white flex items-center justify-center shrink-0 transition cursor-pointer shadow-sm">
                       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="7"/>
                         <path d="M21 21l-4.35-4.35"/>
@@ -1339,36 +1238,14 @@ function selectPostPriceUnit(unit, event) {
                     </button>
                   </form>
 
-                  <!-- Two Tabs: Quick search & Trending searches -->
                   <div class="flex items-center gap-5 border-b border-white/15 px-1 text-xs sm:text-sm font-display font-bold">
-                    <button
-                      type="button"
-                      onclick="setHeroSearchTab('quick')"
-                      class="pb-2.5 border-b-2 transition cursor-pointer ${
-                        gigBrowseState.heroTab !== 'trending'
-                          ? 'border-zetma-emerald text-white'
-                          : 'border-transparent text-emerald-100/70 hover:text-white'
-                      }"
-                    >Quick search</button>
-                    <button
-                      type="button"
-                      onclick="setHeroSearchTab('trending')"
-                      class="pb-2.5 border-b-2 transition cursor-pointer ${
-                        gigBrowseState.heroTab === 'trending'
-                          ? 'border-zetma-emerald text-white'
-                          : 'border-transparent text-emerald-100/70 hover:text-white'
-                      }"
-                    >Trending searches</button>
+                    <button type="button" onclick="setHeroSearchTab('quick')" class="pb-2.5 border-b-2 transition cursor-pointer ${gigBrowseState.heroTab !== 'trending' ? 'border-zetma-emerald text-white' : 'border-transparent text-emerald-100/70 hover:text-white'}">Quick search</button>
+                    <button type="button" onclick="setHeroSearchTab('trending')" class="pb-2.5 border-b-2 transition cursor-pointer ${gigBrowseState.heroTab === 'trending' ? 'border-zetma-emerald text-white' : 'border-transparent text-emerald-100/70 hover:text-white'}">Trending searches</button>
                   </div>
 
-                  <!-- 3 Clickable Example Rows with Arrow Icon -->
                   <div class="divide-y divide-white/10">
                     ${activeExamples.map(ex => `
-                      <button
-                        type="button"
-                        onclick="applyHeroExample('${escapeHtml(ex.query)}')"
-                        class="w-full flex items-center justify-between gap-3 py-2.5 px-2 rounded-xl hover:bg-white/10 text-left text-xs sm:text-sm text-emerald-50 font-medium transition cursor-pointer group"
-                      >
+                      <button type="button" onclick="applyHeroExample('${escapeHtml(ex.query)}')" class="w-full flex items-center justify-between gap-3 py-2.5 px-2 rounded-xl hover:bg-white/10 text-left text-xs sm:text-sm text-emerald-50 font-medium transition cursor-pointer group">
                         <span class="truncate">${escapeHtml(ex.label)}</span>
                         <svg class="w-4 h-4 text-zetma-emerald shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                           <path d="M5 12h14M13 5l7 7-7 7"/>
@@ -1378,85 +1255,48 @@ function selectPostPriceUnit(unit, event) {
                   </div>
                 </div>
 
-                <!-- Trust Row Below Panel -->
                 <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-emerald-100/95 font-medium pt-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-4 h-4 rounded-full bg-zetma-emerald/25 text-zetma-emerald flex items-center justify-center text-[10px] font-bold">✓</span>
-                    ID-verified freelancers
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-4 h-4 rounded-full bg-zetma-emerald/25 text-zetma-emerald flex items-center justify-center text-[10px] font-bold">✓</span>
-                    Pay in ETB
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="w-4 h-4 rounded-full bg-zetma-emerald/25 text-zetma-emerald flex items-center justify-center text-[10px] font-bold">✓</span>
-                    Telebirr accepted
-                  </span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-zetma-emerald/25 text-zetma-emerald flex items-center justify-center text-[10px] font-bold">✓</span>ID-verified freelancers</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-zetma-emerald/25 text-zetma-emerald flex items-center justify-center text-[10px] font-bold">✓</span>Pay in ETB</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded-full bg-zetma-emerald/25 text-zetma-emerald flex items-center justify-center text-[10px] font-bold">✓</span>Telebirr accepted</span>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- 2. THREE DARK ROUNDED CATEGORY CARDS -->
           <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Card 1 -->
             <div class="rounded-3xl bg-gradient-to-br from-zetma-deep to-zetma-primary text-white p-6 sm:p-7 flex flex-col justify-between gap-6 border border-zetma-emerald/20 shadow-md">
               <div class="space-y-2">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-zetma-emerald/20 text-zetma-emerald">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-                </span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-zetma-emerald/20 text-zetma-emerald"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">Build your product</h2>
                 <p class="text-xs sm:text-sm text-emerald-100/85">Websites, mobile apps, and local tech support built for Ethiopian businesses.</p>
               </div>
-              <button
-                type="button"
-                onclick="selectHeaderCategory('Development')"
-                class="self-start inline-flex items-center gap-1.5 text-sm font-display font-bold text-zetma-emerald hover:text-white transition cursor-pointer"
-              >Show talent <span aria-hidden="true">→</span></button>
+              <button type="button" onclick="selectHeaderCategory('Development')" class="self-start inline-flex items-center gap-1.5 text-sm font-display font-bold text-zetma-emerald hover:text-white transition cursor-pointer">Show talent <span aria-hidden="true">→</span></button>
             </div>
 
-            <!-- Card 2 -->
             <div class="rounded-3xl bg-gradient-to-br from-zetma-deep to-zetma-primary text-white p-6 sm:p-7 flex flex-col justify-between gap-6 border border-zetma-emerald/20 shadow-md">
               <div class="space-y-2">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-zetma-emerald/20 text-zetma-emerald">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
-                </span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-zetma-emerald/20 text-zetma-emerald"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">Create your visuals</h2>
                 <p class="text-xs sm:text-sm text-emerald-100/85">Logos, cafe menus, product photography, and short-form video editing.</p>
               </div>
-              <button
-                type="button"
-                onclick="selectHeaderCategory('Design')"
-                class="self-start inline-flex items-center gap-1.5 text-sm font-display font-bold text-zetma-emerald hover:text-white transition cursor-pointer"
-              >Show talent <span aria-hidden="true">→</span></button>
+              <button type="button" onclick="selectHeaderCategory('Design')" class="self-start inline-flex items-center gap-1.5 text-sm font-display font-bold text-zetma-emerald hover:text-white transition cursor-pointer">Show talent <span aria-hidden="true">→</span></button>
             </div>
 
-            <!-- Card 3 (with category chips) -->
             <div class="rounded-3xl bg-gradient-to-br from-zetma-deep to-zetma-primary text-white p-6 sm:p-7 flex flex-col justify-between gap-5 border border-zetma-emerald/20 shadow-md">
               <div class="space-y-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-zetma-emerald/20 text-zetma-emerald">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-                </span>
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-zetma-emerald/20 text-zetma-emerald"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">Grow your business</h2>
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
                   ${growChips.map(chip => `
-                    <button
-                      type="button"
-                      onclick="applyHeroExample('${escapeHtml(chip.toLowerCase().split(' ')[0])}')"
-                      class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-emerald-50 transition cursor-pointer"
-                    >${escapeHtml(chip)}</button>
+                    <button type="button" onclick="applyHeroExample('${escapeHtml(chip.toLowerCase().split(' ')[0])}')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-emerald-50 transition cursor-pointer">${escapeHtml(chip)}</button>
                   `).join('')}
                 </div>
               </div>
-              <button
-                type="button"
-                onclick="selectHeaderCategory('Writing')"
-                class="self-start inline-flex items-center gap-1.5 text-sm font-display font-bold text-zetma-emerald hover:text-white transition cursor-pointer"
-              >Show talent <span aria-hidden="true">→</span></button>
+              <button type="button" onclick="selectHeaderCategory('Writing')" class="self-start inline-flex items-center gap-1.5 text-sm font-display font-bold text-zetma-emerald hover:text-white transition cursor-pointer">Show talent <span aria-hidden="true">→</span></button>
             </div>
           </section>
 
-          <!-- 3. GIG CARDS SECTION -->
           <section id="gigsGridSection" class="space-y-5 scroll-mt-28">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-200">
               <div class="flex flex-wrap items-center gap-2.5">
@@ -1465,11 +1305,7 @@ function selectPostPriceUnit(unit, event) {
                 </h2>
                 <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">${filtered.length}</span>
                 ${(gigBrowseState.search || gigBrowseState.category !== 'All') ? `
-                  <button
-                    type="button"
-                    onclick="gigBrowseState.search=''; selectHeaderCategory('All');"
-                    class="text-xs font-bold text-zetma-orange hover:underline cursor-pointer"
-                  >Clear filters</button>
+                  <button type="button" onclick="gigBrowseState.search=''; selectHeaderCategory('All');" class="text-xs font-bold text-zetma-orange hover:underline cursor-pointer">Clear filters</button>
                 ` : ''}
               </div>
 
@@ -1502,16 +1338,12 @@ function selectPostPriceUnit(unit, event) {
                   </div>` : ''}
                 </div>
 
-                <button
-                  onclick="openPostModal('gig')"
-                  class="px-4 py-2 rounded-full bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-xs shadow-sm cursor-pointer"
-                >
+                <button onclick="openPostModal('gig')" class="px-4 py-2 rounded-full bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-xs shadow-sm cursor-pointer">
                   + Post a Gig
                 </button>
               </div>
             </div>
 
-            <!-- Gig Cards Grid: 1 col mobile, 2 col tablet, 3 col desktop, 4 col extra-wide -->
             ${filtered.length === 0 ? `
               <div class="py-16 text-center rounded-3xl border border-dashed border-gray-300 p-6">
                 <p class="font-display font-bold text-base text-gray-800">No gigs match your filter</p>
@@ -1520,11 +1352,7 @@ function selectPostPriceUnit(unit, event) {
             ` : `
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
                 ${filtered.map(gig => `
-                  <article
-                    onclick="window.location.hash='#/gig/${encodeURIComponent(gig.id)}'"
-                    class="group card-pop bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col cursor-pointer"
-                  >
-                    <!-- Cover Image -->
+                  <article onclick="window.location.hash='#/gig/${encodeURIComponent(gig.id)}'" class="group card-pop bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col cursor-pointer">
                     <div class="h-44 bg-gray-100 overflow-hidden relative">
                       ${renderImageOrLowData(gig.coverUrl, gig.title, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500')}
                       <button type="button" aria-label="Save" onclick="event.stopPropagation(); toggleSaveListing('${escapeHtml(gig.id)}'); this.firstElementChild.textContent = savedListingIds.includes('${escapeHtml(gig.id)}') ? '♥' : '♡';" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow text-zetma-orange text-lg flex items-center justify-center cursor-pointer"><span>${savedListingIds.includes(String(gig.id)) ? '♥' : '♡'}</span></button>
@@ -1533,7 +1361,6 @@ function selectPostPriceUnit(unit, event) {
 
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                       <div class="space-y-2">
-                        <!-- Seller Row + Badge -->
                         <div class="flex items-center justify-between gap-2">
                           <div class="flex items-center gap-2 min-w-0">
                             <div class="w-6 h-6 rounded-full bg-zetma-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0">
@@ -1547,13 +1374,11 @@ function selectPostPriceUnit(unit, event) {
                           }
                         </div>
 
-                        <!-- Two-line Title -->
                         <h3 class="font-display font-bold text-sm text-gray-900 group-hover:text-zetma-primary line-clamp-2 min-h-[2.5rem]">
                           ${escapeHtml(gig.title)}
                         </h3>
                       </div>
 
-                      <!-- Rating + Starting Price -->
                       <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
                         <div class="flex items-center gap-1 text-xs font-bold text-gray-800">
                           <span class="text-zetma-orange">★</span>
@@ -1576,7 +1401,7 @@ function selectPostPriceUnit(unit, event) {
     }
 
     // =====================================================================
-    // VIEW 2: GIG DETAIL (`#/gig/ID`)
+    // VIEW 2: GIG DETAIL + OWNER EDIT / DELETE CONTROLS
     // =====================================================================
     const GIG_TIERS = [['basic', 'Basic'], ['standard', 'Standard'], ['premium', 'Premium']];
     let reviewerNameCache = {};
@@ -1585,7 +1410,6 @@ function selectPostPriceUnit(unit, event) {
       return gig.packages?.[tier] || gig.packages?.basic || { price: gig.price, days: 3, revisions: 1 };
     }
 
-    // Reads ratings already loaded by loadListings(), so no extra query per gig
     function getListingReviews(listingId) {
       return (ratingsByListing[listingId] || [])
         .map(r => ({
@@ -1609,6 +1433,28 @@ function selectPostPriceUnit(unit, event) {
 
     function isMyListing(listing) {
       return !!(currentSession?.user && listing.ownerId && String(listing.ownerId) === String(currentSession.user.id));
+    }
+
+    function ownerActionButtonsHtml(listing, afterDeleteHash = '#/gigs') {
+      if (!isMyListing(listing)) return '';
+      return `
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <button
+            type="button"
+            onclick="event.stopPropagation(); openEditListingModal('${escapeHtml(listing.id)}')"
+            class="px-3.5 py-2 rounded-xl border border-zetma-primary text-zetma-primary hover:bg-zetma-mint/50 font-display font-bold text-xs transition cursor-pointer"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); handleDeleteListing('${escapeHtml(listing.id)}', '${escapeHtml(afterDeleteHash)}')"
+            class="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 font-display font-bold text-xs transition cursor-pointer"
+          >
+            Delete
+          </button>
+        </div>
+      `;
     }
 
     function sellerAvatarHtml(listing, sizeClass) {
@@ -1697,15 +1543,7 @@ function selectPostPriceUnit(unit, event) {
         <div class="bg-white rounded-3xl border border-gray-200 shadow-lg overflow-hidden">
           <div class="grid grid-cols-3 border-b border-gray-200 bg-gray-50 text-xs font-display font-bold" role="tablist" aria-label="Packages">
             ${GIG_TIERS.map(([key, name]) => `
-              <button
-                type="button"
-                role="tab"
-                aria-selected="${tier === key}"
-                onclick="selectGigPackage('${key}')"
-                class="py-3.5 border-b-2 transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zetma-emerald ${
-                  tier === key ? 'border-zetma-orange bg-white text-zetma-primary' : 'border-transparent text-gray-500 hover:text-gray-800'
-                }"
-              >${name}</button>
+              <button type="button" role="tab" aria-selected="${tier === key}" onclick="selectGigPackage('${key}')" class="py-3.5 border-b-2 transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zetma-emerald ${tier === key ? 'border-zetma-orange bg-white text-zetma-primary' : 'border-transparent text-gray-500 hover:text-gray-800'}">${name}</button>
             `).join('')}
           </div>
 
@@ -1731,15 +1569,15 @@ function selectPostPriceUnit(unit, event) {
             <div class="space-y-2.5">
               ${isMyListing(gig) ? `
                 <p class="text-xs text-center text-gray-500">This is your gig</p>
-                <a href="#/profile" class="block w-full py-3.5 rounded-xl bg-zetma-primary hover:bg-zetma-surface text-white text-center font-display font-bold text-sm shadow transition">My profile</a>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="openEditListingModal('${escapeHtml(gig.id)}')" class="py-3 rounded-xl bg-zetma-primary hover:bg-zetma-surface text-white font-display font-bold text-xs shadow transition cursor-pointer">Edit gig</button>
+                  <button type="button" onclick="handleDeleteListing('${escapeHtml(gig.id)}', '#/gigs')" class="py-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 font-display font-bold text-xs transition cursor-pointer">Delete</button>
+                </div>
               ` : gigContactButtonHtml(gig, 'w-full py-3.5')}
 
-              <button
-                type="button"
-                onclick="toggleSaveListing('${escapeHtml(gig.id)}'); refreshGigPackageViews();"
-                aria-pressed="${isSaved}"
-                class="w-full py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-700 font-display font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-zetma-emerald"
-              ><span aria-hidden="true">${isSaved ? '♥' : '♡'}</span><span>${isSaved ? 'Saved' : 'Save gig'}</span></button>
+              <button type="button" onclick="toggleSaveListing('${escapeHtml(gig.id)}'); refreshGigPackageViews();" aria-pressed="${isSaved}" class="w-full py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-700 font-display font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-zetma-emerald">
+                <span aria-hidden="true">${isSaved ? '♥' : '♡'}</span><span>${isSaved ? 'Saved' : 'Save gig'}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1773,13 +1611,7 @@ function selectPostPriceUnit(unit, event) {
                 <td class="p-3"></td>
                 ${GIG_TIERS.map(([k]) => `
                   <td class="p-3 ${hl(k)}">
-                    <button
-                      type="button"
-                      onclick="selectGigPackage('${k}', true)"
-                      class="w-full px-2 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zetma-emerald ${
-                        k === tier ? 'bg-zetma-primary text-white' : 'bg-white border border-gray-200 text-zetma-primary hover:bg-gray-50'
-                      }"
-                    >${k === tier ? 'Selected' : 'Select'}</button>
+                    <button type="button" onclick="selectGigPackage('${k}', true)" class="w-full px-2 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zetma-emerald ${k === tier ? 'bg-zetma-primary text-white' : 'bg-white border border-gray-200 text-zetma-primary hover:bg-gray-50'}">${k === tier ? 'Selected' : 'Select'}</button>
                   </td>
                 `).join('')}
               </tr>
@@ -1799,7 +1631,7 @@ function selectPostPriceUnit(unit, event) {
           <span class="font-display font-extrabold text-base text-zetma-primary whitespace-nowrap">ETB ${(Number(pkg.price) || 0).toLocaleString()}</span>
         </div>
         ${isMyListing(gig)
-          ? `<a href="#/profile" class="px-5 py-3 rounded-xl bg-zetma-primary text-white font-display font-bold text-sm shadow">My profile</a>`
+          ? `<button type="button" onclick="openEditListingModal('${escapeHtml(gig.id)}')" class="px-5 py-3 rounded-xl bg-zetma-primary text-white font-display font-bold text-sm shadow cursor-pointer">Edit gig</button>`
           : gigContactButtonHtml(gig, 'px-5 py-3')}
       `;
     }
@@ -1859,7 +1691,6 @@ function selectPostPriceUnit(unit, event) {
       const shown = window._gigShowAllReviews ? reviews : reviews.slice(0, 4);
       return `
         <h2 class="font-display font-bold text-lg text-gray-900">Reviews (${reviews.length})</h2>
-
         <div class="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-4 p-5 rounded-2xl bg-gray-50 border border-gray-200">
           <div class="text-center sm:text-left">
             <div class="font-display font-extrabold text-4xl text-zetma-primary">${s.avg}</div>
@@ -1902,11 +1733,7 @@ function selectPostPriceUnit(unit, event) {
         </div>
 
         ${!window._gigShowAllReviews && reviews.length > 4 ? `
-          <button
-            type="button"
-            onclick="window._gigShowAllReviews = true; refreshGigReviews();"
-            class="w-full py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-zetma-primary font-display font-bold text-xs transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zetma-emerald"
-          >Show all reviews (${reviews.length})</button>
+          <button type="button" onclick="window._gigShowAllReviews = true; refreshGigReviews();" class="w-full py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-zetma-primary font-display font-bold text-xs transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zetma-emerald">Show all reviews (${reviews.length})</button>
         ` : ''}
       `;
     }
@@ -1917,12 +1744,13 @@ function selectPostPriceUnit(unit, event) {
       if (gig && box) box.innerHTML = gigReviewsHtml(gig);
     }
 
-    // One small profiles lookup for reviewer names (cached), same pattern as the messages list
     async function loadGigReviewerNames(gig) {
+      const client = getSupabaseClient();
+      if (!client) return;
       const ids = [...new Set(getListingReviews(gig.id).map(r => r.reviewerId).filter(id => id && !(id in reviewerNameCache)))];
       if (!ids.length) return;
       try {
-        const { data } = await sb.from('profiles').select('id, full_name').in('id', ids);
+        const { data } = await client.from('profiles').select('id, full_name').in('id', ids);
         ids.forEach(id => { reviewerNameCache[id] = null; });
         (data || []).forEach(p => { reviewerNameCache[p.id] = p.full_name || null; });
         if (window._gigDetailId === String(gig.id)) refreshGigReviews();
@@ -1971,7 +1799,6 @@ function selectPostPriceUnit(unit, event) {
         return;
       }
 
-      // Reset per-gig UI state when opening a different gig
       if (window._gigDetailId !== String(gig.id)) {
         window._gigDetailId = String(gig.id);
         window._selectedPkgTier = 'basic';
@@ -1987,7 +1814,6 @@ function selectPostPriceUnit(unit, event) {
           <a href="#/gigs" class="inline-flex items-center gap-1 text-xs font-bold text-zetma-primary hover:underline"><span aria-hidden="true">←</span> <span>Back to Gigs</span></a>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Title, seller line, photo gallery -->
             <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-5 min-w-0">
               <div class="space-y-3">
                 <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900 break-words">${escapeHtml(gig.title)}</h1>
@@ -2004,12 +1830,10 @@ function selectPostPriceUnit(unit, event) {
               ${gigGalleryHtml(gig)}
             </div>
 
-            <!-- Package card: after the gallery on phones, sticky right column on desktop -->
             <aside id="gigPackagePanel" class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24 scroll-mt-32">
               ${gigPackagePanelHtml(gig)}
             </aside>
 
-            <!-- Description, comparison, seller, reviews -->
             <div class="lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-8 min-w-0">
               <section class="space-y-2">
                 <h2 class="font-display font-bold text-lg text-gray-900">About this gig</h2>
@@ -2027,7 +1851,6 @@ function selectPostPriceUnit(unit, event) {
             </div>
           </div>
 
-          <!-- Mobile sticky price + contact bar -->
           <div id="gigMobileBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-3 flex items-center justify-between gap-3">
             ${gigMobileBarHtml(gig)}
           </div>
@@ -2050,378 +1873,241 @@ function selectPostPriceUnit(unit, event) {
     }
 
     // =====================================================================
-    // VIEW 3: RENTALS BROWSE (`#/rentals`)
+    // VIEW 3: RENTALS BROWSE
     // =====================================================================
     function renderRentalsBrowseView() {
-  const addisAreas = ['All Addis', 'Bole', 'Piassa', 'Edna Mall', 'Kazanchis', 'CMC', 'Sarbet', 'Megenagna'];
-  const rentals = liveListings.filter(l => l.type === 'rental');
+      const addisAreas = ['All Addis', 'Bole', 'Piassa', 'Edna Mall', 'Kazanchis', 'CMC', 'Sarbet', 'Megenagna'];
+      const rentals = liveListings.filter(l => l.type === 'rental');
 
-  const filtered = rentals.filter(r => {
-    if (rentalBrowseState.area && rentalBrowseState.area !== 'All Addis') {
-      const q = rentalBrowseState.area.toLowerCase();
-      if (!`${r.landmark} ${r.title} ${r.description}`.toLowerCase().includes(q)) return false;
-    }
-    if ((rentalBrowseState.stayType === 'night' || rentalBrowseState.stayType === 'short') && r.priceUnit !== 'night') return false;
-    if ((rentalBrowseState.stayType === 'month' || rentalBrowseState.stayType === 'long') && r.priceUnit !== 'month') return false;
-    if (rentalBrowseState.maxPrice && r.price > Number(rentalBrowseState.maxPrice)) return false;
-    if (rentalBrowseState.bedrooms !== 'any' && Number(r.bedrooms) < Number(rentalBrowseState.bedrooms)) return false;
-    return true;
-  });
+      const filtered = rentals.filter(r => {
+        if (rentalBrowseState.area && rentalBrowseState.area !== 'All Addis') {
+          const q = rentalBrowseState.area.toLowerCase();
+          if (!`${r.landmark} ${r.title} ${r.description}`.toLowerCase().includes(q)) return false;
+        }
+        if ((rentalBrowseState.stayType === 'night' || rentalBrowseState.stayType === 'short') && r.priceUnit !== 'night') return false;
+        if ((rentalBrowseState.stayType === 'month' || rentalBrowseState.stayType === 'long') && r.priceUnit !== 'month') return false;
+        if (rentalBrowseState.maxPrice && r.price > Number(rentalBrowseState.maxPrice)) return false;
+        if (rentalBrowseState.bedrooms !== 'any' && Number(r.bedrooms) < Number(rentalBrowseState.bedrooms)) return false;
+        return true;
+      });
 
-  const normalizedStay = rentalBrowseState.stayType === 'short'
-    ? 'night'
-    : (rentalBrowseState.stayType === 'long' ? 'month' : rentalBrowseState.stayType);
-  const currentStay = RENTAL_STAY_OPTIONS.find(o => o.value === normalizedStay) || RENTAL_STAY_OPTIONS[0];
-  const currentBed = RENTAL_BED_OPTIONS.find(o => o.value === String(rentalBrowseState.bedrooms)) || RENTAL_BED_OPTIONS[0];
-  const hasActiveFilters = Boolean(
-    (rentalBrowseState.area && rentalBrowseState.area !== 'All Addis') ||
-    normalizedStay !== 'all' ||
-    rentalBrowseState.maxPrice ||
-    rentalBrowseState.bedrooms !== 'any'
-  );
+      const normalizedStay = rentalBrowseState.stayType === 'short'
+        ? 'night'
+        : (rentalBrowseState.stayType === 'long' ? 'month' : rentalBrowseState.stayType);
+      const currentStay = RENTAL_STAY_OPTIONS.find(o => o.value === normalizedStay) || RENTAL_STAY_OPTIONS[0];
+      const currentBed = RENTAL_BED_OPTIONS.find(o => o.value === String(rentalBrowseState.bedrooms)) || RENTAL_BED_OPTIONS[0];
+      const hasActiveFilters = Boolean(
+        (rentalBrowseState.area && rentalBrowseState.area !== 'All Addis') ||
+        normalizedStay !== 'all' ||
+        rentalBrowseState.maxPrice ||
+        rentalBrowseState.bedrooms !== 'any'
+      );
 
-  const viewport = document.getElementById('appViewport');
-  viewport.innerHTML = `
-    <div class="space-y-6">
-      <!-- Rentals Header & Filters -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900">${filtered.length} ${filtered.length === 1 ? 'stay' : 'stays'} in Addis Ababa</h1>
-          <p class="text-xs sm:text-sm text-gray-500 mt-1">Nightly stays and monthly apartments, with digital access codes.</p>
-        </div>
-        <div class="flex items-center gap-2 self-start">
-          ${hasActiveFilters ? `
-            <button
-              type="button"
-              onclick="resetRentalFilters(event)"
-              class="px-3.5 py-2.5 rounded-full bg-orange-50 hover:bg-orange-100 text-[#FF7A1A] font-display font-bold text-xs transition cursor-pointer"
-            >
-              ✕ Reset filters
-            </button>
-          ` : ''}
-          <button onclick="openPostModal('rental')" class="px-5 py-2.5 rounded-full border-2 border-zetma-primary text-zetma-primary hover:bg-zetma-primary hover:text-white font-display font-bold text-sm transition cursor-pointer">+ List your place</button>
-        </div>
-      </div>
-
-      <!-- Custom Interactive Rentals Filter Bar -->
-      <div class="flex flex-col lg:flex-row lg:items-center gap-1.5 p-2 rounded-3xl lg:rounded-full bg-white border border-gray-200 shadow-md">
-        <!-- 1. Where Input -->
-        <div class="flex-1 flex items-center gap-2.5 px-4 py-2 rounded-2xl lg:rounded-full hover:bg-gray-50/80 transition lg:border-r border-gray-200/80">
-          <span class="w-8 h-8 rounded-full bg-[#E6F7EF] text-[#004B3B] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </span>
-          <div class="flex-1 min-w-0">
-            <label for="rentalArea" class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Where in Addis</label>
-            <input
-              id="rentalArea"
-              type="search"
-              value="${escapeHtml(rentalBrowseState.area)}"
-              oninput="rentalBrowseState.area = this.value; rerenderKeepFocus(renderRentalsBrowseView);"
-              placeholder="Bole, Piassa, near Edna Mall"
-              class="w-full text-sm font-semibold text-gray-900 placeholder:font-normal placeholder:text-gray-400 bg-transparent focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <!-- 2. Stay Length Custom Popover (Replaces 1st <select>) -->
-        <div class="relative lg:border-r border-gray-200/80" data-rental-popover="stay">
-          <button
-            type="button"
-            onclick="toggleRentalMenu('stay', event)"
-            aria-expanded="${rentalBrowseState.openMenu === 'stay'}"
-            class="w-full lg:w-48 flex items-center justify-between gap-2 px-4 py-2 rounded-2xl lg:rounded-full text-left transition cursor-pointer ${
-              rentalBrowseState.openMenu === 'stay' || normalizedStay !== 'all'
-                ? 'bg-[#E6F7EF]/60 text-[#004B3B]'
-                : 'hover:bg-gray-50 text-gray-900'
-            }"
-          >
-            <div class="min-w-0">
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Stay Length</span>
-              <span class="block font-display font-bold text-sm truncate">${escapeHtml(currentStay.shortLabel)}</span>
-              <span class="block text-[11px] text-gray-500 truncate">${escapeHtml(currentStay.shortSub)}</span>
+      const viewport = document.getElementById('appViewport');
+      viewport.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-900">${filtered.length} ${filtered.length === 1 ? 'stay' : 'stays'} in Addis Ababa</h1>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">Nightly stays and monthly apartments, with digital access codes.</p>
             </div>
-            <svg class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${rentalBrowseState.openMenu === 'stay' ? 'rotate-180 text-[#004B3B]' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-
-          ${rentalBrowseState.openMenu === 'stay' ? `
-            <div
-              onclick="event.stopPropagation()"
-              class="absolute left-0 lg:left-auto lg:right-0 mt-2.5 rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-2.5 z-50 w-80 max-w-[calc(100vw-2rem)] space-y-1.5"
-            >
-              <div class="px-2 py-1 flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Choose rental duration</span>
-                ${normalizedStay !== 'all' ? `<button type="button" onclick="selectRentalStay('all', event)" class="text-[11px] font-bold text-[#FF7A1A] hover:underline cursor-pointer">Reset</button>` : ''}
-              </div>
-              ${RENTAL_STAY_OPTIONS.map(opt => {
-                const active = normalizedStay === opt.value;
-                return `
-                  <button
-                    type="button"
-                    onclick="selectRentalStay('${opt.value}', event)"
-                    class="w-full flex items-start gap-3 p-3 rounded-xl border text-left transition cursor-pointer ${
-                      active
-                        ? 'bg-[#E6F7EF]/70 border-[#004B3B]/30 text-[#004B3B]'
-                        : 'border-transparent hover:bg-gray-50 text-gray-800'
-                    }"
-                  >
-                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                      active ? 'bg-[#004B3B] text-white' : 'bg-gray-100 text-gray-600'
-                    }">
-                      ${opt.icon}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="font-display font-bold text-xs sm:text-sm">${escapeHtml(opt.title)}</span>
-                        ${opt.badge ? `<span class="px-1.5 py-0.5 rounded-md bg-orange-100 text-[#FF7A1A] text-[10px] font-bold">${escapeHtml(opt.badge)}</span>` : ''}
-                      </div>
-                      <p class="text-[11px] text-gray-500 mt-0.5 leading-snug">${escapeHtml(opt.subtitle)}</p>
-                    </div>
-                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
-                      active ? 'bg-[#004B3B] text-white' : 'border border-gray-200 text-transparent'
-                    }">✓</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          ` : ''}
-        </div>
-
-        <!-- 3. Max Price (ETB) Popover + Numeric Input -->
-        <div class="relative lg:border-r border-gray-200/80" data-rental-popover="budget">
-          <div
-            onclick="if (rentalBrowseState.openMenu !== 'budget') toggleRentalMenu('budget', event)"
-            class="w-full lg:w-48 flex items-center justify-between gap-2 px-4 py-2 rounded-2xl lg:rounded-full transition cursor-pointer ${
-              rentalBrowseState.openMenu === 'budget' || rentalBrowseState.maxPrice
-                ? 'bg-[#E6F7EF]/60 text-[#004B3B]'
-                : 'hover:bg-gray-50 text-gray-900'
-            }"
-          >
-            <div class="min-w-0 flex-1">
-              <label for="rentalMax" class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Max Price (ETB)</label>
-              <input
-                id="rentalMax"
-                type="number"
-                value="${escapeHtml(rentalBrowseState.maxPrice)}"
-                onfocus="if (rentalBrowseState.openMenu !== 'budget') { rentalBrowseState.openMenu = 'budget'; rerenderKeepFocus(renderRentalsBrowseView); }"
-                oninput="rentalBrowseState.maxPrice = this.value; rerenderKeepFocus(renderRentalsBrowseView);"
-                placeholder="Any budget"
-                class="w-full text-sm font-display font-bold text-gray-900 placeholder:font-sans placeholder:font-normal placeholder:text-gray-400 bg-transparent focus:outline-none"
-              />
-              <span class="block text-[11px] text-gray-500 truncate">
-                ${rentalBrowseState.maxPrice ? `Up to ETB ${Number(rentalBrowseState.maxPrice).toLocaleString()}` : 'Tap for quick ETB tiers'}
-              </span>
-            </div>
-            <button
-              type="button"
-              onclick="toggleRentalMenu('budget', event)"
-              aria-label="Toggle budget presets"
-              class="p-1 rounded-full hover:bg-black/5 cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${rentalBrowseState.openMenu === 'budget' ? 'rotate-180 text-[#004B3B]' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-          </div>
-
-          ${rentalBrowseState.openMenu === 'budget' ? `
-            <div
-              onclick="event.stopPropagation()"
-              class="absolute left-0 lg:left-auto lg:right-0 mt-2.5 rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-3.5 z-50 w-80 max-w-[calc(100vw-2rem)] space-y-3"
-            >
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick ETB Budget Chips</span>
-                ${rentalBrowseState.maxPrice ? `
-                  <button type="button" onclick="selectRentalBudgetChip('', event)" class="text-[11px] font-bold text-[#FF7A1A] hover:underline cursor-pointer">Clear</button>
-                ` : ''}
-              </div>
-              <div class="flex flex-wrap gap-1.5">
-                ${RENTAL_BUDGET_CHIPS.map(chip => {
-                  const active = String(rentalBrowseState.maxPrice) === chip.value;
-                  return `
-                    <button
-                      type="button"
-                      onclick="selectRentalBudgetChip('${chip.value}', event)"
-                      class="px-3 py-1.5 rounded-xl text-xs font-display font-bold border transition cursor-pointer ${
-                        active
-                          ? 'bg-[#E6F7EF]/80 border-[#004B3B]/40 text-[#004B3B]'
-                          : 'bg-gray-50 border-gray-200 text-gray-700 hover:border-[#004B3B]/30 hover:bg-[#E6F7EF]/30'
-                      }"
-                    >
-                      ${escapeHtml(chip.label)}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
+            <div class="flex items-center gap-2 self-start">
               ${hasActiveFilters ? `
-                <div class="pt-2 border-t border-gray-100 flex items-center justify-between">
-                  <button type="button" onclick="resetRentalFilters(event)" class="text-xs font-bold text-[#FF7A1A] hover:underline cursor-pointer">Reset filters</button>
-                  <button type="button" onclick="toggleRentalMenu(null, event)" class="px-3.5 py-1.5 rounded-xl bg-[#004B3B] text-white text-xs font-bold cursor-pointer">Done</button>
-                </div>
+                <button type="button" onclick="resetRentalFilters(event)" class="px-3.5 py-2.5 rounded-full bg-orange-50 hover:bg-orange-100 text-[#FF7A1A] font-display font-bold text-xs transition cursor-pointer">✕ Reset filters</button>
               ` : ''}
+              <button onclick="openPostModal('rental')" class="px-5 py-2.5 rounded-full border-2 border-zetma-primary text-zetma-primary hover:bg-zetma-primary hover:text-white font-display font-bold text-sm transition cursor-pointer">+ List your place</button>
             </div>
-          ` : ''}
-        </div>
+          </div>
 
-        <!-- 4. Bedrooms Custom Popover (Replaces 2nd <select>) -->
-        <div class="relative" data-rental-popover="beds">
-          <button
-            type="button"
-            onclick="toggleRentalMenu('beds', event)"
-            aria-expanded="${rentalBrowseState.openMenu === 'beds'}"
-            class="w-full lg:w-44 flex items-center justify-between gap-2 px-4 py-2 rounded-2xl lg:rounded-full text-left transition cursor-pointer ${
-              rentalBrowseState.openMenu === 'beds' || rentalBrowseState.bedrooms !== 'any'
-                ? 'bg-[#E6F7EF]/60 text-[#004B3B]'
-                : 'hover:bg-gray-50 text-gray-900'
-            }"
-          >
-            <div class="min-w-0">
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Bedrooms</span>
-              <span class="block font-display font-bold text-sm truncate">${escapeHtml(currentBed.pill === 'Any' ? 'Any bedrooms' : `${currentBed.pill} Bedrooms`)}</span>
-              <span class="block text-[11px] text-gray-500 truncate">${escapeHtml(currentBed.title)}</span>
+          <div class="flex flex-col lg:flex-row lg:items-center gap-1.5 p-2 rounded-3xl lg:rounded-full bg-white border border-gray-200 shadow-md">
+            <div class="flex-1 flex items-center gap-2.5 px-4 py-2 rounded-2xl lg:rounded-full hover:bg-gray-50/80 transition lg:border-r border-gray-200/80">
+              <span class="w-8 h-8 rounded-full bg-[#E6F7EF] text-[#004B3B] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div class="flex-1 min-w-0">
+                <label for="rentalArea" class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Where in Addis</label>
+                <input id="rentalArea" type="search" value="${escapeHtml(rentalBrowseState.area)}" oninput="rentalBrowseState.area = this.value; rerenderKeepFocus(renderRentalsBrowseView);" placeholder="Bole, Piassa, near Edna Mall" class="w-full text-sm font-semibold text-gray-900 placeholder:font-normal placeholder:text-gray-400 bg-transparent focus:outline-none" />
+              </div>
             </div>
-            <svg class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${rentalBrowseState.openMenu === 'beds' ? 'rotate-180 text-[#004B3B]' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
 
-          ${rentalBrowseState.openMenu === 'beds' ? `
-            <div
-              onclick="event.stopPropagation()"
-              class="absolute right-0 mt-2.5 rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-3 z-50 w-80 max-w-[calc(100vw-2rem)] space-y-3"
-            >
-              <div>
-                <div class="px-1 pb-2 flex items-center justify-between">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick-select bedrooms</span>
-                  ${rentalBrowseState.bedrooms !== 'any' ? `
-                    <button type="button" onclick="selectRentalBedrooms('any', event)" class="text-[11px] font-bold text-[#FF7A1A] hover:underline cursor-pointer">Reset</button>
-                  ` : ''}
+            <div class="relative lg:border-r border-gray-200/80" data-rental-popover="stay">
+              <button type="button" onclick="toggleRentalMenu('stay', event)" aria-expanded="${rentalBrowseState.openMenu === 'stay'}" class="w-full lg:w-48 flex items-center justify-between gap-2 px-4 py-2 rounded-2xl lg:rounded-full text-left transition cursor-pointer ${rentalBrowseState.openMenu === 'stay' || normalizedStay !== 'all' ? 'bg-[#E6F7EF]/60 text-[#004B3B]' : 'hover:bg-gray-50 text-gray-900'}">
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Stay Length</span>
+                  <span class="block font-display font-bold text-sm truncate">${escapeHtml(currentStay.shortLabel)}</span>
+                  <span class="block text-[11px] text-gray-500 truncate">${escapeHtml(currentStay.shortSub)}</span>
                 </div>
-                <!-- Quick-Select Pill Buttons -->
-                <div class="grid grid-cols-5 gap-1.5">
-                  ${RENTAL_BED_OPTIONS.map(opt => {
-                    const active = String(rentalBrowseState.bedrooms) === opt.value;
+                <svg class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${rentalBrowseState.openMenu === 'stay' ? 'rotate-180 text-[#004B3B]' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              ${rentalBrowseState.openMenu === 'stay' ? `
+                <div onclick="event.stopPropagation()" class="absolute left-0 lg:left-auto lg:right-0 mt-2.5 rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-2.5 z-50 w-80 max-w-[calc(100vw-2rem)] space-y-1.5">
+                  <div class="px-2 py-1 flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Choose rental duration</span>
+                    ${normalizedStay !== 'all' ? `<button type="button" onclick="selectRentalStay('all', event)" class="text-[11px] font-bold text-[#FF7A1A] hover:underline cursor-pointer">Reset</button>` : ''}
+                  </div>
+                  ${RENTAL_STAY_OPTIONS.map(opt => {
+                    const active = normalizedStay === opt.value;
                     return `
-                      <button
-                        type="button"
-                        onclick="selectRentalBedrooms('${opt.value}', event)"
-                        class="py-2 rounded-xl font-display font-bold text-xs border transition cursor-pointer ${
-                          active
-                            ? 'bg-[#004B3B] border-[#004B3B] text-white shadow-xs'
-                            : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-[#E6F7EF]/50 hover:border-[#004B3B]/30'
-                        }"
-                      >
-                        ${escapeHtml(opt.pill)}
+                      <button type="button" onclick="selectRentalStay('${opt.value}', event)" class="w-full flex items-start gap-3 p-3 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[#E6F7EF]/70 border-[#004B3B]/30 text-[#004B3B]' : 'border-transparent hover:bg-gray-50 text-gray-800'}">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${active ? 'bg-[#004B3B] text-white' : 'bg-gray-100 text-gray-600'}">${opt.icon}</div>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="font-display font-bold text-xs sm:text-sm">${escapeHtml(opt.title)}</span>
+                            ${opt.badge ? `<span class="px-1.5 py-0.5 rounded-md bg-orange-100 text-[#FF7A1A] text-[10px] font-bold">${escapeHtml(opt.badge)}</span>` : ''}
+                          </div>
+                          <p class="text-[11px] text-gray-500 mt-0.5 leading-snug">${escapeHtml(opt.subtitle)}</p>
+                        </div>
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${active ? 'bg-[#004B3B] text-white' : 'border border-gray-200 text-transparent'}">✓</span>
                       </button>
                     `;
                   }).join('')}
                 </div>
-              </div>
-
-              <!-- Descriptive Rows Explaining Each Tier -->
-              <div class="space-y-1 pt-2 border-t border-gray-100">
-                ${RENTAL_BED_OPTIONS.slice(1).map(opt => {
-                  const active = String(rentalBrowseState.bedrooms) === opt.value;
-                  return `
-                    <button
-                      type="button"
-                      onclick="selectRentalBedrooms('${opt.value}', event)"
-                      class="w-full flex items-center justify-between gap-2 p-2 rounded-xl border text-left transition cursor-pointer ${
-                        active
-                          ? 'bg-[#E6F7EF]/70 border-[#004B3B]/30 text-[#004B3B]'
-                          : 'border-transparent hover:bg-gray-50 text-gray-800'
-                      }"
-                    >
-                      <div class="min-w-0">
-                        <div class="font-display font-bold text-xs">${escapeHtml(opt.title)}</div>
-                        <div class="text-[11px] text-gray-500">${escapeHtml(opt.desc)}</div>
-                      </div>
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                        active ? 'bg-[#004B3B] text-white' : 'border border-gray-200 text-transparent'
-                      }">✓</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
+              ` : ''}
             </div>
-          ` : ''}
-        </div>
-      </div>
 
-      <!-- Quick Landmark Chips + Reset Filter Pill -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          ${addisAreas.map(area => `
-            <button
-              onclick="rentalBrowseState.area = '${area === 'All Addis' ? '' : area}'; renderRentalsBrowseView();"
-              class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer ${
-                (rentalBrowseState.area === area || (area === 'All Addis' && !rentalBrowseState.area))
-                  ? 'bg-zetma-primary text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }"
-            ><svg class="w-3.5 h-3.5 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHtml(area)}</button>
-          `).join('')}
-        </div>
-      </div>
-
-      <!-- Rental Cards Grid -->
-      ${filtered.length === 0 ? `
-        <div class="py-16 text-center rounded-3xl border border-dashed border-gray-300 p-6 space-y-3">
-          <div>
-            <p class="font-display font-bold text-base text-gray-800">No rentals match these filters</p>
-            <p class="text-xs text-gray-500 mt-1">Try adjusting your area, stay length, or ETB budget range.</p>
-          </div>
-          ${hasActiveFilters ? `
-            <button type="button" onclick="resetRentalFilters(event)" class="px-4 py-2 rounded-xl bg-[#004B3B] text-white text-xs font-display font-bold cursor-pointer">
-              Reset all filters
-            </button>
-          ` : ''}
-        </div>
-      ` : `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          ${filtered.map(r => `
-            <article
-              onclick="window.location.hash='#/rental/${encodeURIComponent(r.id)}'"
-              class="group card-pop bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col cursor-pointer"
-            >
-              <div class="h-48 bg-gray-100 overflow-hidden relative">
-                ${renderImageOrLowData(r.coverUrl, r.title, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500')}
-                <button type="button" aria-label="Save" onclick="event.stopPropagation(); toggleSaveListing('${escapeHtml(r.id)}'); this.firstElementChild.textContent = savedListingIds.includes('${escapeHtml(r.id)}') ? '♥' : '♡';" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow text-zetma-orange text-lg flex items-center justify-center cursor-pointer"><span>${savedListingIds.includes(String(r.id)) ? '♥' : '♡'}</span></button>
-                <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 text-gray-900 text-xs font-display font-bold shadow-sm">ETB ${Number(r.price).toLocaleString()} / ${r.priceUnit === 'month' ? 'mo' : 'night'}</span>
-                ${r.sellerVerified ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 text-zetma-primary text-[10px] font-bold shadow">✓ Verified Host</span>` : ''}
+            <div class="relative lg:border-r border-gray-200/80" data-rental-popover="budget">
+              <div onclick="if (rentalBrowseState.openMenu !== 'budget') toggleRentalMenu('budget', event)" class="w-full lg:w-48 flex items-center justify-between gap-2 px-4 py-2 rounded-2xl lg:rounded-full transition cursor-pointer ${rentalBrowseState.openMenu === 'budget' || rentalBrowseState.maxPrice ? 'bg-[#E6F7EF]/60 text-[#004B3B]' : 'hover:bg-gray-50 text-gray-900'}">
+                <div class="min-w-0 flex-1">
+                  <label for="rentalMax" class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Max Price (ETB)</label>
+                  <input id="rentalMax" type="number" value="${escapeHtml(rentalBrowseState.maxPrice)}" onfocus="if (rentalBrowseState.openMenu !== 'budget') { rentalBrowseState.openMenu = 'budget'; rerenderKeepFocus(renderRentalsBrowseView, true); }" oninput="rentalBrowseState.maxPrice = this.value; rerenderKeepFocus(renderRentalsBrowseView);" placeholder="Any budget" class="w-full text-sm font-display font-bold text-gray-900 placeholder:font-sans placeholder:font-normal placeholder:text-gray-400 bg-transparent focus:outline-none" />
+                  <span class="block text-[11px] text-gray-500 truncate">${rentalBrowseState.maxPrice ? `Up to ETB ${Number(rentalBrowseState.maxPrice).toLocaleString()}` : 'Tap for quick ETB tiers'}</span>
+                </div>
+                <button type="button" onclick="toggleRentalMenu('budget', event)" aria-label="Toggle budget presets" class="p-1 rounded-full hover:bg-black/5 cursor-pointer">
+                  <svg class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${rentalBrowseState.openMenu === 'budget' ? 'rotate-180 text-[#004B3B]' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
               </div>
 
-              <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
-                <div>
-                  <div class="flex items-center justify-between text-xs text-gray-500 font-semibold">
-                    <span class="truncate"><svg class="w-3.5 h-3.5 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHtml(r.landmark)}</span>
-                    <span class="text-gray-800 font-bold">★ ${r.rating.toFixed(1)}</span>
+              ${rentalBrowseState.openMenu === 'budget' ? `
+                <div onclick="event.stopPropagation()" class="absolute left-0 lg:left-auto lg:right-0 mt-2.5 rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-3.5 z-50 w-80 max-w-[calc(100vw-2rem)] space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick ETB Budget Chips</span>
+                    ${rentalBrowseState.maxPrice ? `<button type="button" onclick="selectRentalBudgetChip('', event)" class="text-[11px] font-bold text-[#FF7A1A] hover:underline cursor-pointer">Clear</button>` : ''}
                   </div>
-                  <h3 class="font-display font-bold text-sm text-gray-900 mt-1 line-clamp-2">${escapeHtml(r.title)}</h3>
-                  <p class="text-xs text-gray-500 mt-0.5">${Number(r.bedrooms || 1)} bed • ${escapeHtml(r.amenities.slice(0, 3).join(' · '))}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${RENTAL_BUDGET_CHIPS.map(chip => {
+                      const active = String(rentalBrowseState.maxPrice) === chip.value;
+                      return `
+                        <button type="button" onclick="selectRentalBudgetChip('${chip.value}', event)" class="px-3 py-1.5 rounded-xl text-xs font-display font-bold border transition cursor-pointer ${active ? 'bg-[#E6F7EF]/80 border-[#004B3B]/40 text-[#004B3B]' : 'bg-gray-50 border-gray-200 text-gray-700 hover:border-[#004B3B]/30 hover:bg-[#E6F7EF]/30'}">${escapeHtml(chip.label)}</button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${hasActiveFilters ? `
+                    <div class="pt-2 border-t border-gray-100 flex items-center justify-between">
+                      <button type="button" onclick="resetRentalFilters(event)" class="text-xs font-bold text-[#FF7A1A] hover:underline cursor-pointer">Reset filters</button>
+                      <button type="button" onclick="toggleRentalMenu(null, event)" class="px-3.5 py-1.5 rounded-xl bg-[#004B3B] text-white text-xs font-bold cursor-pointer">Done</button>
+                    </div>
+                  ` : ''}
                 </div>
+              ` : ''}
+            </div>
 
-                <div class="pt-3 border-t border-gray-100 flex items-baseline justify-between">
+            <div class="relative" data-rental-popover="beds">
+              <button type="button" onclick="toggleRentalMenu('beds', event)" aria-expanded="${rentalBrowseState.openMenu === 'beds'}" class="w-full lg:w-44 flex items-center justify-between gap-2 px-4 py-2 rounded-2xl lg:rounded-full text-left transition cursor-pointer ${rentalBrowseState.openMenu === 'beds' || rentalBrowseState.bedrooms !== 'any' ? 'bg-[#E6F7EF]/60 text-[#004B3B]' : 'hover:bg-gray-50 text-gray-900'}">
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-500">Bedrooms</span>
+                  <span class="block font-display font-bold text-sm truncate">${escapeHtml(currentBed.pill === 'Any' ? 'Any bedrooms' : `${currentBed.pill} Bedrooms`)}</span>
+                  <span class="block text-[11px] text-gray-500 truncate">${escapeHtml(currentBed.title)}</span>
+                </div>
+                <svg class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200 ${rentalBrowseState.openMenu === 'beds' ? 'rotate-180 text-[#004B3B]' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              ${rentalBrowseState.openMenu === 'beds' ? `
+                <div onclick="event.stopPropagation()" class="absolute right-0 mt-2.5 rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-3 z-50 w-80 max-w-[calc(100vw-2rem)] space-y-3">
                   <div>
-                    <span class="font-display font-extrabold text-base text-zetma-primary">ETB ${Number(r.price).toLocaleString()}</span>
-                    <span class="text-xs text-gray-500 font-medium"> / ${r.priceUnit === 'month' ? 'month' : 'night'}</span>
+                    <div class="px-1 pb-2 flex items-center justify-between">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick-select bedrooms</span>
+                      ${rentalBrowseState.bedrooms !== 'any' ? `<button type="button" onclick="selectRentalBedrooms('any', event)" class="text-[11px] font-bold text-[#FF7A1A] hover:underline cursor-pointer">Reset</button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                      ${RENTAL_BED_OPTIONS.map(opt => {
+                        const active = String(rentalBrowseState.bedrooms) === opt.value;
+                        return `
+                          <button type="button" onclick="selectRentalBedrooms('${opt.value}', event)" class="py-2 rounded-xl font-display font-bold text-xs border transition cursor-pointer ${active ? 'bg-[#004B3B] border-[#004B3B] text-white shadow-xs' : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-[#E6F7EF]/50 hover:border-[#004B3B]/30'}">${escapeHtml(opt.pill)}</button>
+                        `;
+                      }).join('')}
+                    </div>
                   </div>
-                  <span class="text-xs font-bold text-zetma-orange">View stay →</span>
+
+                  <div class="space-y-1 pt-2 border-t border-gray-100">
+                    ${RENTAL_BED_OPTIONS.slice(1).map(opt => {
+                      const active = String(rentalBrowseState.bedrooms) === opt.value;
+                      return `
+                        <button type="button" onclick="selectRentalBedrooms('${opt.value}', event)" class="w-full flex items-center justify-between gap-2 p-2 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[#E6F7EF]/70 border-[#004B3B]/30 text-[#004B3B]' : 'border-transparent hover:bg-gray-50 text-gray-800'}">
+                          <div class="min-w-0">
+                            <div class="font-display font-bold text-xs">${escapeHtml(opt.title)}</div>
+                            <div class="text-[11px] text-gray-500">${escapeHtml(opt.desc)}</div>
+                          </div>
+                          <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${active ? 'bg-[#004B3B] text-white' : 'border border-gray-200 text-transparent'}">✓</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
                 </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${addisAreas.map(area => `
+                <button onclick="rentalBrowseState.area = '${area === 'All Addis' ? '' : area}'; renderRentalsBrowseView();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer ${(rentalBrowseState.area === area || (area === 'All Addis' && !rentalBrowseState.area)) ? 'bg-zetma-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}"><svg class="w-3.5 h-3.5 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHtml(area)}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="py-16 text-center rounded-3xl border border-dashed border-gray-300 p-6 space-y-3">
+              <div>
+                <p class="font-display font-bold text-base text-gray-800">No rentals match these filters</p>
+                <p class="text-xs text-gray-500 mt-1">Try adjusting your area, stay length, or ETB budget range.</p>
               </div>
-            </article>
-          `).join('')}
+              ${hasActiveFilters ? `
+                <button type="button" onclick="resetRentalFilters(event)" class="px-4 py-2 rounded-xl bg-[#004B3B] text-white text-xs font-display font-bold cursor-pointer">Reset all filters</button>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              ${filtered.map(r => `
+                <article onclick="window.location.hash='#/rental/${encodeURIComponent(r.id)}'" class="group card-pop bg-white rounded-3xl border border-gray-100 overflow-hidden flex flex-col cursor-pointer">
+                  <div class="h-48 bg-gray-100 overflow-hidden relative">
+                    ${renderImageOrLowData(r.coverUrl, r.title, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500')}
+                    <button type="button" aria-label="Save" onclick="event.stopPropagation(); toggleSaveListing('${escapeHtml(r.id)}'); this.firstElementChild.textContent = savedListingIds.includes('${escapeHtml(r.id)}') ? '♥' : '♡';" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow text-zetma-orange text-lg flex items-center justify-center cursor-pointer"><span>${savedListingIds.includes(String(r.id)) ? '♥' : '♡'}</span></button>
+                    <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 text-gray-900 text-xs font-display font-bold shadow-sm">ETB ${Number(r.price).toLocaleString()} / ${r.priceUnit === 'month' ? 'mo' : 'night'}</span>
+                    ${r.sellerVerified ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 text-zetma-primary text-[10px] font-bold shadow">✓ Verified Host</span>` : ''}
+                  </div>
+
+                  <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                    <div>
+                      <div class="flex items-center justify-between text-xs text-gray-500 font-semibold">
+                        <span class="truncate"><svg class="w-3.5 h-3.5 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHtml(r.landmark)}</span>
+                        <span class="text-gray-800 font-bold">★ ${r.rating.toFixed(1)}</span>
+                      </div>
+                      <h3 class="font-display font-bold text-sm text-gray-900 mt-1 line-clamp-2">${escapeHtml(r.title)}</h3>
+                      <p class="text-xs text-gray-500 mt-0.5">${Number(r.bedrooms || 1)} bed • ${escapeHtml(r.amenities.slice(0, 3).join(' · '))}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100 flex items-baseline justify-between">
+                      <div>
+                        <span class="font-display font-extrabold text-base text-zetma-primary">ETB ${Number(r.price).toLocaleString()}</span>
+                        <span class="text-xs text-gray-500 font-medium"> / ${r.priceUnit === 'month' ? 'month' : 'night'}</span>
+                      </div>
+                      <span class="text-xs font-bold text-zetma-orange">View stay →</span>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `}
         </div>
-      `}
-    </div>
-  `;
-}
+      `;
+    }
 
     // =====================================================================
-    // VIEW 4: RENTAL DETAIL (`#/rental/ID`) + BOOKING + DIGITAL ACCESS CODE
+    // VIEW 4: RENTAL DETAIL + OWNER EDIT / DELETE CONTROLS
     // =====================================================================
     async function renderRentalDetailView(rentalId) {
+      const client = getSupabaseClient();
       const r = liveListings.find(l => String(l.id) === String(rentalId));
       const viewport = document.getElementById('appViewport');
       if (!r) {
@@ -2429,11 +2115,10 @@ function selectPostPriceUnit(unit, event) {
         return;
       }
 
-      // Check if current user has a confirmed deal on this rental to unlock the digital access code
       let hasConfirmedBooking = false;
-      if (currentSession?.user) {
+      if (client && currentSession?.user) {
         try {
-          const { data: deals } = await sb
+          const { data: deals } = await client
             .from('deals')
             .select('id, status')
             .eq('listing_id', r.id);
@@ -2448,7 +2133,10 @@ function selectPostPriceUnit(unit, event) {
 
       viewport.innerHTML = `
         <div class="space-y-6">
-          <a href="#/rentals" class="inline-flex items-center gap-1 text-xs font-bold text-zetma-primary hover:underline">← Back to Rentals</a>
+          <div class="flex items-center justify-between gap-3">
+            <a href="#/rentals" class="inline-flex items-center gap-1 text-xs font-bold text-zetma-primary hover:underline">← Back to Rentals</a>
+            ${ownerActionButtonsHtml(r, '#/rentals')}
+          </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -2457,7 +2145,6 @@ function selectPostPriceUnit(unit, event) {
             </div>
           </div>
 
-          <!-- Photo Gallery -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2 h-64 sm:h-80 rounded-3xl overflow-hidden bg-gray-100 border border-gray-200">
               ${renderImageOrLowData(r.coverUrl, r.title)}
@@ -2472,9 +2159,7 @@ function selectPostPriceUnit(unit, event) {
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left 7 Cols: Description, Amenities, Host, Map, Digital Access Code -->
             <div class="lg:col-span-7 space-y-6">
-              <!-- Host Info -->
               <div class="flex items-center justify-between p-4 rounded-2xl bg-gray-50 border border-gray-200">
                 <a href="${r.ownerId ? `#/u/${encodeURIComponent(r.ownerId)}` : '#/profile'}" class="flex items-center gap-3 group">
                   <div class="w-11 h-11 rounded-full bg-zetma-primary text-white font-display font-bold flex items-center justify-center">
@@ -2488,18 +2173,14 @@ function selectPostPriceUnit(unit, event) {
                     <div class="text-xs text-gray-500">Addis Ababa Host</div>
                   </div>
                 </a>
-                <button onclick="contactListingOwner('${escapeHtml(r.id)}')" class="px-3.5 py-2 rounded-xl border border-gray-300 hover:bg-white text-xs font-bold cursor-pointer">
-                  Contact host
-                </button>
+                ${isMyListing(r) ? '' : `<button onclick="contactListingOwner('${escapeHtml(r.id)}')" class="px-3.5 py-2 rounded-xl border border-gray-300 hover:bg-white text-xs font-bold cursor-pointer">Contact host</button>`}
               </div>
 
-              <!-- Description -->
               <div class="space-y-2">
                 <h2 class="font-display font-bold text-lg text-gray-900">About This Stay</h2>
                 <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">${escapeHtml(r.description || 'Clean, comfortable property in Addis Ababa.')}</p>
               </div>
 
-              <!-- Amenities (Wi-Fi, Water, Generator, Parking) -->
               <div class="space-y-3">
                 <h3 class="font-display font-bold text-base text-gray-900">Amenities</h3>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -2515,7 +2196,6 @@ function selectPostPriceUnit(unit, event) {
                 </div>
               </div>
 
-              <!-- Short-Term Digital Access Code Box -->
               ${r.priceUnit === 'night' ? `
                 <div class="p-4 rounded-2xl border border-zetma-orange/40 bg-orange-50/50 space-y-1">
                   <div class="flex items-center justify-between">
@@ -2531,7 +2211,6 @@ function selectPostPriceUnit(unit, event) {
                 </div>
               ` : ''}
 
-              <!-- Simple Area Map of Addis Ababa -->
               <div class="space-y-2">
                 <h3 class="font-display font-bold text-base text-gray-900">Area Map — ${escapeHtml(r.landmark)}</h3>
                 <div class="rounded-2xl overflow-hidden border border-gray-200 bg-zetma-mint/30 p-4 flex items-center justify-between">
@@ -2539,19 +2218,11 @@ function selectPostPriceUnit(unit, event) {
                     <div class="font-display font-bold text-sm text-zetma-primary"><svg class="w-3.5 h-3.5 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> ${escapeHtml(r.landmark)}, Addis Ababa</div>
                     <p class="text-xs text-gray-600">Exact building pin and directions shared after booking confirmation.</p>
                   </div>
-                  <a
-                    href="https://www.openstreetmap.org/search?query=${encodeURIComponent(r.landmark + ' Addis Ababa Ethiopia')}"
-                    target="_blank"
-                    rel="noopener"
-                    class="px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs font-bold text-zetma-primary hover:bg-gray-50 shrink-0"
-                  >
-                    Open Map ↗
-                  </a>
+                  <a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(r.landmark + ' Addis Ababa Ethiopia')}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs font-bold text-zetma-primary hover:bg-gray-50 shrink-0">Open Map ↗</a>
                 </div>
               </div>
             </div>
 
-            <!-- Right 5 Cols: Booking Request Box -->
             <div class="lg:col-span-5 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 space-y-4 sticky top-24">
               <div class="flex items-baseline justify-between border-b border-gray-100 pb-3">
                 <div>
@@ -2577,11 +2248,7 @@ function selectPostPriceUnit(unit, event) {
                 <span id="bookingTotalAmount" class="text-sm text-zetma-primary">ETB ${(r.price * 2).toLocaleString()}</span>
               </div>
 
-              <button
-                type="button"
-                onclick="submitRentalBookingRequest('${escapeHtml(r.id)}')"
-                class="w-full py-3.5 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow transition cursor-pointer"
-              >
+              <button type="button" onclick="submitRentalBookingRequest('${escapeHtml(r.id)}')" class="w-full py-3.5 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow transition cursor-pointer">
                 Request to Book
               </button>
 
@@ -2613,16 +2280,18 @@ function selectPostPriceUnit(unit, event) {
         openAuthDrawer();
         return;
       }
+      const client = getSupabaseClient();
+      if (!client) return;
       const s = document.getElementById('bookStart')?.value || '';
       const e = document.getElementById('bookEnd')?.value || '';
       const totalText = document.getElementById('bookingTotalAmount')?.textContent || '';
       const r = liveListings.find(l => String(l.id) === String(listingId));
 
       try {
-        const { data: convId, error } = await sb.rpc('start_conversation', { p_listing_id: listingId });
+        const { data: convId, error } = await client.rpc('start_conversation', { p_listing_id: listingId });
         if (error) throw error;
         const msgBody = `📅 Booking Request for "${r ? r.title : 'Rental'}"\nCheck-in: ${s}\nCheck-out: ${e}\nEstimated Total: ${totalText}\nPlease let me know if these dates are available!`;
-        await sb.from('messages').insert({
+        await client.from('messages').insert({
           conversation_id: convId,
           sender_id: currentSession.user.id,
           body: msgBody
@@ -2635,9 +2304,10 @@ function selectPostPriceUnit(unit, event) {
     }
 
     // =====================================================================
-    // VIEW 5: PROFILE PAGE (`#/profile` and `#/u/ID`)
+    // VIEW 5: PROFILE PAGE + EDIT & DELETE MY LISTINGS
     // =====================================================================
     async function renderProfileView(targetUserId) {
+      const client = getSupabaseClient();
       const viewport = document.getElementById('appViewport');
       const isOwnProfile = !targetUserId || (currentSession?.user && String(targetUserId) === String(currentSession.user.id));
 
@@ -2657,16 +2327,15 @@ function selectPostPriceUnit(unit, event) {
 
       if (isOwnProfile) {
         profileData = (await fetchMyProfile()) || {};
-      } else {
-        const { data } = await sb.from('profiles').select('id, full_name, bio, is_verified, created_at').eq('id', uid).maybeSingle();
+      } else if (client) {
+        const { data } = await client.from('profiles').select('id, full_name, bio, is_verified, created_at').eq('id', uid).maybeSingle();
         profileData = data || { id: uid, full_name: 'Zetma Member' };
       }
 
-      // Check if a deal is agreed between current user and targetUserId before showing phone
       let dealAgreed = false;
-      if (!isOwnProfile && currentSession?.user) {
+      if (client && !isOwnProfile && currentSession?.user) {
         try {
-          const { data: deals } = await sb.from('deals').select('id, status');
+          const { data: deals } = await client.from('deals').select('id, status');
           if (Array.isArray(deals)) {
             dealAgreed = deals.some(d => ['agreed', 'confirmed', 'completed'].includes(String(d.status || '').toLowerCase()));
           }
@@ -2677,19 +2346,18 @@ function selectPostPriceUnit(unit, event) {
       const myGigs = userListings.filter(l => l.type === 'gig');
       const myRentals = userListings.filter(l => l.type === 'rental');
 
-      // Reviews received
       let reviewsReceived = [];
-      try {
-        const { data: revs } = await sb.from('ratings').select('*').eq('reviewee_id', uid);
-        if (Array.isArray(revs)) reviewsReceived = revs;
-      } catch (e) {}
-
-      // Deals count
       let dealsCount = 0;
-      try {
-        const { data: dList } = await sb.from('deals').select('id');
-        if (Array.isArray(dList)) dealsCount = dList.length;
-      } catch (e) {}
+      if (client) {
+        try {
+          const [revRes, dealRes] = await Promise.all([
+            client.from('ratings').select('*').eq('reviewee_id', uid),
+            client.from('deals').select('id')
+          ]);
+          if (Array.isArray(revRes.data)) reviewsReceived = revRes.data;
+          if (Array.isArray(dealRes.data)) dealsCount = dealRes.data.length;
+        } catch (e) {}
+      }
 
       const memberSince = profileData.created_at
         ? new Date(profileData.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
@@ -2700,7 +2368,6 @@ function selectPostPriceUnit(unit, event) {
 
       viewport.innerHTML = `
         <div class="space-y-8">
-          <!-- Profile Header Card -->
           <div class="p-6 sm:p-8 rounded-3xl hero-bg text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div class="flex items-center gap-4">
               <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-zetma-primary font-display font-extrabold text-2xl flex items-center justify-center shrink-0 overflow-hidden">
@@ -2723,31 +2390,23 @@ function selectPostPriceUnit(unit, event) {
             </div>
 
             ${!isOwnProfile ? `
-              <button
-                onclick="contactUserFromProfile('${escapeHtml(uid)}')"
-                class="self-start sm:self-center px-5 py-3 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow cursor-pointer shrink-0"
-              >
+              <button onclick="contactUserFromProfile('${escapeHtml(uid)}')" class="self-start sm:self-center px-5 py-3 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow cursor-pointer shrink-0">
                 Contact ${escapeHtml(displayName.split(' ')[0])}
               </button>
             ` : ''}
           </div>
 
-          <!-- ID Verification Banner (Own Profile Only) -->
           ${isOwnProfile && !isVerified ? `
             <div class="p-4 rounded-2xl bg-orange-50 border border-zetma-orange/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="text-xs sm:text-sm text-gray-800">
                 <strong class="font-display font-bold">ID Verification Incomplete:</strong> Verified members get 3× more gig orders and rental bookings in Addis Ababa.
               </div>
-              <button
-                onclick="showToast('Upload your Kebele ID or Passport in Edit Profile below to request verification.')"
-                class="px-4 py-2 rounded-xl bg-zetma-orange text-white text-xs font-bold shrink-0 cursor-pointer"
-              >
+              <button onclick="showToast('Upload your Kebele ID or Passport in Edit Profile below to request verification.')" class="px-4 py-2 rounded-xl bg-zetma-orange text-white text-xs font-bold shrink-0 cursor-pointer">
                 Finish Verification →
               </button>
             </div>
           ` : ''}
 
-          <!-- Phone Privacy Notice / Display -->
           <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between text-xs">
             <div>
               <span class="font-bold text-gray-700">📞 Phone Number: </span>
@@ -2760,7 +2419,6 @@ function selectPostPriceUnit(unit, event) {
             </div>
           </div>
 
-          <!-- 4 Stats Row -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div class="p-4 rounded-2xl border border-gray-200 bg-white text-center">
               <div class="text-xs text-gray-500 font-semibold">Rating</div>
@@ -2790,10 +2448,18 @@ function selectPostPriceUnit(unit, event) {
               ? `<p class="text-xs text-gray-500 p-4 rounded-2xl bg-gray-50 border border-gray-200">No active gigs posted yet.</p>`
               : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   ${myGigs.map(g => `
-                    <a href="#/gig/${encodeURIComponent(g.id)}" class="p-4 rounded-2xl border border-gray-200 hover:border-zetma-primary transition block">
-                      <div class="font-display font-bold text-sm text-gray-900 line-clamp-1">${escapeHtml(g.title)}</div>
-                      <div class="text-xs text-zetma-primary font-bold mt-1">Starting at ETB ${Number(g.price).toLocaleString()}</div>
-                    </a>
+                    <div class="p-4 rounded-2xl border border-gray-200 bg-white flex flex-col justify-between gap-3">
+                      <a href="#/gig/${encodeURIComponent(g.id)}" class="hover:text-zetma-primary transition block">
+                        <div class="font-display font-bold text-sm text-gray-900 line-clamp-1">${escapeHtml(g.title)}</div>
+                        <div class="text-xs text-zetma-primary font-bold mt-1">Starting at ETB ${Number(g.price).toLocaleString()}</div>
+                      </a>
+                      ${isOwnProfile ? `
+                        <div class="flex items-center gap-2 pt-2 border-t border-gray-100">
+                          <button type="button" onclick="openEditListingModal('${escapeHtml(g.id)}')" class="px-3 py-1.5 rounded-lg border border-zetma-primary text-zetma-primary hover:bg-zetma-mint/50 text-xs font-bold cursor-pointer">Edit</button>
+                          <button type="button" onclick="handleDeleteListing('${escapeHtml(g.id)}', '#/profile')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold cursor-pointer">Delete</button>
+                        </div>
+                      ` : ''}
+                    </div>
                   `).join('')}
                 </div>`
             }
@@ -2809,16 +2475,23 @@ function selectPostPriceUnit(unit, event) {
               ? `<p class="text-xs text-gray-500 p-4 rounded-2xl bg-gray-50 border border-gray-200">No active rentals posted yet.</p>`
               : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   ${myRentals.map(r => `
-                    <a href="#/rental/${encodeURIComponent(r.id)}" class="p-4 rounded-2xl border border-gray-200 hover:border-zetma-primary transition block">
-                      <div class="font-display font-bold text-sm text-gray-900 line-clamp-1">${escapeHtml(r.title)}</div>
-                      <div class="text-xs text-zetma-primary font-bold mt-1">ETB ${Number(r.price).toLocaleString()} / ${escapeHtml(r.priceUnit)}</div>
-                    </a>
+                    <div class="p-4 rounded-2xl border border-gray-200 bg-white flex flex-col justify-between gap-3">
+                      <a href="#/rental/${encodeURIComponent(r.id)}" class="hover:text-zetma-primary transition block">
+                        <div class="font-display font-bold text-sm text-gray-900 line-clamp-1">${escapeHtml(r.title)}</div>
+                        <div class="text-xs text-zetma-primary font-bold mt-1">ETB ${Number(r.price).toLocaleString()} / ${escapeHtml(r.priceUnit)}</div>
+                      </a>
+                      ${isOwnProfile ? `
+                        <div class="flex items-center gap-2 pt-2 border-t border-gray-100">
+                          <button type="button" onclick="openEditListingModal('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded-lg border border-zetma-primary text-zetma-primary hover:bg-zetma-mint/50 text-xs font-bold cursor-pointer">Edit</button>
+                          <button type="button" onclick="handleDeleteListing('${escapeHtml(r.id)}', '#/profile')" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold cursor-pointer">Delete</button>
+                        </div>
+                      ` : ''}
+                    </div>
                   `).join('')}
                 </div>`
             }
           </div>
 
-          <!-- Reviews Received Section -->
           <div class="space-y-3">
             <h2 class="font-display font-bold text-lg text-gray-900">Reviews Received (${reviewsReceived.length})</h2>
             ${reviewsReceived.length === 0
@@ -2834,7 +2507,6 @@ function selectPostPriceUnit(unit, event) {
             }
           </div>
 
-          <!-- Edit Profile Form (Own Profile Only) -->
           ${isOwnProfile ? `
             <div class="p-6 rounded-3xl border border-gray-200 bg-gray-50 space-y-4 max-w-xl">
               <h2 class="font-display font-bold text-lg text-gray-900">Edit Profile</h2>
@@ -2867,7 +2539,8 @@ function selectPostPriceUnit(unit, event) {
 
     async function handleSaveProfilePage(event) {
       event.preventDefault();
-      if (!currentSession?.user) return;
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) return;
       const f = event.target;
       const btn = document.getElementById('saveProfileBtn');
       btn.disabled = true;
@@ -2880,9 +2553,9 @@ function selectPostPriceUnit(unit, event) {
         if (file) {
           const ext = file.type === 'image/png' ? 'png' : 'jpg';
           const path = `${uid}/avatar-${Date.now()}.${ext}`;
-          const { error: upErr } = await sb.storage.from('listing-photos').upload(path, file, { contentType: file.type });
+          const { error: upErr } = await client.storage.from('listing-photos').upload(path, file, { contentType: file.type });
           if (!upErr) {
-            uploadedAvatarUrl = sb.storage.from('listing-photos').getPublicUrl(path).data.publicUrl;
+            uploadedAvatarUrl = client.storage.from('listing-photos').getPublicUrl(path).data.publicUrl;
           }
         }
 
@@ -2892,14 +2565,13 @@ function selectPostPriceUnit(unit, event) {
           bio: f.elements['bio'].value.trim() || null
         };
 
-        let { error } = await sb.from('profiles').update({
+        let { error } = await client.from('profiles').update({
           ...basePayload,
           ...(uploadedAvatarUrl ? { avatar_url: uploadedAvatarUrl } : {})
         }).eq('id', uid);
 
         if (error) {
-          // Fallback if avatar_url column isn't created yet
-          const retry = await sb.from('profiles').update(basePayload).eq('id', uid);
+          const retry = await client.from('profiles').update(basePayload).eq('id', uid);
           error = retry.error;
         }
         if (error) throw error;
@@ -2921,8 +2593,10 @@ function selectPostPriceUnit(unit, event) {
         openAuthDrawer();
         return;
       }
+      const client = getSupabaseClient();
+      if (!client) return;
       try {
-        const { data: convId, error } = await sb.rpc('start_conversation', { p_listing_id: listingId });
+        const { data: convId, error } = await client.rpc('start_conversation', { p_listing_id: listingId });
         if (error) throw error;
         window.location.hash = `#/messages/${encodeURIComponent(convId)}`;
       } catch (err) {
@@ -2940,7 +2614,7 @@ function selectPostPriceUnit(unit, event) {
     }
 
     // =====================================================================
-    // VIEW 6: MESSAGES (`#/messages` and `#/messages/ID`)
+    // VIEW 6: MESSAGES
     // =====================================================================
     async function renderMessagesListView() {
       const viewport = document.getElementById('appViewport');
@@ -2953,9 +2627,11 @@ function selectPostPriceUnit(unit, event) {
         `;
         return;
       }
+      const client = getSupabaseClient();
+      if (!client) return;
 
       const me = currentSession.user.id;
-      const { data: convs, error } = await sb
+      const { data: convs, error } = await client
         .from('conversations')
         .select('id, seeker_id, provider_id, created_at, listings(title)')
         .order('created_at', { ascending: false });
@@ -2968,12 +2644,11 @@ function selectPostPriceUnit(unit, event) {
       const otherIds = [...new Set((convs || []).map(c => c.seeker_id === me ? c.provider_id : c.seeker_id))];
       let namesMap = {};
       if (otherIds.length) {
-        const { data: ps } = await sb.from('profiles').select('id, full_name').in('id', otherIds);
+        const { data: ps } = await client.from('profiles').select('id, full_name').in('id', otherIds);
         namesMap = Object.fromEntries((ps || []).map(p => [p.id, p.full_name]));
       }
 
-      // Count unread per conversation
-      const { data: incomingMsgs } = await sb
+      const { data: incomingMsgs } = await client
         .from('messages')
         .select('id, conversation_id, sender_id, is_read')
         .neq('sender_id', me);
@@ -2999,10 +2674,7 @@ function selectPostPriceUnit(unit, event) {
                 const other = c.seeker_id === me ? c.provider_id : c.seeker_id;
                 const unreadCount = unreadByConv[c.id] || 0;
                 return `
-                  <a
-                    href="#/messages/${encodeURIComponent(c.id)}"
-                    class="flex items-center justify-between p-4 rounded-2xl border ${unreadCount > 0 ? 'border-zetma-orange bg-orange-50/30' : 'border-gray-200 bg-white'} hover:border-zetma-primary transition"
-                  >
+                  <a href="#/messages/${encodeURIComponent(c.id)}" class="flex items-center justify-between p-4 rounded-2xl border ${unreadCount > 0 ? 'border-zetma-orange bg-orange-50/30' : 'border-gray-200 bg-white'} hover:border-zetma-primary transition">
                     <div class="flex items-center gap-3 min-w-0">
                       <div class="w-10 h-10 rounded-full bg-zetma-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
                         ${escapeHtml((namesMap[other] || 'Z').charAt(0).toUpperCase())}
@@ -3042,31 +2714,23 @@ function selectPostPriceUnit(unit, event) {
           <div id="threadMessagesBox" class="h-96 overflow-y-auto p-4 rounded-3xl bg-gray-50 border border-gray-200 space-y-3"></div>
 
           <form onsubmit="handleSendThreadMessage(event, '${escapeHtml(convId)}')" class="flex gap-2">
-            <input
-              id="threadMsgInput"
-              type="text"
-              required
-              maxlength="1000"
-              placeholder="Write a message..."
-              class="flex-1 px-4 py-3 rounded-2xl bg-white border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-zetma-primary"
-            />
-            <button type="submit" class="px-6 py-3 rounded-2xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm cursor-pointer">
-              Send
-            </button>
+            <input id="threadMsgInput" type="text" required maxlength="1000" placeholder="Write a message..." class="flex-1 px-4 py-3 rounded-2xl bg-white border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm cursor-pointer">Send</button>
           </form>
         </div>
       `;
 
       await loadAndMarkThreadRead(convId);
-      window._activeChatPoll = setInterval(() => loadAndMarkThreadRead(convId), 5000);
+      window._activeChatPoll = setInterval(() => loadAndMarkThreadRead(convId), 12000);
     }
 
     async function loadAndMarkThreadRead(convId) {
+      const client = getSupabaseClient();
       const box = document.getElementById('threadMessagesBox');
-      if (!box || !currentSession?.user) return;
+      if (!client || !box || !currentSession?.user) return;
       const me = currentSession.user.id;
 
-      const { data: msgs, error } = await sb
+      const { data: msgs, error } = await client
         .from('messages')
         .select('id, sender_id, body, created_at')
         .eq('conversation_id', convId)
@@ -3074,7 +2738,6 @@ function selectPostPriceUnit(unit, event) {
 
       if (error) return;
 
-      // Mark incoming messages in this thread as read (local + DB if column exists)
       const incomingIds = (msgs || []).filter(m => m.sender_id !== me).map(m => m.id);
       if (incomingIds.length) {
         let changed = false;
@@ -3088,7 +2751,7 @@ function selectPostPriceUnit(unit, event) {
           localStorage.setItem('zetma_read_msgs', JSON.stringify(readMessageIds));
         }
         try {
-          await sb.from('messages').update({ is_read: true }).in('id', incomingIds);
+          await client.from('messages').update({ is_read: true }).in('id', incomingIds);
         } catch (e) {}
         await refreshUnreadCount();
       }
@@ -3110,11 +2773,12 @@ function selectPostPriceUnit(unit, event) {
 
     async function handleSendThreadMessage(event, convId) {
       event.preventDefault();
+      const client = getSupabaseClient();
       const input = document.getElementById('threadMsgInput');
       const body = input.value.trim();
-      if (!body || !currentSession?.user) return;
+      if (!client || !body || !currentSession?.user) return;
       input.value = '';
-      const { error } = await sb.from('messages').insert({
+      const { error } = await client.from('messages').insert({
         conversation_id: convId,
         sender_id: currentSession.user.id,
         body
@@ -3128,7 +2792,7 @@ function selectPostPriceUnit(unit, event) {
     }
 
     // =====================================================================
-    // VIEW 7: SETTINGS PAGE (`#/settings`)
+    // VIEW 7: SETTINGS & TRANSLATIONS
     // =====================================================================
     const LANGS = [['en', 'English'], ['am', 'አማርኛ'], ['om', 'Afaan Oromoo'], ['ti', 'ትግርኛ']];
     const ROWS = [
@@ -3155,9 +2819,6 @@ function selectPostPriceUnit(unit, event) {
       ['Continue with Google','በጎግል ቀጥል','Google’n itti fufi','ብጎግል ቀጥል'],
       ['Explore Gigs','ስራዎችን ያስሱ','Hojiilee ilaali','ስራሕቲ ድሰስ'],['Browse Rentals','ኪራዮችን ያስሱ','Kireeffannaa ilaali','ክራይ ድሰስ'],
       ['Post a Gig','ስራ ለጥፍ','Hojii maxxansi','ስራሕ ለጥፍ'],['Post a Rental','ኪራይ ለጥፍ','Kireeffannaa maxxansi','ክራይ ለጥፍ'],
-      ['Search gigs or Addis rentals...','ስራዎችን ወይም የአዲስ ኪራዮችን ይፈልጉ...','Hojiiwwan ykn kireeffannaa Finfinnee barbaadi...','ስራሕቲ ወይ ክራይ ኣዲስ ድለዩ...'],
-      ['Search gigs or Addis Ababa rentals...','ስራዎችን ወይም የአዲስ አበባ ኪራዮችን ይፈልጉ...','Hojiiwwan ykn kireeffannaa Finfinnee barbaadi...','ስራሕቲ ወይ ክራይ ኣዲስ ኣበባ ድለዩ...'],
-      // Gig detail page
       ['Back to Gigs','ወደ ስራዎች ተመለስ','Gara hojiileetti deebiʼi','ናብ ስራሕቲ ተመለስ'],
       ['About this gig','ስለዚህ ስራ','Waaʼee hojii kanaa','ብዛዕባ እዚ ስራሕ'],
       ['Basic','መሠረታዊ','Buʼuuraa','መሰረታዊ'],['Standard','መደበኛ','Idilee','ስሩዕ'],['Premium','ፕሪሚየም','Piriimiyeemii','ፕሪሚየም'],
@@ -3180,14 +2841,7 @@ function selectPostPriceUnit(unit, event) {
       ['No reviews yet','እስካሁን ግምገማ የለም','Hanga ammaatti yaadni hin jiru','ክሳብ ሕጂ ርእይቶ የለን'],
       ['Work with this seller and be the first to leave a review.','ከዚህ ሻጭ ጋር ይስሩ እና የመጀመሪያውን ግምገማ ይተዉ።','Gurguraa kana waliin hojjedhaa yaada jalqabaa kennaa.','ምስዚ ሻያጢ ስርሑ፣ ቀዳማይ ርእይቶ ድማ ሃቡ።'],
       ['Show all reviews','ሁሉንም ግምገማዎች አሳይ','Yaadota hunda agarsiisi','ኩሉ ርእይቶታት ኣርኢ'],
-      ['Gig not found.','ስራው አልተገኘም።','Hojiin hin argamne.','እቲ ስራሕ ኣይተረኽበን።'],
-      ['This gig may have been removed or is no longer active.','ይህ ስራ ተወግዶ ወይም ንቁ ላይሆን ይችላል።','Hojiin kun haqamee ykn kana booda hin jiru taʼuu dandaʼa.','እዚ ስራሕ ተኣልዩ ወይ ንጡፍ ዘይኮነ ክኸውን ይኽእል።'],
-      ['Contact the seller to discuss your project requirements.','የፕሮጀክትዎን ፍላጎቶች ለመወያየት ሻጩን ያግኙ።','Waaʼee barbaachisaa pirojektii keessanii irratti mariʼachuuf gurguraa qunnamaa.','ብዛዕባ ጠለባት ፕሮጀክትኩም ንምዝታይ ንሻያጢ ርኸቡ።'],
-      ['Professional freelance delivery.','ሙያዊ የፍሪላንስ አገልግሎት።','Tajaajila freelance ogummaa qabu.','ሞያዊ ናይ ፍሪላንስ ኣገልግሎት።'],
-      ['Essential delivery package','መሠረታዊ የአገልግሎት ጥቅል','Paakeejii tajaajila buʼuuraa','መሰረታዊ ጥቕሊ ኣገልግሎት'],
-      ['Complete standard package with extra revisions','ተጨማሪ ማሻሻያዎችን የያዘ ሙሉ መደበኛ ጥቅል','Paakeejii idilee guutuu fooyyeffannaa dabalataa wajjin','ተወሳኺ ምምሕያሻት ዘለዎ ምሉእ ስሩዕ ጥቕሊ'],
-      ['VIP priority delivery + full source files','ቅድሚያ የሚሰጠው ማድረስ + ሙሉ የምንጭ ፋይሎች','Dhiyeessa dursaa + faayiloota madda guutuu','ቀዳምነት ዝወሃቦ ምርካብ + ምሉእ ፋይላት ምንጪ'],
-      ['Show photo','ፎቶ አሳይ','Suuraa agarsiisi','ስእሊ ኣርኢ'],['Previous photo','የቀድሞ ፎቶ','Suuraa duraa','ዝሓለፈ ስእሊ'],['Next photo','ቀጣይ ፎቶ','Suuraa itti aanu','ዝቕጽል ስእሊ']
+      ['Gig not found.','ስራው አልተገኘም።','Hojiin hin argamne.','እቲ ስራሕ ኣይተረኽበን።']
     ];
     const TRL = { am: {}, om: {}, ti: {} };
     ROWS.forEach(r => { const k = r[0].toLowerCase(); TRL.am[k] = r[1]; TRL.om[k] = r[2]; TRL.ti[k] = r[3]; });
@@ -3303,7 +2957,7 @@ function selectPostPriceUnit(unit, event) {
     }
 
     // =====================================================================
-    // POST A GIG / POST A RENTAL MODAL
+    // CREATE, EDIT & DELETE GIGS / RENTALS
     // =====================================================================
     function openPostModal(defaultType = 'gig') {
       if (!currentSession?.user) {
@@ -3311,243 +2965,246 @@ function selectPostPriceUnit(unit, event) {
         return;
       }
       document.getElementById('postModal').classList.remove('hidden');
-      renderPostForm(defaultType);
+      renderPostForm(defaultType, null);
+    }
+
+    function openEditListingModal(listingId) {
+      if (!currentSession?.user) {
+        openAuthDrawer();
+        return;
+      }
+      const listing = liveListings.find(l => String(l.id) === String(listingId));
+      if (!listing) {
+        showToast('Listing not found.');
+        return;
+      }
+      if (!isMyListing(listing)) {
+        showToast('You can only edit your own listings.');
+        return;
+      }
+      document.getElementById('postModal').classList.remove('hidden');
+      renderPostForm(listing.type, listing);
     }
 
     function closePostModal() {
       document.getElementById('postModal').classList.add('hidden');
     }
 
-    function renderPostForm(type) {
-  document.getElementById('postModalTitle').textContent = type === 'rental' ? 'Post a Rental in Addis' : 'Post a Freelance Gig';
-  const body = document.getElementById('postModalBody');
+    function renderPostForm(type, existing = null) {
+      const isEdit = !!existing;
+      document.getElementById('postModalTitle').textContent = isEdit
+        ? (type === 'rental' ? 'Edit Rental Listing' : 'Edit Freelance Gig')
+        : (type === 'rental' ? 'Post a Rental in Addis' : 'Post a Freelance Gig');
+      const body = document.getElementById('postModalBody');
 
-  if (type === 'gig') {
-    const defaultCat = POST_GIG_CATEGORIES[0];
-    body.innerHTML = `
-      <form onsubmit="handleCreateListing(event, 'gig')" class="space-y-3.5 text-xs sm:text-sm">
-        <div class="flex gap-2 pb-2">
-          <button type="button" onclick="renderPostForm('gig')" class="flex-1 py-2 rounded-xl bg-zetma-primary text-white font-bold text-xs cursor-pointer">Post a Gig</button>
-          <button type="button" onclick="renderPostForm('rental')" class="flex-1 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs cursor-pointer">Post a Rental</button>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Gig Title</label>
-          <input name="title" required maxlength="100" placeholder="I will design a modern brand logo..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
-        </div>
+      if (type === 'gig') {
+        const chosenCat = POST_GIG_CATEGORIES.find(c => c.value === existing?.category) || {
+          value: existing?.category || POST_GIG_CATEGORIES[0].value,
+          desc: 'Custom category',
+          icon: POST_GIG_CATEGORIES[0].icon
+        };
+        const pBasic = existing?.packages?.basic?.price ?? existing?.price ?? '';
+        const pStd = existing?.packages?.standard?.price ?? '';
+        const pPrem = existing?.packages?.premium?.price ?? '';
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- Custom Category Popover (Replaces <select name="category">) -->
-          <div class="relative" id="postCategoryDropdownWrap">
-            <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
-            <input type="hidden" name="category" id="postCategoryInput" value="${escapeHtml(defaultCat.value)}" />
-            <button
-              type="button"
-              onclick="togglePostCategoryMenu(event)"
-              class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-50 hover:bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-zetma-primary text-left transition cursor-pointer"
-            >
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span id="postCategoryIcon" class="w-8 h-8 rounded-lg bg-[#E6F7EF] text-[#004B3B] flex items-center justify-center shrink-0">
-                  ${defaultCat.icon}
-                </span>
-                <div class="min-w-0">
-                  <span id="postCategoryLabel" class="block font-display font-bold text-xs sm:text-sm text-gray-900 truncate">${escapeHtml(defaultCat.value)}</span>
-                  <span id="postCategoryDesc" class="block text-[11px] text-gray-500 truncate">${escapeHtml(defaultCat.desc)}</span>
+        body.innerHTML = `
+          <form onsubmit="handleSaveListing(event, 'gig', ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3.5 text-xs sm:text-sm">
+            ${!isEdit ? `
+              <div class="flex gap-2 pb-2">
+                <button type="button" onclick="renderPostForm('gig', null)" class="flex-1 py-2 rounded-xl bg-zetma-primary text-white font-bold text-xs cursor-pointer">Post a Gig</button>
+                <button type="button" onclick="renderPostForm('rental', null)" class="flex-1 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs cursor-pointer">Post a Rental</button>
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Gig Title</label>
+              <input name="title" required maxlength="100" value="${escapeHtml(existing?.title || '')}" placeholder="I will design a modern brand logo..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="relative" id="postCategoryDropdownWrap">
+                <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+                <input type="hidden" name="category" id="postCategoryInput" value="${escapeHtml(chosenCat.value)}" />
+                <button type="button" onclick="togglePostCategoryMenu(event)" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gray-50 hover:bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-zetma-primary text-left transition cursor-pointer">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="postCategoryIcon" class="w-8 h-8 rounded-lg bg-[#E6F7EF] text-[#004B3B] flex items-center justify-center shrink-0">${chosenCat.icon}</span>
+                    <div class="min-w-0">
+                      <span id="postCategoryLabel" class="block font-display font-bold text-xs sm:text-sm text-gray-900 truncate">${escapeHtml(chosenCat.value)}</span>
+                      <span id="postCategoryDesc" class="block text-[11px] text-gray-500 truncate">${escapeHtml(chosenCat.desc)}</span>
+                    </div>
+                  </div>
+                  <svg id="postCategoryChevron" class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+
+                <div id="postCategoryPopover" onclick="event.stopPropagation()" class="hidden absolute left-0 mt-2 w-80 max-w-[calc(100vw-3rem)] max-h-72 overflow-y-auto rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-2 z-50 space-y-1">
+                  ${POST_GIG_CATEGORIES.map(cat => {
+                    const active = cat.value === chosenCat.value;
+                    return `
+                      <button type="button" data-post-cat-option="${escapeHtml(cat.value)}" onclick="selectPostCategory('${escapeHtml(cat.value)}', event)" class="w-full flex items-start gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-[#E6F7EF]/70 border-[#004B3B]/30 text-[#004B3B]' : 'border-transparent hover:bg-gray-50 text-gray-800'}">
+                        <span class="w-8 h-8 rounded-lg bg-[#E6F7EF] text-[#004B3B] flex items-center justify-center shrink-0 mt-0.5">${cat.icon}</span>
+                        <div class="flex-1 min-w-0">
+                          <div class="font-display font-bold text-xs sm:text-sm">${escapeHtml(cat.value)}</div>
+                          <div class="text-[11px] text-gray-500 leading-snug">${escapeHtml(cat.desc)}</div>
+                        </div>
+                        <span data-cat-check class="${active ? '' : 'hidden'} w-5 h-5 rounded-full bg-[#004B3B] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                      </button>
+                    `;
+                  }).join('')}
                 </div>
               </div>
-              <svg id="postCategoryChevron" class="w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Area in Addis</label>
+                <input name="landmark" required value="${escapeHtml(existing?.landmark || 'Addis Ababa')}" class="w-full px-3.5 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Description</label>
+              <textarea name="description" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary">${escapeHtml(existing?.description || '')}</textarea>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 p-3 rounded-2xl bg-gray-50 border border-gray-200">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Basic (ETB)</label>
+                <input name="price_basic" type="number" min="50" required value="${escapeHtml(pBasic)}" placeholder="1500" class="w-full px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Standard (ETB)</label>
+                <input name="price_standard" type="number" min="50" required value="${escapeHtml(pStd)}" placeholder="3000" class="w-full px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Premium (ETB)</label>
+                <input name="price_premium" type="number" min="50" required value="${escapeHtml(pPrem)}" placeholder="5000" class="w-full px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${isEdit ? 'Replace Photos (Optional)' : 'Cover Photo'}</label>
+              <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs" />
+            </div>
+            <button type="submit" id="createListingBtn" class="w-full py-3 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow cursor-pointer">
+              ${isEdit ? 'Save Gig Changes' : 'Publish Gig'}
             </button>
+          </form>
+        `;
+      } else {
+        const unit = existing?.priceUnit === 'month' ? 'month' : 'night';
+        const ams = existing?.amenities || ['Wi-Fi', 'Water', 'Generator', 'Parking'];
 
-            <!-- Floating Category Options Card -->
-            <div
-              id="postCategoryPopover"
-              onclick="event.stopPropagation()"
-              class="hidden absolute left-0 mt-2 w-80 max-w-[calc(100vw-3rem)] max-h-72 overflow-y-auto rounded-2xl shadow-2xl border border-gray-200/80 bg-white p-2 z-50 space-y-1"
-            >
-              ${POST_GIG_CATEGORIES.map((cat, idx) => {
-                const active = idx === 0;
-                return `
-                  <button
-                    type="button"
-                    data-post-cat-option="${escapeHtml(cat.value)}"
-                    onclick="selectPostCategory('${escapeHtml(cat.value)}', event)"
-                    class="w-full flex items-start gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                      active
-                        ? 'bg-[#E6F7EF]/70 border-[#004B3B]/30 text-[#004B3B]'
-                        : 'border-transparent hover:bg-gray-50 text-gray-800'
-                    }"
-                  >
-                    <span class="w-8 h-8 rounded-lg bg-[#E6F7EF] text-[#004B3B] flex items-center justify-center shrink-0 mt-0.5">
-                      ${cat.icon}
-                    </span>
+        body.innerHTML = `
+          <form onsubmit="handleSaveListing(event, 'rental', ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3.5 text-xs sm:text-sm">
+            ${!isEdit ? `
+              <div class="flex gap-2 pb-2">
+                <button type="button" onclick="renderPostForm('gig', null)" class="flex-1 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs cursor-pointer">Post a Gig</button>
+                <button type="button" onclick="renderPostForm('rental', null)" class="flex-1 py-2 rounded-xl bg-zetma-primary text-white font-bold text-xs cursor-pointer">Post a Rental</button>
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Property Title</label>
+              <input name="title" required maxlength="100" value="${escapeHtml(existing?.title || '')}" placeholder="Sunny 2-Bedroom Apartment near Edna Mall" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Area / Landmark in Addis</label>
+                <input name="landmark" required value="${escapeHtml(existing?.landmark || '')}" placeholder="Bole, near Edna Mall" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Bedrooms</label>
+                <input name="bedrooms" type="number" min="0" max="20" value="${escapeHtml(existing?.bedrooms ?? 1)}" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Price (ETB)</label>
+                <input name="price" type="number" min="100" required value="${escapeHtml(existing?.price ?? '')}" placeholder="3500" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1.5">Billing Period (Price Unit)</label>
+                <input type="hidden" name="price_unit" id="postPriceUnitInput" value="${unit}" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-price-unit-card="night" onclick="selectPostPriceUnit('night', event)" class="relative flex items-start gap-2.5 p-3 rounded-2xl border text-left transition cursor-pointer ${unit === 'night' ? 'bg-[#E6F7EF]/70 border-[#004B3B] text-[#004B3B] shadow-xs' : 'bg-gray-50/70 border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-white'}">
+                    <span class="w-8 h-8 rounded-xl bg-[#004B3B] text-white flex items-center justify-center shrink-0 mt-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
                     <div class="flex-1 min-w-0">
-                      <div class="font-display font-bold text-xs sm:text-sm">${escapeHtml(cat.value)}</div>
-                      <div class="text-[11px] text-gray-500 leading-snug">${escapeHtml(cat.desc)}</div>
+                      <span class="block font-display font-bold text-xs sm:text-sm">Per night</span>
+                      <span class="block text-[11px] text-gray-600 leading-tight mt-0.5">Short-term / daily rate</span>
                     </div>
-                    <span data-cat-check class="${active ? '' : 'hidden'} w-5 h-5 rounded-full bg-[#004B3B] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                    <span data-unit-check class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${unit === 'night' ? 'bg-[#004B3B] text-white' : 'border border-gray-300 bg-white text-transparent'}">✓</span>
                   </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
 
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Area in Addis</label>
-            <input name="landmark" required value="Addis Ababa" class="w-full px-3.5 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Description</label>
-          <textarea name="description" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary"></textarea>
-        </div>
-        <div class="grid grid-cols-3 gap-2.5 p-3 rounded-2xl bg-gray-50 border border-gray-200">
-          <div>
-            <label class="block text-[11px] font-bold text-gray-700 mb-1">Basic (ETB)</label>
-            <input name="price_basic" type="number" min="50" required placeholder="1500" class="w-full px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-xs" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-gray-700 mb-1">Standard (ETB)</label>
-            <input name="price_standard" type="number" min="50" required placeholder="3000" class="w-full px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-xs" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-gray-700 mb-1">Premium (ETB)</label>
-            <input name="price_premium" type="number" min="50" required placeholder="5000" class="w-full px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-xs" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Cover Photo</label>
-          <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs" />
-        </div>
-        <button type="submit" id="createListingBtn" class="w-full py-3 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow cursor-pointer">
-          Publish Gig
-        </button>
-      </form>
-    `;
-  } else {
-    body.innerHTML = `
-      <form onsubmit="handleCreateListing(event, 'rental')" class="space-y-3.5 text-xs sm:text-sm">
-        <div class="flex gap-2 pb-2">
-          <button type="button" onclick="renderPostForm('gig')" class="flex-1 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-xs cursor-pointer">Post a Gig</button>
-          <button type="button" onclick="renderPostForm('rental')" class="flex-1 py-2 rounded-xl bg-zetma-primary text-white font-bold text-xs cursor-pointer">Post a Rental</button>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Property Title</label>
-          <input name="title" required maxlength="100" placeholder="Sunny 2-Bedroom Apartment near Edna Mall" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Area / Landmark in Addis</label>
-            <input name="landmark" required placeholder="Bole, near Edna Mall" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Bedrooms</label>
-            <input name="bedrooms" type="number" min="0" max="20" value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Price (ETB)</label>
-            <input name="price" type="number" min="100" required placeholder="3500" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
-          </div>
-
-          <!-- 2-Card Visual Toggle Selector (Replaces <select name="price_unit">) -->
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1.5">Billing Period (Price Unit)</label>
-            <input type="hidden" name="price_unit" id="postPriceUnitInput" value="night" />
-            <div class="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                data-price-unit-card="night"
-                onclick="selectPostPriceUnit('night', event)"
-                class="relative flex items-start gap-2.5 p-3 rounded-2xl border text-left transition cursor-pointer bg-[#E6F7EF]/70 border-[#004B3B] text-[#004B3B] shadow-xs"
-              >
-                <span class="w-8 h-8 rounded-xl bg-[#004B3B] text-white flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-                </span>
-                <div class="flex-1 min-w-0">
-                  <span class="block font-display font-bold text-xs sm:text-sm">Per night</span>
-                  <span class="block text-[11px] text-gray-600 leading-tight mt-0.5">Short-term / daily rate</span>
+                  <button type="button" data-price-unit-card="month" onclick="selectPostPriceUnit('month', event)" class="relative flex items-start gap-2.5 p-3 rounded-2xl border text-left transition cursor-pointer ${unit === 'month' ? 'bg-[#E6F7EF]/70 border-[#004B3B] text-[#004B3B] shadow-xs' : 'bg-gray-50/70 border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-white'}">
+                    <span class="w-8 h-8 rounded-xl bg-orange-100 text-[#FF7A1A] flex items-center justify-center shrink-0 mt-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg></span>
+                    <div class="flex-1 min-w-0">
+                      <span class="block font-display font-bold text-xs sm:text-sm">Per month</span>
+                      <span class="block text-[11px] text-gray-600 leading-tight mt-0.5">Monthly lease rate</span>
+                    </div>
+                    <span data-unit-check class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 ${unit === 'month' ? 'bg-[#004B3B] text-white' : 'border border-gray-300 bg-white text-transparent'}">✓</span>
+                  </button>
                 </div>
-                <span data-unit-check class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 bg-[#004B3B] text-white">✓</span>
-              </button>
-
-              <button
-                type="button"
-                data-price-unit-card="month"
-                onclick="selectPostPriceUnit('month', event)"
-                class="relative flex items-start gap-2.5 p-3 rounded-2xl border text-left transition cursor-pointer bg-gray-50/70 border-gray-200 text-gray-700 hover:border-gray-300 hover:bg-white"
-              >
-                <span class="w-8 h-8 rounded-xl bg-orange-100 text-[#FF7A1A] flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-                </span>
-                <div class="flex-1 min-w-0">
-                  <span class="block font-display font-bold text-xs sm:text-sm">Per month</span>
-                  <span class="block text-[11px] text-gray-600 leading-tight mt-0.5">Monthly lease rate</span>
-                </div>
-                <span data-unit-check class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 border border-gray-300 bg-white text-transparent">✓</span>
-              </button>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Amenities</label>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label class="flex items-center gap-2"><input type="checkbox" name="am_wifi" checked /> Wi-Fi</label>
-            <label class="flex items-center gap-2"><input type="checkbox" name="am_water" checked /> 24/7 Water</label>
-            <label class="flex items-center gap-2"><input type="checkbox" name="am_gen" checked /> Backup Generator</label>
-            <label class="flex items-center gap-2"><input type="checkbox" name="am_park" checked /> Parking</label>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Digital Access Code (Optional — shown to guest only after booking confirmation)</label>
-          <input name="access_code" maxlength="30" placeholder="e.g. #4829*" class="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Description</label>
-          <textarea name="description" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">Photos (up to 4)</label>
-          <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs" />
-        </div>
-        <button type="submit" id="createListingBtn" class="w-full py-3 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow cursor-pointer">
-          Publish Rental
-        </button>
-      </form>
-    `;
-  }
-}
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Amenities</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2"><input type="checkbox" name="am_wifi" ${ams.some(a => a.toLowerCase().includes('wi-fi')) ? 'checked' : ''} /> Wi-Fi</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="am_water" ${ams.some(a => a.toLowerCase().includes('water')) ? 'checked' : ''} /> 24/7 Water</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="am_gen" ${ams.some(a => a.toLowerCase().includes('generator')) ? 'checked' : ''} /> Backup Generator</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="am_park" ${ams.some(a => a.toLowerCase().includes('parking')) ? 'checked' : ''} /> Parking</label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Digital Access Code (Optional — shown to guest only after booking confirmation)</label>
+              <input name="access_code" maxlength="30" value="${escapeHtml(existing?.accessCode || '')}" placeholder="e.g. #4829*" class="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Description</label>
+              <textarea name="description" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zetma-primary">${escapeHtml(existing?.description || '')}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">${isEdit ? 'Replace Photos (Optional, up to 4)' : 'Photos (up to 4)'}</label>
+              <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="w-full px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-xs" />
+            </div>
+            <button type="submit" id="createListingBtn" class="w-full py-3 rounded-xl bg-zetma-orange hover:bg-zetma-orangeHover text-white font-display font-bold text-sm shadow cursor-pointer">
+              ${isEdit ? 'Save Rental Changes' : 'Publish Rental'}
+            </button>
+          </form>
+        `;
+      }
+    }
 
-    async function handleCreateListing(event, type) {
+    async function handleSaveListing(event, type, editId = null) {
       event.preventDefault();
       if (!currentSession?.user) return;
+      const client = getSupabaseClient();
+      if (!client) return;
+
       const f = event.target;
       const btn = document.getElementById('createListingBtn');
+      const isEdit = editId !== null && editId !== '';
       btn.disabled = true;
-      btn.textContent = 'Publishing...';
+      btn.textContent = isEdit ? 'Saving...' : 'Publishing...';
 
       try {
         const uid = currentSession.user.id;
-        const urls = [];
         const files = Array.from(f.elements['photos']?.files || []).slice(0, 4);
-        for (const file of files) {
-          const ext = file.type === 'image/png' ? 'png' : (file.type === 'image/webp' ? 'webp' : 'jpg');
-          const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-          const { error: upErr } = await sb.storage.from('listing-photos').upload(path, file, { contentType: file.type });
-          if (upErr) throw upErr;
-          urls.push(sb.storage.from('listing-photos').getPublicUrl(path).data.publicUrl);
+        const existingItem = isEdit ? liveListings.find(l => String(l.id) === String(editId)) : null;
+        let urls = existingItem ? [...existingItem.photos] : [];
+
+        if (files.length > 0) {
+          urls = [];
+          for (const file of files) {
+            const ext = file.type === 'image/png' ? 'png' : (file.type === 'image/webp' ? 'webp' : 'jpg');
+            const path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+            const { error: upErr } = await client.storage.from('listing-photos').upload(path, file, { contentType: file.type });
+            if (upErr) throw upErr;
+            urls.push(client.storage.from('listing-photos').getPublicUrl(path).data.publicUrl);
+          }
         }
 
         const isGig = type === 'gig';
         const basePrice = isGig ? Number(f.elements['price_basic'].value) : Number(f.elements['price'].value);
 
         const baseRow = {
-          owner_id: uid,
-          type,
           title: f.elements['title'].value.trim(),
           description: f.elements['description'].value.trim(),
           category: isGig ? f.elements['category'].value : 'Rental',
@@ -3575,46 +3232,127 @@ function selectPostPriceUnit(unit, event) {
           extendedRow.access_code = f.elements['access_code']?.value.trim() || null;
         }
 
-        // Try inserting with extended columns first, fallback to base columns if SQL hasn't been run yet
-        let { error } = await sb.from('listings').insert(extendedRow);
-        if (error) {
-          const retry = await sb.from('listings').insert(baseRow);
-          error = retry.error;
-        }
-        if (error) throw error;
+        if (isEdit) {
+          let { error } = await client
+            .from('listings')
+            .update(extendedRow)
+            .eq('id', editId)
+            .eq('owner_id', uid);
 
-        closePostModal();
-        await loadListings();
-        showToast('Published live on Zetma!');
-        window.location.hash = isGig ? '#/gigs' : '#/rentals';
-        handleRoute();
+          if (error) {
+            const retry = await client
+              .from('listings')
+              .update(baseRow)
+              .eq('id', editId)
+              .eq('owner_id', uid);
+            error = retry.error;
+          }
+          if (error) throw error;
+
+          closePostModal();
+          await loadListings();
+          showToast('Changes saved!');
+          await handleRoute();
+        } else {
+          const insertBase = { ...baseRow, owner_id: uid, type };
+          const insertExt = { ...extendedRow, owner_id: uid, type };
+
+          let { error } = await client.from('listings').insert(insertExt);
+          if (error) {
+            const retry = await client.from('listings').insert(insertBase);
+            error = retry.error;
+          }
+          if (error) throw error;
+
+          closePostModal();
+          await loadListings();
+          showToast('Published live on Zetma!');
+          window.location.hash = isGig ? '#/gigs' : '#/rentals';
+          await handleRoute();
+        }
       } catch (err) {
-        showToast(getFriendlyErrorMessage(err, 'post'));
+        showToast(getFriendlyErrorMessage(err, isEdit ? 'edit' : 'post'));
       } finally {
         btn.disabled = false;
-        btn.textContent = type === 'gig' ? 'Publish Gig' : 'Publish Rental';
+        btn.textContent = isEdit
+          ? (type === 'gig' ? 'Save Gig Changes' : 'Save Rental Changes')
+          : (type === 'gig' ? 'Publish Gig' : 'Publish Rental');
+      }
+    }
+
+    async function handleDeleteListing(listingId, redirectHash = '#/profile') {
+      if (!currentSession?.user) {
+        openAuthDrawer();
+        return;
+      }
+      const client = getSupabaseClient();
+      if (!client) return;
+
+      const listing = liveListings.find(l => String(l.id) === String(listingId));
+      if (!listing || !isMyListing(listing)) {
+        showToast('You can only delete your own listings.');
+        return;
+      }
+
+      if (!window.confirm(`Delete "${listing.title}"? This cannot be undone.`)) return;
+
+      try {
+        const { error } = await client
+          .from('listings')
+          .delete()
+          .eq('id', listing.id)
+          .eq('owner_id', currentSession.user.id);
+
+        if (error) throw error;
+
+        liveListings = liveListings.filter(l => String(l.id) !== String(listing.id));
+        saveListingsCache();
+        showToast('Listing deleted.');
+
+        const currentHash = window.location.hash || '#/';
+        if (currentHash.includes(encodeURIComponent(listing.id)) || currentHash.includes(String(listing.id))) {
+          window.location.hash = redirectHash;
+        } else {
+          await handleRoute();
+        }
+      } catch (err) {
+        showToast(getFriendlyErrorMessage(err, 'delete'));
       }
     }
 
     // =====================================================================
-    // INITIALIZE APP
+    // FAST INITIALIZATION
     // =====================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       document.documentElement.lang = userSettings.lang;
       renderLangMenu();
       _trObs.observe(document.body, { childList: true, subtree: true, characterData: true });
       translatePage();
+
+      // Paint cached UI immediately if available
+      if (liveListings.length) {
+        await handleRoute();
+      }
+
+      const client = getSupabaseClient();
+      if (!client) {
+        await handleRoute();
+        return;
+      }
+
       try {
-        const { data } = await sb.auth.getSession();
-        await updateSessionUI(data?.session || null);
+        const [sessionRes] = await Promise.all([
+          client.auth.getSession(),
+          loadListings()
+        ]);
+        await updateSessionUI(sessionRes?.data?.session || null);
       } catch (e) {}
 
-      sb.auth.onAuthStateChange(async (event, session) => {
+      client.auth.onAuthStateChange(async (event, session) => {
         if (event === 'PASSWORD_RECOVERY') isRecoveryFlow = true;
         await updateSessionUI(session);
       });
 
-      await loadListings();
       await handleRoute();
     });
   </script>
