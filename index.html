@@ -214,6 +214,33 @@
 
     #heroLuminanceCanvas { display: block; width: 100%; height: 100%; opacity: 0.85; }
 
+    /* Mobile usability improvements */
+    @media (max-width: 767px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      #appViewport { width: 100%; padding-left: 0.875rem; padding-right: 0.875rem; padding-top: 1rem; padding-bottom: 1.5rem; }
+      #postModal, #authDrawer, #confirmModal { align-items: flex-end; padding: 0; }
+      #postModal > div, #confirmModal > div { width: 100%; max-width: 100%; max-height: 92dvh; overflow-y: auto; margin: 0; border-radius: 1.25rem 1.25rem 0 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+      #authDrawer > div { width: 100%; max-width: 100%; max-height: 94dvh; overflow-y: auto; margin: 0; border-radius: 1.25rem 1.25rem 0 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+      #postModal .px-6 { padding-left: 1rem; padding-right: 1rem; }
+      #postModal form, #appViewport form { min-width: 0; }
+      #appViewport input:not([type=checkbox]):not([type=radio]):not([type=file]),
+      #appViewport select, #appViewport textarea,
+      #postModal input:not([type=checkbox]):not([type=radio]):not([type=file]),
+      #postModal select, #postModal textarea,
+      #authDrawer input:not([type=checkbox]):not([type=radio]), #authDrawer select {
+        width: 100%; max-width: 100%; min-height: 44px; font-size: 16px;
+      }
+      #appViewport button, #postModal button, #authDrawer button { touch-action: manipulation; }
+      #siteFooter { padding-bottom: env(safe-area-inset-bottom); }
+      .mobile-scroll-row { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+    @media (max-width: 420px) {
+      #appViewport h1 { overflow-wrap: anywhere; }
+      #appViewport .grid { min-width: 0; }
+      #appViewport [class*="p-6"] { padding: 1rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1 !important; transform: none !important; transition: none !important; }
       .animate-ping, .animate-pulse { animation: none !important; }
@@ -1382,14 +1409,10 @@
             <input id="authEmailInput" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
           </div>
 
-          <div id="authPasswordGroup">
-            <div class="flex items-center justify-between mb-1">
-              <label for="authPasswordInput" class="block text-xs font-bold text-stone-700">Password</label>
-              <button type="button" id="forgotPasswordLink" onclick="switchAuthMode('reset')" class="text-[11px] font-semibold text-zetma-primary hover:underline cursor-pointer">
-                Forgot password?
-              </button>
-            </div>
-            <input id="authPasswordInput" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+          <div id="authOtpGroup" class="hidden">
+            <label for="authOtpInput" class="block text-xs font-bold text-stone-700 mb-1">Email verification code</label>
+            <input id="authOtpInput" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter the 6-digit code" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm focus:outline-none focus:ring-2 focus:ring-zetma-primary" />
+            <p class="mt-1 text-[11px] text-stone-500">We sent a one-time code to your email. It expires soon.</p>
           </div>
 
           <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-zetma-primary hover:bg-zetma-deep text-zetma-surface font-display font-bold text-sm transition cursor-pointer">
@@ -1768,6 +1791,7 @@
     ];
 
     let authMode = 'signin';
+    let otpPendingEmail = '';
     let currentSession = null;
     let isDemoUser = false;
     let myProfile = null;
@@ -1789,7 +1813,7 @@
         id: 'notif-provider-2',
         category: 'Provider Registry',
         title: 'Provider registration required to list',
-        body: 'Complete the Provider Registration form with your Fayda FIN or Business TIN to publish listings.',
+        body: 'Complete the Provider Registration form to publish listings. ID photo verification is optional.',
         time: '1h ago',
         href: '#/become-provider',
         read: false
@@ -2203,7 +2227,7 @@
 
     function isRegisteredProvider() {
       if (!isAuthenticatedRealUser()) return false;
-      return Boolean(myProfile?.is_registered_provider || myProfile?.is_verified);
+      return myProfile?.is_registered_provider === true;
     }
 
     function requireRealUser(actionLabel = 'continue') {
@@ -2386,41 +2410,27 @@
     }
 
     function switchAuthMode(mode) {
-      authMode = mode;
+      authMode = mode === 'signup' ? 'signup' : 'signin';
+      otpPendingEmail = '';
       hideAuthAlerts();
+      const otpGroup = document.getElementById('authOtpGroup');
+      const otpInput = document.getElementById('authOtpInput');
+      const tabsContainer = document.getElementById('authModeTabs');
       const signInTab = document.getElementById('tabBtn-signin');
       const signUpTab = document.getElementById('tabBtn-signup');
-      const tabsContainer = document.getElementById('authModeTabs');
-      const passwordGroup = document.getElementById('authPasswordGroup');
-      const passwordInput = document.getElementById('authPasswordInput');
-      const forgotLink = document.getElementById('forgotPasswordLink');
-      const backToSignInBtn = document.getElementById('backToSignInBtn');
       const submitBtn = document.getElementById('authSubmitBtn');
-
-      if (mode === 'signin') {
-        tabsContainer.classList.remove('hidden');
-        passwordGroup.classList.remove('hidden');
-        passwordInput.required = true;
-        forgotLink.classList.remove('hidden');
-        backToSignInBtn.classList.add('hidden');
+      otpGroup?.classList.add('hidden');
+      if (otpInput) { otpInput.required = false; otpInput.value = ''; }
+      tabsContainer?.classList.remove('hidden');
+      document.getElementById('backToSignInBtn')?.classList.add('hidden');
+      if (authMode === 'signin') {
         signInTab.className = 'py-2 rounded-lg text-xs font-bold transition bg-zetma-primary text-zetma-surface cursor-pointer';
         signUpTab.className = 'py-2 rounded-lg text-xs font-bold transition text-zetma-dark cursor-pointer';
-        submitBtn.textContent = 'Sign In with Email';
-      } else if (mode === 'signup') {
-        tabsContainer.classList.remove('hidden');
-        passwordGroup.classList.remove('hidden');
-        passwordInput.required = true;
-        forgotLink.classList.add('hidden');
-        backToSignInBtn.classList.add('hidden');
+        submitBtn.textContent = 'Send Sign-In Code';
+      } else {
         signUpTab.className = 'py-2 rounded-lg text-xs font-bold transition bg-zetma-accent text-zetma-surface cursor-pointer';
         signInTab.className = 'py-2 rounded-lg text-xs font-bold transition text-zetma-dark cursor-pointer';
-        submitBtn.textContent = 'Create Account (Sign Up)';
-      } else if (mode === 'reset') {
-        tabsContainer.classList.add('hidden');
-        passwordGroup.classList.add('hidden');
-        passwordInput.required = false;
-        backToSignInBtn.classList.remove('hidden');
-        submitBtn.textContent = 'Send Password Reset Link';
+        submitBtn.textContent = 'Send Sign-Up Code';
       }
     }
 
@@ -2432,46 +2442,40 @@
         showAuthError('Connection unavailable right now. Please try again in a moment.');
         return;
       }
-      const email = document.getElementById('authEmailInput').value.trim();
-      const password = document.getElementById('authPasswordInput').value;
+      const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
       const submitBtn = document.getElementById('authSubmitBtn');
-
-      if (authMode === 'signup' && password.length < 8) {
-        showAuthError('Please choose a password with at least 8 characters.');
-        return;
-      }
+      const otpInput = document.getElementById('authOtpInput');
+      if (!email) { showAuthError('Enter your email address first.'); return; }
 
       submitBtn.disabled = true;
       submitBtn.classList.add('opacity-60');
       try {
-        if (authMode === 'reset') {
-          const { error } = await client.auth.resetPasswordForEmail(email, {
-            redirectTo: window.location.origin + window.location.pathname
-          });
-          if (error) showAuthError(error);
-          else showAuthSuccess('Password reset link sent to ' + email);
-        } else if (authMode === 'signup') {
-          const { data, error } = await client.auth.signUp({ email, password });
-          if (error) showAuthError(error);
-          else if (data?.session) {
-            isDemoUser = false;
-            await updateSessionUI(data.session);
-            closeAuthDrawer();
-            showToast('Welcome to Zetma Ethiopia!');
-            handleRoute();
-          } else {
-            showAuthSuccess('Account created. Check your email inbox to confirm.');
+        if (otpPendingEmail === email) {
+          const token = String(otpInput?.value || '').trim();
+          if (!/^\\d{6}$/.test(token)) {
+            showAuthError('Enter the 6-digit code sent to your email.');
+            return;
           }
+          const { data, error } = await client.auth.verifyOtp({ email, token, type: 'email' });
+          if (error) { showAuthError(error); return; }
+          otpPendingEmail = '';
+          isDemoUser = false;
+          await updateSessionUI(data.session);
+          closeAuthDrawer();
+          showToast('You are signed in to Zetma.');
+          handleRoute();
         } else {
-          const { data, error } = await client.auth.signInWithPassword({ email, password });
-          if (error) showAuthError(error);
-          else {
-            isDemoUser = false;
-            await updateSessionUI(data.session);
-            closeAuthDrawer();
-            showToast('Signed in successfully.');
-            handleRoute();
-          }
+          const { error } = await client.auth.signInWithOtp({
+            email,
+            options: { shouldCreateUser: authMode === 'signup' }
+          });
+          if (error) { showAuthError(error); return; }
+          otpPendingEmail = email;
+          otpInput.required = true;
+          document.getElementById('authOtpGroup')?.classList.remove('hidden');
+          submitBtn.textContent = 'Verify Email Code';
+          showAuthSuccess('Verification code sent to ' + email + '. Check your inbox and enter the 6-digit code.');
+          otpInput.focus();
         }
       } catch (err) {
         showAuthError(err);
@@ -2572,6 +2576,8 @@
     async function handleSignOut() {
       isDemoUser = false;
       const client = getSupabaseClient();
+      if (client && _zetmaBookingChannel) { await client.removeChannel(_zetmaBookingChannel); _zetmaBookingChannel = null; _zetmaBookingChannelUserId = null; }
+      if (client && _zetmaMessageChannel) { await client.removeChannel(_zetmaMessageChannel); _zetmaMessageChannel = null; _zetmaMessageChannelId = null; }
       if (client) await client.auth.signOut().catch(() => {});
       myProfile = null;
       liveListings = [];
@@ -2614,7 +2620,7 @@
         await fetchMyProfile();
         const savedProvider = safeStorageGet('zetma_provider_reg_' + session.user.id, null);
         if (savedProvider) {
-          myProfile = { ...(myProfile || {}), ...savedProvider };
+          myProfile = { ...savedProvider, ...(myProfile || {}) };
         }
         const displayName = myProfile?.full_name || session.user.email?.split('@')[0] || 'Member';
         nameEl.textContent = displayName;
@@ -2626,8 +2632,16 @@
         } else {
           avatarCircle.textContent = displayName.charAt(0).toUpperCase();
         }
+        try {
+          const client = getSupabaseClient();
+          const { data: savedRows, error: savedError } = await client.from('saved_listings').select('listing_id').eq('user_id', session.user.id);
+          if (!savedError) {
+            savedListingIds = (savedRows || []).map(row => String(row.listing_id));
+            safeStorageSet('zetma_saved_ids', savedListingIds);
+          }
+        } catch (error) { console.warn('Could not load saved listings:', error); }
         updateSavedBadge();
-        refreshNotificationBadge();
+        await loadRemoteNotifications();
         await refreshUnreadCount();
       } else if (isDemoUser) {
         // Demo preview: keep Sign in / Join visible and never expose a fake username
@@ -2661,17 +2675,43 @@
       if (!client || !currentSession?.user || isDemoUser) return null;
       const savedProvider = safeStorageGet('zetma_provider_reg_' + currentSession.user.id, null);
       try {
-        const uid = currentSession.user.id;
-        const [own, extra] = await Promise.all([
-          client.rpc('get_my_profile'),
-          client.from('profiles').select('location, avatar_url, is_verified, id_verification_status').eq('id', uid).maybeSingle()
-        ]);
-        const row = (Array.isArray(own.data) ? own.data[0] : own.data) || {};
-        myProfile = { ...(savedProvider || {}), ...row, ...(extra.data || {}) };
+        const { data, error } = await client.rpc('get_my_profile');
+        if (!error && data) {
+          const base = (Array.isArray(data) ? data[0] : data) || {};
+          let approval = {};
+          try {
+            const { data: approvalRow } = await client.from('profiles')
+              .select('id_verification_status,is_registered_provider,avatar_url,location,provider_role,specialty')
+              .eq('id', currentSession.user.id).maybeSingle();
+            approval = approvalRow || {};
+          } catch (_) {}
+          myProfile = { ...(savedProvider || {}), ...base, ...approval };
+          return myProfile;
+        }
+      } catch (_) {}
+      try {
+        const { data: fallback } = await client
+          .from('profiles')
+          .select('id,full_name,phone,bio,location,avatar_url,is_verified,is_registered_provider,id_verification_status,provider_role,specialty')
+          .eq('id', currentSession.user.id)
+          .maybeSingle();
+        const base = fallback || {};
+        myProfile = { ...(savedProvider || {}), ...base };
       } catch (_) {
         myProfile = savedProvider ? { ...savedProvider } : {};
       }
       return myProfile;
+    }
+
+    function isIdApprovedPublisher() {
+      const status = String(myProfile?.id_verification_status || '').toUpperCase();
+      return myProfile?.is_verified === true || status === 'APPROVED' || status === 'VERIFIED';
+    }
+
+    async function refreshPublisherApproval() {
+      if (!isAuthenticatedRealUser()) return false;
+      await fetchMyProfile();
+      return isIdApprovedPublisher();
     }
 
     function toggleAvatarMenu(e) {
@@ -2698,6 +2738,7 @@
       if (willOpen) {
         renderNotificationsDropdown();
         dd.classList.remove('hidden');
+        loadRemoteNotifications();
       } else {
         dd.classList.add('hidden');
       }
@@ -2713,6 +2754,25 @@
       } else {
         badge.classList.add('hidden');
       }
+    }
+
+    async function loadRemoteNotifications() {
+      const client = getSupabaseClient();
+      if (!client || !isAuthenticatedRealUser()) return;
+      try {
+        const { data, error } = await client.from('notifications')
+          .select('id,type,title,body,link,is_read,created_at')
+          .order('created_at', { ascending: false }).limit(25);
+        if (error) throw error;
+        localNotifications = (data || []).map(n => ({
+          id: String(n.id), category: n.type || 'Activity', title: n.title || 'Zetma update',
+          body: n.body || '', href: n.link || '#/', read: !!n.is_read,
+          time: n.created_at ? new Date(n.created_at).toLocaleString() : ''
+        }));
+        refreshNotificationBadge();
+        const dd = document.getElementById('notificationsDropdown');
+        if (dd && !dd.classList.contains('hidden')) renderNotificationsDropdown();
+      } catch (error) { console.warn('Could not load remote notifications:', error); }
     }
 
     function refreshNotificationBadge() {
@@ -2735,18 +2795,27 @@
       refreshNotificationBadge();
     }
 
-    function openNotificationItem(id) {
-      const item = localNotifications.find(n => n.id === id);
+    async function openNotificationItem(id) {
+      const item = localNotifications.find(n => String(n.id) === String(id));
       if (!item) return;
       item.read = true;
-      safeStorageSet('zetma_notifications_v2', localNotifications);
+      const client = getSupabaseClient();
+      if (client && isAuthenticatedRealUser()) {
+        const { error } = await client.from('notifications').update({ is_read: true }).eq('id', id);
+        if (error) console.warn('Could not mark notification read:', error);
+      } else safeStorageSet('zetma_notifications_v2', localNotifications);
       refreshNotificationBadge();
       closeNotificationsMenu();
       if (item.href) window.location.hash = item.href;
     }
 
-    function markAllNotificationsRead(e) {
+    async function markAllNotificationsRead(e) {
       if (e) e.stopPropagation();
+      const client = getSupabaseClient();
+      if (client && isAuthenticatedRealUser()) {
+        const { error } = await client.from('notifications').update({ is_read: true }).eq('user_id', currentSession.user.id);
+        if (error) { showToast('Could not update notifications.'); return; }
+      }
       localNotifications.forEach(n => { n.read = true; });
       safeStorageSet('zetma_notifications_v2', localNotifications);
       refreshNotificationBadge();
@@ -2754,8 +2823,13 @@
       showToast('All notifications marked as read');
     }
 
-    function clearAllNotifications(e) {
+    async function clearAllNotifications(e) {
       if (e) e.stopPropagation();
+      const client = getSupabaseClient();
+      if (client && isAuthenticatedRealUser()) {
+        const { error } = await client.from('notifications').delete().eq('user_id', currentSession.user.id);
+        if (error) { showToast('Could not clear notifications.'); return; }
+      }
       localNotifications = [];
       safeStorageSet('zetma_notifications_v2', localNotifications);
       refreshNotificationBadge();
@@ -2931,7 +3005,7 @@
             if (!error && Array.isArray(data) && data.length > 0) {
               let rData = [];
               try {
-                const ratingsRes = await client.from('ratings').select('*').limit(300);
+                const ratingsRes = await client.from('ratings').select('id,listing_id,rater_id,rated_id,stars,comment,created_at').limit(500);
                 if (!ratingsRes.error && Array.isArray(ratingsRes.data)) rData = ratingsRes.data;
               } catch (_) {}
               ratingsByListing = {};
@@ -3006,21 +3080,20 @@
       return savedListingIds.includes(String(id));
     }
 
-    function toggleSaveListing(id, e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
+    async function toggleSaveListing(id, e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
       if (!requireRealUser('save listings')) return;
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user?.id) { showToast('Please sign in again.'); return; }
       const sid = String(id);
-      if (savedListingIds.includes(sid)) {
-        savedListingIds = savedListingIds.filter(x => x !== sid);
-        showToast('Removed from saved items');
-      } else {
-        savedListingIds.push(sid);
-        showToast('Saved to your list');
-      }
+      const wasSaved = savedListingIds.includes(sid);
+      const result = wasSaved
+        ? await client.from('saved_listings').delete().eq('user_id', currentSession.user.id).eq('listing_id', sid)
+        : await client.from('saved_listings').insert({ user_id: currentSession.user.id, listing_id: sid });
+      if (result.error) { console.error('Saved listing update failed:', result.error); showToast('Could not update saved items. Please try again.'); return; }
+      savedListingIds = wasSaved ? savedListingIds.filter(x => x !== sid) : [...savedListingIds, sid];
       safeStorageSet('zetma_saved_ids', savedListingIds);
+      showToast(wasSaved ? 'Removed from saved items' : 'Saved to your list');
       updateSavedBadge();
       handleRoute();
     }
@@ -3885,7 +3958,7 @@
 
           <form onsubmit="submitListingReview(event, '${escapeJsAttr(listingId)}')" class="p-4 rounded-2xl bg-zetma-surface border border-zetma-border space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-display font-bold text-xs text-zetma-dark">Write a Review</span>
+              <span class="font-display font-bold text-xs text-zetma-dark">Write a Review after a completed deal</span>
               <div class="flex items-center gap-1.5 text-xs">
                 <label for="reviewStarsSelect" class="text-stone-600 font-medium">Rating:</label>
                 <select id="reviewStarsSelect" class="px-2.5 py-1 rounded-lg bg-zetma-canvas border border-zetma-border font-bold text-zetma-dark cursor-pointer">
@@ -3911,30 +3984,37 @@
     async function submitListingReview(e, listingId) {
       e.preventDefault();
       if (!requireRealUser('post a review')) return;
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) { showToast('Please sign in to post a review.'); return; }
       const input = document.getElementById('reviewTextInput');
       const stars = Math.min(5, Math.max(1, Number(document.getElementById('reviewStarsSelect')?.value) || 5));
       const text = input ? input.value.trim() : '';
       if (!text) return;
-
-      const client = getSupabaseClient();
-      const item = liveListings.find(l => String(l.id) === String(listingId));
-      if (!client || !item) return;
-      const me = currentSession.user.id;
-      const { data: deal } = await client.from('deals').select('id, provider_id')
-        .eq('listing_id', listingId).eq('seeker_id', me).eq('status', 'completed').limit(1).maybeSingle();
-      if (!deal) {
-        showToast('You can review after a completed deal on this listing.');
-        return;
+      try {
+        const uid = currentSession.user.id;
+        const { data: deals, error: dealError } = await client.from('deals')
+          .select('id,seeker_id,provider_id')
+          .eq('listing_id', listingId).eq('status', 'completed')
+          .or(`seeker_id.eq.${uid},provider_id.eq.${uid}`)
+          .order('completed_at', { ascending: false }).limit(10);
+        if (dealError) throw dealError;
+        if (!deals?.length) { showToast('Ratings are available after a completed Zetma deal.'); return; }
+        const { data: existing, error: existingError } = await client.from('ratings')
+          .select('deal_id').in('deal_id', deals.map(d => d.id)).eq('rater_id', uid);
+        if (existingError) throw existingError;
+        const alreadyRated = new Set((existing || []).map(r => r.deal_id));
+        const deal = deals.find(d => !alreadyRated.has(d.id));
+        if (!deal) { showToast('You have already rated your completed deal(s).'); return; }
+        const ratedId = deal.seeker_id === uid ? deal.provider_id : deal.seeker_id;
+        const { error } = await client.from('ratings').insert({deal_id:deal.id,rater_id:uid,rated_id:ratedId,stars,comment:text});
+        if (error) throw error;
+        await loadListings();
+        showToast('Review published. Thank you.');
+        handleRoute();
+      } catch (error) {
+        console.error('Review submission failed:', error);
+        showToast(getFriendlyErrorMessage(error) || 'Could not publish review.');
       }
-      const { error } = await client.from('ratings').insert({
-        deal_id: deal.id, rater_id: me, rated_id: deal.provider_id, stars, comment: text
-      });
-      if (error) {
-        showToast(error.code === '23505' ? 'You already reviewed this deal.' : 'Review was not saved.');
-        return;
-      }
-      showToast('Review published.');
-      handleRoute();
     }
 
     function renderGigDetailView(id) {
@@ -4063,30 +4143,18 @@
       `;
     }
 
-    function orderGigPackage(gigId, tier) {
+    async function orderGigPackage(gigId, tier) {
       if (!requireRealUser('hire freelancers')) return;
       const item = liveListings.find(l => String(l.id) === String(gigId));
-      if (!item) return;
+      if (!item || !currentSession?.user) return;
       const pkg = (item.packages && item.packages[tier]) || { name: tier, price: item.price };
-      localBookings.unshift({
-        id: 'ord-' + Date.now(),
-        type: 'gig',
-        listingId: item.id,
-        title: item.title,
-        subtitle: `${pkg.name} Package`,
-        totalETB: pkg.price,
-        status: 'Requested',
-        date: new Date().toLocaleDateString()
-      });
-      safeStorageSet('zetma_bookings', localBookings);
-      addNotification({
-        category: 'Gig Order',
-        title: `Requested: ${item.title}`,
-        body: `${pkg.name} package inquiry (ETB ${formatETB(pkg.price)}) sent to ${item.sellerName}.`,
-        href: '#/messages'
-      });
-      showToast(`Order inquiry sent for ${pkg.name} package (ETB ${formatETB(pkg.price)})`);
-      startConversationForListing(item.id, `Selam! I'd like to hire your ${pkg.name} package (ETB ${formatETB(pkg.price)}) for "${item.title}".`);
+      const client = getSupabaseClient();
+      try {
+        const { error } = await client.from('bookings').insert({listing_id:item.id,requester_id:currentSession.user.id,provider_id:item.ownerId,booking_type:'gig',message:`${pkg.name} package request`,agreed_price:Number(pkg.price)||0,status:'pending'});
+        if (error) throw error;
+        showToast(`Booking request sent for ${pkg.name} package.`);
+        await startConversationForListing(item.id, `Selam! I'd like to hire your ${pkg.name} package (ETB ${formatETB(pkg.price)}) for "${item.title}".`);
+      } catch (error) { console.error('Gig booking request failed:',error); showToast(getFriendlyErrorMessage(error)||'Could not send booking request.'); }
     }
 
     function openJobApplicationModal(gigId) {
@@ -4135,7 +4203,7 @@
       trapFocus(modal);
     }
 
-    function submitJobApplication(e, gigId) {
+    async function submitJobApplication(e, gigId) {
       e.preventDefault();
       if (!requireRealUser('apply for jobs')) return;
       const item = liveListings.find(l => String(l.id) === String(gigId));
@@ -4145,43 +4213,16 @@
       const days = Math.max(1, Number(document.getElementById('jobAppTimeline').value) || 3);
       const proposal = document.getElementById('jobAppProposal').value.trim();
 
-      const applications = safeStorageGet('zetma_job_applications', []);
-      applications.unshift({
-        id: 'app-' + Date.now(),
-        gigId: item.id,
-        title: item.title,
-        bidETB: bid,
-        days,
-        proposal,
-        status: 'Applied',
-        date: new Date().toLocaleDateString()
-      });
-      safeStorageSet('zetma_job_applications', applications);
-
-      localBookings.unshift({
-        id: 'app-' + Date.now(),
-        type: 'gig',
-        listingId: item.id,
-        title: item.title,
-        subtitle: `Job Application (${days} days)`,
-        totalETB: bid,
-        status: 'Applied',
-        date: new Date().toLocaleDateString()
-      });
-      safeStorageSet('zetma_bookings', localBookings);
-
-      addNotification({
-        category: 'Job Application',
-        title: `Applied: ${item.title}`,
-        body: `Your proposal of ETB ${formatETB(bid)} (${days} days) was sent to ${item.sellerName}.`,
-        href: '#/messages'
-      });
-
-      closePostModal();
-      showToast(`Application submitted for "${item.title}"!`);
-      startConversationForListing(item.id, `Selam! I'd like to apply for "${item.title}" with a bid of ETB ${formatETB(bid)} (${days} days delivery).
+      try {
+        const client = getSupabaseClient();
+        const { error } = await client.from('bookings').insert({listing_id:item.id,requester_id:currentSession.user.id,provider_id:item.ownerId,booking_type:'gig',message:`Job application (${days} days): ${proposal}`,agreed_price:bid,status:'pending'});
+        if (error) throw error;
+        closePostModal();
+        showToast(`Application sent for "${item.title}".`);
+        await startConversationForListing(item.id, `Selam! I'd like to apply for "${item.title}" with a bid of ETB ${formatETB(bid)} (${days} days delivery).
 
 ${proposal}`);
+      } catch (error) { console.error('Job application failed:',error); showToast(getFriendlyErrorMessage(error)||'Could not submit application.'); }
     }
 
     async function renderRentalDetailView(id) {
@@ -4192,7 +4233,22 @@ ${proposal}`);
       }
       const saved = isAuthenticatedRealUser() && isSaved(item.id);
       const isOwner = isAuthenticatedRealUser() && String(item.ownerId) === String(currentSession.user.id);
-      const hasBooking = isAuthenticatedRealUser() && localBookings.some(b => String(b.listingId) === String(item.id));
+      const hasBooking = isAuthenticatedRealUser() && localBookings.some(b =>
+        String(b.listingId) === String(item.id) && b.status === 'accepted' &&
+        (b.isRequester || String(b.providerId) === String(currentSession.user.id))
+      );
+      let authorizedAccessCode = null;
+      // Never read a door/check-in code from the public listings query or browser cache.
+      // The database RPC enforces owner / accepted-booking authorization server-side.
+      if (isAuthenticatedRealUser()) {
+        try {
+          const client = getSupabaseClient();
+          const { data, error } = await client.rpc('get_access_code', { p_listing_id: item.id });
+          if (!error && typeof data === 'string' && data.trim()) authorizedAccessCode = data.trim();
+        } catch (error) {
+          console.warn('Access code is not available to this account:', error);
+        }
+      }
       const defaultUnits = 3;
 
       document.getElementById('appViewport').innerHTML = `
@@ -4223,7 +4279,7 @@ ${proposal}`);
                     <div>
                       <div class="flex items-center gap-2">
                         <span class="font-display font-bold text-sm text-zetma-dark">Listed by ${escapeHtml(item.sellerName)}</span>
-                        ${item.sellerVerified ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zetma-tint text-zetma-primary text-[10px] font-bold"><svg class="w-3 h-3" aria-hidden="true"><use href="#icon-shield"/></svg> Registered Provider</span>` : ''}
+                        ${item.sellerVerified ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zetma-tint text-zetma-primary text-[10px] font-bold"><svg class="w-3 h-3" aria-hidden="true"><use href="#icon-shield"/></svg> Verified</span>` : ''}
                       </div>
                       <div class="text-xs text-stone-500">${item.rating ? `&#9733; ${item.rating} (${item.reviewCount} reviews)` : 'Registered listing'}</div>
                     </div>
@@ -4265,11 +4321,11 @@ ${proposal}`);
                 </section>
               ` : ''}
 
-              ${(hasBooking || isOwner) && item.accessCode ? `
+              ${(hasBooking || isOwner) && authorizedAccessCode ? `
                 <section class="p-5 rounded-2xl bg-zetma-tint border border-zetma-sage flex items-center justify-between gap-4">
                   <div>
                     <div class="text-xs font-bold uppercase tracking-wider text-zetma-primary">Confirmed Pickup / Check-In Code</div>
-                    <div class="font-display font-extrabold text-xl text-zetma-dark mt-0.5">${escapeHtml(item.accessCode)}</div>
+                    <div class="font-display font-extrabold text-xl text-zetma-dark mt-0.5">${escapeHtml(authorizedAccessCode)}</div>
                   </div>
                   <span class="px-3 py-1 rounded-lg bg-zetma-surface text-zetma-primary text-xs font-bold">Unlocked</span>
                 </section>
@@ -4338,31 +4394,19 @@ ${proposal}`);
       if (tEl) tEl.textContent = 'ETB ' + formatETB(total);
     }
 
-    function confirmRentalBooking(rentalId) {
+    async function confirmRentalBooking(rentalId) {
       if (!requireRealUser('book rentals')) return;
       const item = liveListings.find(l => String(l.id) === String(rentalId));
-      if (!item) return;
+      if (!item || !currentSession?.user) return;
       const units = Math.min(365, Math.max(1, Math.round(Number(document.getElementById('rentalDurationInput')?.value) || 1)));
       const total = units * item.price;
-      localBookings.unshift({
-        id: 'bk-' + Date.now(),
-        type: 'rental',
-        listingId: item.id,
-        title: item.title,
-        subtitle: `${units} ${item.priceUnit === 'month' ? 'month(s)' : 'day(s)'} in ${item.landmark}`,
-        totalETB: total,
-        status: 'Confirmed',
-        date: new Date().toLocaleDateString()
-      });
-      safeStorageSet('zetma_bookings', localBookings);
-      addNotification({
-        category: 'Booking',
-        title: `Booked: ${item.title}`,
-        body: `${units} ${item.priceUnit === 'month' ? 'month(s)' : 'day(s)'} in ${item.landmark} — Est. ETB ${formatETB(total)}.`,
-        href: '#/profile'
-      });
-      showToast(`Booking confirmed! Estimated total: ETB ${formatETB(total)}`);
-      renderRentalDetailView(rentalId);
+      const client = getSupabaseClient();
+      try {
+        const { error } = await client.from('bookings').insert({listing_id:item.id,requester_id:currentSession.user.id,provider_id:item.ownerId,booking_type:'rental',message:`Rental request for ${units} ${item.priceUnit==='month'?'month(s)':'day(s)'}`,agreed_price:total,status:'pending'});
+        if (error) throw error;
+        showToast(`Booking request sent. Estimated total: ETB ${formatETB(total)}.`);
+        await startConversationForListing(item.id, `Selam! I'd like to request ${units} ${item.priceUnit==='month'?'month(s)':'day(s)'} for "${item.title}". Estimated total: ETB ${formatETB(total)}.`);
+      } catch (error) { console.error('Rental booking failed:',error); showToast(getFriendlyErrorMessage(error)||'Could not send booking request.'); }
     }
 
     /* =========================================================================
@@ -4401,7 +4445,7 @@ ${proposal}`);
               ${alreadyRegistered ? 'Provider Registration Details' : 'Register as a Zetma Provider'}
             </h1>
             <p class="text-xs sm:text-sm text-stone-600 mt-1">
-              Complete your verified provider profile to publish freelance gigs or general rentals across Ethiopia.
+              Complete your provider registration to publish freelance gigs or general rentals. ID photo verification is optional.
             </p>
           </div>
 
@@ -4414,6 +4458,10 @@ ${proposal}`);
               <div>
                 <label for="provPhone" class="block text-xs font-bold text-stone-700 mb-1">Ethiopian Phone Number</label>
                 <input id="provPhone" type="tel" required value="${escapeHtml(existing.phone || '')}" placeholder="+251 9XX XXX XXX" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm" />
+              </div>
+              <div>
+                <label for="provDob" class="block text-xs font-bold text-stone-700 mb-1">Date of Birth (18+ required)</label>
+                <input id="provDob" type="date" required max="${new Date().toISOString().slice(0,10)}" value="${escapeHtml(existing.date_of_birth || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm" />
               </div>
             </div>
 
@@ -4436,21 +4484,13 @@ ${proposal}`);
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="provDocType" class="block text-xs font-bold text-stone-700 mb-1">Document Type</label>
+                <label for="provDocType" class="block text-xs font-bold text-stone-700 mb-1">Photo Type (optional)</label>
                 <select id="provDocType" onchange="updateProviderDocTypeUI(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm font-semibold">
                   <option value="national_id" ${(existing.id_doc_type || 'national_id') === 'national_id' ? 'selected' : ''}>Fayda / Kebele ID</option>
                   <option value="passport" ${existing.id_doc_type === 'passport' ? 'selected' : ''}>Passport</option>
                 </select>
-              </div>
-              <div>
-                <label id="provIdNumberLabel" for="provIdNumber" class="block text-xs font-bold text-stone-700 mb-1">${existing.id_doc_type === 'passport' ? 'Passport Number' : 'Fayda FIN / Kebele ID Number'}</label>
-                <input id="provIdNumber" type="text" required minlength="6" value="${escapeHtml(existing.id_number || '')}" placeholder="${existing.id_doc_type === 'passport' ? 'e.g. EP1234567' : 'Enter 12-digit Fayda FIN or ID'}" class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm" />
-              </div>
-              <div>
-                <label for="provDob" class="block text-xs font-bold text-stone-700 mb-1">Date of Birth</label>
-                <input id="provDob" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm" />
               </div>
               <div>
                 <label for="provSpecialty" class="block text-xs font-bold text-stone-700 mb-1">Primary Specialty / Asset Focus</label>
@@ -4461,20 +4501,19 @@ ${proposal}`);
             <!-- ID OR PASSPORT PHOTO UPLOAD & EXPLICIT CONSENT -->
             <div class="p-4 rounded-xl bg-zetma-subtle border border-zetma-border space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-zetma-primary text-xs">Identity Credential (ID or Passport) &amp; Verification</span>
+                <span class="font-display font-bold text-zetma-primary text-xs">Optional Identity Verification (ID or Passport)</span>
                 <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zetma-tint text-zetma-primary font-bold">
                   ${existing.id_verification_status || 'UNVERIFIED'}
                 </span>
               </div>
               <p class="text-[11px] text-stone-500 leading-relaxed">
-                In compliance with Ethiopia's Personal Data Protection Proclamation (No. 1321/2024), Zetma requires explicit permission to review your National ID or Passport photo solely for provider fraud prevention and trust &amp; safety.
+                In compliance with Ethiopia's Personal Data Protection Proclamation (No. 1321/2024), ID verification is optional. Verified accounts receive a visible Verified badge on their public listings and profile. You can use Zetma without submitting an ID.
               </p>
               
               <label class="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer pt-1">
                 <input 
                   type="checkbox" 
                   id="idConsentCheck" 
-                  required 
                   ${existing.id_consent_given_at ? 'checked' : ''} 
                   onchange="const f = document.getElementById('provIdFile'); if(f) { f.disabled = !this.checked; if(!this.checked) { f.value = ''; const p = document.getElementById('provIdPreviewBox'); if(p) p.classList.add('hidden'); } }" 
                   class="mt-0.5 rounded accent-zetma-primary h-4 w-4 shrink-0 cursor-pointer" 
@@ -4527,11 +4566,7 @@ ${proposal}`);
 
     function updateProviderDocTypeUI(docType) {
       const isPassport = docType === 'passport';
-      const numLabel = document.getElementById('provIdNumberLabel');
-      const numInput = document.getElementById('provIdNumber');
       const fileLabel = document.getElementById('provIdFileLabel');
-      if (numLabel) numLabel.textContent = isPassport ? 'Passport Number' : 'Fayda FIN / Kebele ID Number';
-      if (numInput) numInput.placeholder = isPassport ? 'e.g. EP1234567' : 'Enter 12-digit Fayda FIN or ID';
       if (fileLabel) {
         fileLabel.textContent = isPassport
           ? 'Upload Passport Bio-Page Photo (JPG, PNG, WebP · Max 5MB)'
@@ -4566,7 +4601,7 @@ ${proposal}`);
       reader.onload = (ev) => {
         img.src = ev.target?.result || '';
         if (nameEl) nameEl.textContent = file.name;
-        if (metaEl) metaEl.textContent = `${Math.round(file.size / 1024)} KB · Ready to encrypt`;
+        if (metaEl) metaEl.textContent = `${Math.round(file.size / 1024)} KB · Ready to upload`;
         box.classList.remove('hidden');
       };
       reader.readAsDataURL(file);
@@ -4578,32 +4613,32 @@ ${proposal}`);
         if (!requireRealUser('register as a provider')) return;
 
         const consentBox = document.getElementById('idConsentCheck');
-        if (!consentBox || !consentBox.checked) {
-          showToast('Please check the consent box to authorize ID verification.');
-          return;
-        }
-
         const full_name = document.getElementById('provFullName')?.value?.trim() || '';
         const phone = document.getElementById('provPhone')?.value?.trim() || '';
+        const date_of_birth = document.getElementById('provDob')?.value || '';
         const provider_role = document.getElementById('provRole')?.value || 'both';
         const location = document.getElementById('provCity')?.value || 'Addis Ababa';
         const id_doc_type = document.getElementById('provDocType')?.value || 'national_id';
-        const id_number = document.getElementById('provIdNumber')?.value?.trim() || '';
         const specialty = document.getElementById('provSpecialty')?.value?.trim() || '';
         const bio = document.getElementById('provBio')?.value?.trim() || '';
         const idFileInput = document.getElementById('provIdFile');
 
-        const date_of_birth = document.getElementById('provDob')?.value || '';
-
-        if (!full_name || !phone || !id_number || !date_of_birth) {
+        if (!full_name || !phone || !date_of_birth) {
           showToast('Please complete all required provider fields.');
           return;
         }
+        const dob = new Date(date_of_birth + 'T00:00:00');
+        const adultCutoff = new Date();
+        adultCutoff.setFullYear(adultCutoff.getFullYear() - 18);
+        if (Number.isNaN(dob.getTime()) || dob > adultCutoff) {
+          showToast('Provider publishing is available to adults aged 18 or older.');
+          return;
+        }
 
-        let uploadedPath = null;
+        let uploadedPath = (myProfile && myProfile.id_document_path) || null;
         const hasNewFile = Boolean(idFileInput && idFileInput.files && idFileInput.files.length > 0);
-        if (!uploadedPath && !hasNewFile) {
-          showToast('Please upload a clear photo of your National ID or Passport.');
+        if (hasNewFile && (!consentBox || !consentBox.checked)) {
+          showToast('Please give consent before uploading your ID photo.');
           return;
         }
 
@@ -4622,7 +4657,7 @@ ${proposal}`);
           }
 
           if (client) {
-            showToast(`Encrypting and uploading ${id_doc_type === 'passport' ? 'Passport' : 'National ID'} photo to secure storage...`);
+            showToast(`Uploading your ${id_doc_type === 'passport' ? 'Passport' : 'National ID'} photo to secure storage...`);
             const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' })[file.type] || 'jpg';
             const prefix = id_doc_type === 'passport' ? 'passport' : 'id';
             const filePath = `${currentSession.user.id}/${prefix}_${Date.now()}.${ext}`;
@@ -4646,46 +4681,54 @@ ${proposal}`);
           full_name,
           phone,
           provider_role,
+          is_registered_provider: true,
           location,
           id_doc_type,
-          id_number,
           specialty,
-          bio,
-          id_document_path: uploadedPath,
-          id_verification_status: uploadedPath ? 'PENDING_REVIEW' : ((myProfile && myProfile.id_verification_status) || 'UNVERIFIED'),
-          id_consent_given_at: consentTime,
-          is_verified: false,
-          is_registered_provider: true
+          bio
         };
 
-        if (!client || !uploadedPath) {
-          showToast('Could not reach the server. Please try again.');
+        if (!client) {
+          showToast('Provider registration needs an active connection. Please try again when online.');
           return;
         }
-        const { error: profileErr } = await client.from('profiles')
-          .update({ full_name, phone, bio, location })
-          .eq('id', currentSession.user.id);
-        const { error: requestErr } = await client.from('verification_requests').upsert({
-          user_id: currentSession.user.id,
-          date_of_birth,
-          document_type: id_doc_type,
-          document_number: id_number,
-          front_path: uploadedPath,
-          status: 'pending',
-          reject_reason: null,
-          reviewed_by: null,
-          reviewed_at: null
-        }, { onConflict: 'user_id' });
-        if (profileErr || requestErr) {
-          console.error('Registration save failed:', profileErr || requestErr);
-          showToast('Your details were not saved. Please try again.');
+        const consentGivenAt = hasNewFile ? consentTime : (myProfile?.id_consent_given_at || null);
+        const { error: profileError } = await client.rpc('register_provider', {
+          p_full_name: full_name,
+          p_phone: phone,
+          p_date_of_birth: date_of_birth,
+          p_provider_role: provider_role,
+          p_location: location,
+          p_specialty: specialty || null,
+          p_bio: bio || null,
+          p_id_document_path: uploadedPath,
+          p_id_consent_given_at: consentGivenAt
+        });
+        if (profileError) {
+          console.error('Provider registration RPC failed:', profileError);
+          showToast(profileError.message || 'Could not save your provider registration. Please try again.');
           return;
         }
-
-        myProfile = { ...(myProfile || {}), ...regData };
-        // Keep the national-ID / passport number out of browser storage (PII at rest).
-        const { id_number: _omitIdNumber, ...regDataForStorage } = regData;
-        safeStorageSet('zetma_provider_reg_' + currentSession.user.id, regDataForStorage);
+        myProfile = { ...(myProfile || {}), ...regData, is_registered_provider: true };
+        safeStorageSet('zetma_provider_reg_' + currentSession.user.id, regData);
+        if (hasNewFile && uploadedPath) {
+          const { error: verificationError } = await client.from('verification_requests').upsert({
+            user_id: currentSession.user.id,
+            date_of_birth,
+            document_type: id_doc_type,
+            document_number: null,
+            front_path: uploadedPath,
+            status: 'pending',
+            reject_reason: null,
+            reviewed_by: null,
+            reviewed_at: null
+          }, { onConflict: 'user_id' });
+          if (verificationError) {
+            console.error('Verification request save failed:', verificationError);
+            showToast('Your profile was saved, but the ID photo verification request could not be submitted. Please retry.');
+            return;
+          }
+        }
 
         await updateSessionUI(currentSession);
         addNotification({
@@ -4694,7 +4737,7 @@ ${proposal}`);
           body: `Your provider registration and verification consent have been submitted for ${location}.`,
           href: '#/profile'
         });
-        showToast('Registration saved! Verification status: ' + (uploadedPath ? 'Pending Review' : 'Active'));
+        showToast(hasNewFile ? 'ID photo submitted for optional verification.' : 'Provider profile saved. ID verification is optional.');
         window.location.hash = '#/profile';
       } catch (err) {
         console.error('handleProviderRegistrationSubmit error:', err);
@@ -4710,7 +4753,16 @@ ${proposal}`);
         'Clear all saved items?',
         'This will remove all bookmarked gigs and rentals from your list.',
         'Clear Saved',
-        () => {
+        async () => {
+          const client = getSupabaseClient();
+          if (client && isAuthenticatedRealUser() && currentSession?.user?.id) {
+            const { error } = await client.from('saved_listings').delete().eq('user_id', currentSession.user.id);
+            if (error) {
+              console.error('Could not clear saved listings:', error);
+              showToast('Could not clear saved items. Please try again.');
+              return;
+            }
+          }
           savedListingIds = [];
           safeStorageSet('zetma_saved_ids', savedListingIds);
           updateSavedBadge();
@@ -4722,29 +4774,69 @@ ${proposal}`);
 
     function renderSavedView() { window.location.hash = '#/'; }
 
-    function startConversationForListing(listingId, initialMsg) {
+    async function loadRemoteConversations() {
+      const client = getSupabaseClient();
+      if (!client || !isAuthenticatedRealUser()) return false;
+      try {
+        const me = currentSession.user.id;
+        const { data: rows, error } = await client.from('conversations')
+          .select('id,listing_id,seeker_id,provider_id,created_at')
+          .or(`seeker_id.eq.${me},provider_id.eq.${me}`)
+          .order('created_at', { ascending: false }).limit(100);
+        if (error) throw error;
+        const convRows = rows || [];
+        const peerIds = [...new Set(convRows.map(c => c.seeker_id === me ? c.provider_id : c.seeker_id))];
+        const listingIds = [...new Set(convRows.map(c => c.listing_id))];
+        const convIds = convRows.map(c => c.id);
+        const [profilesRes, listingsRes, messagesRes] = await Promise.all([
+          peerIds.length ? client.from('profiles').select('id,full_name,is_verified').in('id', peerIds) : Promise.resolve({data:[],error:null}),
+          listingIds.length ? client.from('listings').select('id,title,type').in('id', listingIds) : Promise.resolve({data:[],error:null}),
+          convIds.length ? client.from('messages').select('id,conversation_id,sender_id,body,created_at').in('conversation_id', convIds).order('created_at', {ascending:true}) : Promise.resolve({data:[],error:null})
+        ]);
+        if (profilesRes.error) throw profilesRes.error;
+        if (listingsRes.error) throw listingsRes.error;
+        if (messagesRes.error) throw messagesRes.error;
+        const profiles = new Map((profilesRes.data || []).map(x => [x.id,x]));
+        const listings = new Map((listingsRes.data || []).map(x => [x.id,x]));
+        const grouped = new Map();
+        (messagesRes.data || []).forEach(m => {
+          if (!grouped.has(m.conversation_id)) grouped.set(m.conversation_id, []);
+          grouped.get(m.conversation_id).push({id:m.id,sender:m.sender_id===me?'me':'peer',text:m.body,time:m.created_at?new Date(m.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'',read:true});
+        });
+        localConversations = convRows.map(c => {
+          const peerId = c.seeker_id === me ? c.provider_id : c.seeker_id;
+          const peer = profiles.get(peerId) || {};
+          const listing = listings.get(c.listing_id) || {};
+          return {id:c.id,listingId:c.listing_id,peerName:peer.full_name || 'Zetma member',peerVerified:!!peer.is_verified,listingTitle:listing.title || 'Listing conversation',messages:grouped.get(c.id) || []};
+        });
+        safeStorageSet('zetma_conversations', localConversations);
+        return true;
+      } catch (error) {
+        console.warn('Could not load conversations from Supabase:', error);
+        showToast('Could not load messages. Please try again.');
+        return false;
+      }
+    }
+
+    async function startConversationForListing(listingId, initialMsg) {
       if (!requireRealUser('message providers')) return;
       const item = liveListings.find(l => String(l.id) === String(listingId));
       if (!item) return;
-      let conv = localConversations.find(c => String(c.listingId) === String(listingId));
-      if (!conv) {
-        conv = {
-          id: 'conv-' + Date.now(),
-          peerName: item.sellerName,
-          peerVerified: item.sellerVerified,
-          listingId: item.id,
-          listingTitle: item.title,
-          messages: [
-            { id: 'm-' + Date.now(), sender: 'peer', text: `Selam! Thanks for reaching out about "${item.title}". How can I help?`, time: 'Just now', read: true }
-          ]
-        };
-        localConversations.unshift(conv);
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) { showToast('Please sign in to message this provider.'); return; }
+      try {
+        const { data: conversationId, error } = await client.rpc('start_conversation', {p_listing_id: item.id});
+        if (error) throw error;
+        if (initialMsg) {
+          const { error: messageError } = await client.from('messages').insert({conversation_id:conversationId,sender_id:currentSession.user.id,body:initialMsg});
+          if (messageError) throw messageError;
+        }
+        await loadRemoteConversations();
+        window.location.hash = `#/messages/${encodeURIComponent(conversationId)}`;
+      } catch (error) {
+        console.error('Could not start conversation:', error);
+        showToast(getFriendlyErrorMessage(error) || 'Could not start conversation.');
       }
-      if (initialMsg) {
-        conv.messages.push({ id: 'm-me-' + Date.now(), sender: 'me', text: initialMsg, time: 'Just now', read: true });
-      }
-      safeStorageSet('zetma_conversations', localConversations);
-      window.location.hash = `#/messages/${encodeURIComponent(conv.id)}`;
     }
 
     let messageSearchQuery = '';
@@ -4796,6 +4888,23 @@ ${proposal}`);
       listEl.innerHTML = renderConversationItems(getFilteredConversations(), activeConv);
     }
 
+    let _zetmaMessageChannel = null;
+    let _zetmaMessageChannelId = null;
+    function ensureMessageRealtimeSubscription(conversationId) {
+      const client = getSupabaseClient();
+      if (!client || !conversationId || !isAuthenticatedRealUser()) return;
+      if (_zetmaMessageChannel && _zetmaMessageChannelId === conversationId) return;
+      if (_zetmaMessageChannel) client.removeChannel(_zetmaMessageChannel);
+      _zetmaMessageChannelId = conversationId;
+      _zetmaMessageChannel = client.channel(`zetma-messages-${conversationId}`)
+        .on('postgres_changes', {event:'INSERT',schema:'public',table:'messages',filter:`conversation_id=eq.${conversationId}`}, async () => {
+          await loadRemoteConversations();
+          await refreshUnreadCount();
+          const currentId = (window.location.hash || '').startsWith('#/messages/') ? decodeURIComponent(window.location.hash.slice('#/messages/'.length)) : null;
+          if (currentId === conversationId) await renderMessagesListView(conversationId);
+        }).subscribe();
+    }
+
     async function renderMessagesListView(activeId) {
       if (!isAuthenticatedRealUser()) {
         document.getElementById('appViewport').innerHTML = `
@@ -4808,8 +4917,10 @@ ${proposal}`);
         return;
       }
 
+      await loadRemoteConversations();
       const hasExplicitThread = Boolean(activeId);
-      const activeConv = localConversations.find(c => c.id === activeId) || localConversations[0] || null;
+      const activeConv = localConversations.find(c => String(c.id) === String(activeId)) || localConversations[0] || null;
+      if (activeConv) ensureMessageRealtimeSubscription(activeConv.id);
       if (activeConv) {
         activeConv.messages.forEach(m => { m.read = true; });
         safeStorageSet('zetma_conversations', localConversations);
@@ -4916,25 +5027,118 @@ ${proposal}`);
     }
 
     function clearAllMessages() {
-      localConversations = [];
-      safeStorageSet('zetma_conversations', localConversations);
-      refreshUnreadCount();
-      renderMessagesListView(null);
-      showToast('All messages cleared');
+      showToast('Messages are shared conversation records and cannot be deleted from the inbox yet.');
     }
 
-    function sendChatMessage(convId, text) {
-      const conv = localConversations.find(c => c.id === convId);
-      if (!conv) return;
-      conv.messages.push({
-        id: 'm-' + Date.now(),
-        sender: 'me',
-        text,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        read: true
-      });
-      safeStorageSet('zetma_conversations', localConversations);
-      renderMessagesListView(convId);
+    async function sendChatMessage(convId, text) {
+      if (!requireRealUser('send messages')) return;
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) { showToast('Please sign in to send messages.'); return; }
+      const clean = String(text || '').trim();
+      if (!clean || clean.length > 5000) { showToast('Messages must be between 1 and 5,000 characters.'); return; }
+      const { error } = await client.from('messages').insert({conversation_id:convId,sender_id:currentSession.user.id,body:clean});
+      if (error) { console.error('Message send failed:', error); showToast(getFriendlyErrorMessage(error) || 'Message could not be sent.'); return; }
+      await loadRemoteConversations();
+      await renderMessagesListView(convId);
+    }
+
+    let _zetmaBookingChannel = null;
+    let _zetmaBookingChannelUserId = null;
+    function ensureBookingRealtimeSubscription() {
+      const client = getSupabaseClient();
+      const uid = currentSession?.user?.id;
+      if (!client || !uid || !isAuthenticatedRealUser()) return;
+      if (_zetmaBookingChannel && _zetmaBookingChannelUserId === uid) return;
+      if (_zetmaBookingChannel) client.removeChannel(_zetmaBookingChannel);
+      _zetmaBookingChannelUserId = uid;
+      _zetmaBookingChannel = client.channel(`zetma-bookings-${uid}`)
+        .on('postgres_changes', {event:'*',schema:'public',table:'bookings',filter:`requester_id=eq.${uid}`}, async () => {
+          await loadRemoteBookings();
+          if ((window.location.hash || '').startsWith('#/profile')) await renderProfileView();
+        })
+        .on('postgres_changes', {event:'*',schema:'public',table:'bookings',filter:`provider_id=eq.${uid}`}, async () => {
+          await loadRemoteBookings();
+          if ((window.location.hash || '').startsWith('#/profile')) await renderProfileView();
+        })
+        .subscribe();
+    }
+
+    async function loadRemoteBookings() {
+      ensureBookingRealtimeSubscription();
+      const client = getSupabaseClient();
+      if (!client || !isAuthenticatedRealUser() || !currentSession?.user?.id) return false;
+      const uid = currentSession.user.id;
+      const { data, error } = await client.from('bookings')
+        .select('id,listing_id,requester_id,provider_id,booking_type,start_date,end_date,message,agreed_price,status,created_at,requester_confirmed_at,provider_confirmed_at,listings(title,landmark)')
+        .or(`requester_id.eq.${uid},provider_id.eq.${uid}`)
+        .order('created_at', { ascending: false }).limit(100);
+      if (error) { console.warn('Could not load bookings:', error); return false; }
+      localBookings = (data || []).map(b => ({
+        id:b.id, listingId:b.listing_id, title:b.listings?.title || 'Zetma booking',
+        subtitle:b.listings?.landmark || (b.booking_type === 'rental' ? 'Rental' : 'Gig'),
+        date:[b.start_date,b.end_date].filter(Boolean).join(' – ') || new Date(b.created_at).toLocaleDateString(),
+        totalETB:Number(b.agreed_price || 0), status:b.status,
+        requesterId:b.requester_id, providerId:b.provider_id, isRequester:b.requester_id === uid,
+        requesterConfirmed:!!b.requester_confirmed_at, providerConfirmed:!!b.provider_confirmed_at
+      }));
+      safeStorageSet('zetma_bookings', localBookings);
+      return true;
+    }
+
+    async function updateBookingAction(bookingId, action) {
+      if (!requireRealUser('manage bookings')) return;
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user) return;
+      const now = new Date().toISOString();
+      let patch;
+      if (action === 'accept' || action === 'decline' || action === 'cancel') patch = {status:action === 'accept' ? 'accepted' : action === 'decline' ? 'declined' : 'cancelled'};
+      else if (action === 'confirm') patch = currentSession.user.id === localBookings.find(b => b.id === bookingId)?.requesterId ? {requester_confirmed_at:now} : {provider_confirmed_at:now};
+      else return;
+      const booking = localBookings.find(b => String(b.id) === String(bookingId));
+      if (!booking) { showToast('Booking details are unavailable. Refresh and try again.'); return; }
+      const { error } = await client.from('bookings').update(patch).eq('id', bookingId);
+      if (error) { showToast(getFriendlyErrorMessage(error) || 'Booking update failed.'); return; }
+
+      // Keep the separate deals lifecycle in sync with accepted bookings. Ratings
+      // are only enabled for completed deals, so this link is required by reviews.
+      let dealSyncWarning = '';
+      if (action === 'accept') {
+        try {
+          const { data: activeDeals, error: findDealError } = await client.from('deals')
+            .select('id').eq('listing_id', booking.listingId)
+            .eq('seeker_id', booking.requesterId).eq('provider_id', booking.providerId)
+            .eq('status', 'agreed').limit(1);
+          if (findDealError) throw findDealError;
+          if (!activeDeals?.length) {
+            const { error: createDealError } = await client.from('deals').insert({
+              listing_id: booking.listingId, seeker_id: booking.requesterId,
+              provider_id: booking.providerId, status: 'agreed'
+            });
+            if (createDealError) throw createDealError;
+          }
+        } catch (dealError) {
+          console.error('Accepted booking could not be linked to a deal:', dealError);
+          dealSyncWarning = ' Booking accepted, but deal tracking needs attention.';
+        }
+      } else if (action === 'confirm') {
+        try {
+          const confirmField = currentSession.user.id === booking.requesterId
+            ? 'seeker_confirmed_at' : 'provider_confirmed_at';
+          const { error: confirmDealError } = await client.from('deals')
+            .update({[confirmField]:now})
+            .eq('listing_id', booking.listingId)
+            .eq('seeker_id', booking.requesterId)
+            .eq('provider_id', booking.providerId)
+            .eq('status', 'agreed');
+          if (confirmDealError) throw confirmDealError;
+        } catch (dealError) {
+          console.error('Deal completion confirmation could not be synced:', dealError);
+          dealSyncWarning = ' Booking confirmation saved, but deal tracking needs attention.';
+        }
+      }
+      await loadRemoteBookings();
+      showToast((action === 'accept' ? 'Booking accepted.' : action === 'decline' ? 'Booking declined.' : action === 'cancel' ? 'Booking cancelled.' : 'Completion confirmation saved.') + dealSyncWarning);
+      await renderProfileView();
     }
 
     async function renderProfileView() {
@@ -4956,6 +5160,7 @@ ${proposal}`);
         return;
       }
 
+      await loadRemoteBookings();
       const uid = currentSession.user.id;
       const myListings = liveListings.filter(i => String(i.ownerId) === String(uid));
       const name = myProfile?.full_name || currentSession.user.email?.split('@')[0] || 'Member';
@@ -4972,7 +5177,7 @@ ${proposal}`);
                 <div class="flex flex-wrap items-center gap-2">
                   <h1 class="font-display font-extrabold text-xl sm:text-2xl text-zetma-dark">${escapeHtml(name)}</h1>
                   ${registered
-                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-zetma-tint text-zetma-primary text-xs font-bold"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-shield"/></svg> Registered Provider</span>`
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-zetma-tint text-zetma-primary text-xs font-bold"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-shield"/></svg> Verified</span>`
                     : `<span class="px-2.5 py-0.5 rounded-md bg-zetma-subtle text-stone-700 text-xs font-bold">Client Account</span>`}
                 </div>
                 <p class="text-xs sm:text-sm text-stone-600 mt-0.5">${escapeHtml(myProfile?.bio || 'Active Zetma Ethiopia member')}</p>
@@ -5030,9 +5235,14 @@ ${proposal}`);
                       <div class="font-display font-bold text-sm text-zetma-dark">${escapeHtml(b.title)}</div>
                       <div class="text-xs text-stone-500">${escapeHtml(b.subtitle)} &middot; ${escapeHtml(b.date)}</div>
                     </div>
-                    <div class="text-right">
+                    <div class="text-right space-y-2">
                       <div class="font-display font-extrabold text-sm text-zetma-primary">ETB ${formatETB(b.totalETB)}</div>
                       <span class="inline-block px-2.5 py-0.5 rounded-md bg-zetma-tint text-zetma-primary text-[10px] font-bold">${escapeHtml(b.status)}</span>
+                      <div class="flex flex-wrap justify-end gap-1.5">
+                        ${!b.isRequester && b.status === 'pending' ? `<button type="button" onclick="updateBookingAction('${escapeJsAttr(b.id)}','accept')" class="px-2.5 py-1 rounded-lg bg-zetma-primary text-white text-[10px] font-bold">Accept</button><button type="button" onclick="updateBookingAction('${escapeJsAttr(b.id)}','decline')" class="px-2.5 py-1 rounded-lg border border-red-300 text-red-600 text-[10px] font-bold">Decline</button>` : ''}
+                        ${b.isRequester && ['pending','accepted'].includes(b.status) ? `<button type="button" onclick="updateBookingAction('${escapeJsAttr(b.id)}','cancel')" class="px-2.5 py-1 rounded-lg border border-red-300 text-red-600 text-[10px] font-bold">Cancel</button>` : ''}
+                        ${b.status === 'accepted' && !(b.isRequester ? b.requesterConfirmed : b.providerConfirmed) ? `<button type="button" onclick="updateBookingAction('${escapeJsAttr(b.id)}','confirm')" class="px-2.5 py-1 rounded-lg border border-zetma-primary text-zetma-primary text-[10px] font-bold">Confirm complete</button>` : ''}
+                      </div>
                     </div>
                   </div>
                 `).join('')}
@@ -5224,10 +5434,14 @@ ${proposal}`);
     /* =========================================================================
        13. POST / EDIT MODAL (GATED BY PROVIDER REGISTRATION + ON-DEMAND SMART PRICE)
        ========================================================================= */
-    function openPostModal(type = 'gig', editId = null) {
+    async function openPostModal(type = 'gig', editId = null) {
       try {
         if (!requireRealUser('post or edit listings')) return;
-
+        if (!isRegisteredProvider()) {
+          showToast('Please complete Provider Registration before posting a listing.');
+          window.location.hash = '#/become-provider';
+          return;
+        }
         editingListingId = editId;
         const existing = editId ? liveListings.find(i => String(i.id) === String(editId)) : null;
         if (editId && !existing) {
@@ -5431,7 +5645,6 @@ ${proposal}`);
     async function handlePostSubmit(e, type) {
       e.preventDefault();
       if (!requireRealUser('publish or edit listings')) return;
-
       const existing = editingListingId ? liveListings.find(i => String(i.id) === String(editingListingId)) : null;
       const ownerId = currentSession.user.id;
 
@@ -5461,33 +5674,40 @@ ${proposal}`);
         premium: { name: 'Premium', price: Math.round(price * 3 / 100) * 100, days: existing?.packages?.premium?.days || 10, revisions: existing?.packages?.premium?.revisions || 6, desc: existing?.packages?.premium?.desc || 'End-to-end delivery with full support.' }
       } : {};
 
-      let finalId = editingListingId || ('user-' + Date.now());
+      let finalId = editingListingId || null;
       const client = getSupabaseClient();
-      if (client && isAuthenticatedRealUser()) {
-        try {
-          const payload = {
-            owner_id: ownerId,
-            title,
-            description,
-            price,
-            price_unit: priceUnit,
-            landmark,
-            category,
-            type,
-            bedrooms,
-            amenities,
-            photos: preservedPhotos.filter(p => typeof p === 'string' && !p.startsWith('data:')),
-            packages: listingPackages,
-            status: 'active'
-          };
-          if (editingListingId && !String(editingListingId).startsWith('user-') && !String(editingListingId).startsWith('demo-')) {
-            await client.from('listings').update(payload).eq('id', editingListingId).eq('owner_id', ownerId);
-          } else if (!editingListingId) {
-            const { data: inserted } = await client.from('listings').insert(payload).select('id').maybeSingle();
-            if (inserted?.id) finalId = inserted.id;
-          }
-        } catch (_) {}
+      if (!client || !isAuthenticatedRealUser()) {
+        showToast('Please sign in again before publishing.');
+        return;
       }
+      const payload = {
+        owner_id: ownerId, title, description, price, price_unit: priceUnit, landmark,
+        category, type, bedrooms, amenities,
+        photos: preservedPhotos.filter(p => typeof p === 'string' && !p.startsWith('data:')),
+        packages: listingPackages, status: 'active'
+      };
+      let saveResult;
+      try {
+        if (editingListingId && !String(editingListingId).startsWith('user-') && !String(editingListingId).startsWith('demo-')) {
+          saveResult = await client.from('listings').update(payload)
+            .eq('id', editingListingId).eq('owner_id', ownerId).select('id').maybeSingle();
+        } else if (!editingListingId) {
+          saveResult = await client.from('listings').insert(payload).select('id').maybeSingle();
+        } else {
+          showToast('This draft is not saved in Zetma yet. Please create a new listing.');
+          return;
+        }
+      } catch (err) {
+        console.error('Listing save failed:', err);
+        showToast('Could not save listing. Please try again.');
+        return;
+      }
+      if (saveResult?.error || !saveResult?.data?.id) {
+        console.error('Listing save rejected:', saveResult?.error);
+        showToast(saveResult?.error?.message || 'Listing was not saved. Check your verification approval and try again.');
+        return;
+      }
+      finalId = saveResult.data.id;
 
       const record = normalizeListing({
         id: finalId,
@@ -5504,7 +5724,7 @@ ${proposal}`);
         packages: listingPackages,
         amenities,
         sellerName,
-        sellerVerified: true,
+        sellerVerified: isIdApprovedPublisher(),
         rating: existing?.rating ?? null,
         reviewCount: existing?.reviewCount ?? 0,
         accessCode: existing?.accessCode || '',
@@ -5580,6 +5800,7 @@ ${proposal}`);
       else if (rawHash.startsWith('#/messages')) document.title = `Messages — ${base}`;
       else if (rawHash === '#/profile') document.title = `Profile — ${base}`;
       else if (rawHash === '#/settings') document.title = `Settings — ${base}`;
+      else if (rawHash === '#/admin/verifications') document.title = `Verification Admin — ${base}`;
       else document.title = base;
     }
 
@@ -5604,6 +5825,42 @@ ${proposal}`);
       if (isAuthenticatedRealUser()) return false;
       if (PUBLIC_ROUTES.includes(hash)) return false;
       return hash.indexOf('#/') === 0;
+    }
+
+    async function renderAdminVerificationView() {
+      const root = document.getElementById('appViewport');
+      const client = getSupabaseClient();
+      if (!root || !client || !currentSession?.user) { renderNotFoundView(); return; }
+      root.innerHTML = `<section class="max-w-5xl mx-auto w-full px-4 py-8"><div class="mb-6"><p class="text-xs uppercase tracking-widest text-zetma-primary font-bold">Zetma administration</p><h1 class="text-2xl font-display font-bold mt-1">Identity verification queue</h1><p class="text-sm text-stone-500 mt-2">Review submitted documents. Only assigned administrators can access this page.</p></div><div id="adminVerificationList" class="space-y-3"><div class="p-5 rounded-xl border border-zetma-border">Loading requests…</div></div></section>`;
+      const { data: roles, error: roleError } = await client.from('user_roles').select('role').eq('user_id', currentSession.user.id);
+      if (roleError || !roles?.some(r => r.role === 'admin')) {
+        root.querySelector('#adminVerificationList').innerHTML = `<div class="p-5 rounded-xl border border-red-500/30 text-red-500">Access denied. This account does not have the administrator role.</div>`;
+        return;
+      }
+      const { data: requests, error } = await client.from('verification_requests').select('id,user_id,date_of_birth,document_type,document_number,front_path,back_path,selfie_path,status,created_at').eq('status','pending').order('created_at',{ascending:true});
+      const list = root.querySelector('#adminVerificationList');
+      if (error) { list.innerHTML = `<div class="p-5 rounded-xl border border-red-500/30">Could not load verification requests: ${escapeHtml(error.message)}</div>`; return; }
+      if (!requests?.length) { list.innerHTML = `<div class="p-6 rounded-xl border border-zetma-border text-stone-500">There are no pending verification requests.</div>`; return; }
+      const cards = await Promise.all(requests.map(async req => {
+        const paths = [req.front_path,req.back_path,req.selfie_path].filter(Boolean);
+        const links = await Promise.all(paths.map(async path => {
+          const { data } = await client.storage.from('id-verifications').createSignedUrl(path,300);
+          return data?.signedUrl ? `<a class="text-zetma-primary underline text-sm" target="_blank" rel="noopener noreferrer" href="${escapeHtml(data.signedUrl)}">Open document</a>` : '';
+        }));
+        return `<article class="p-5 rounded-xl border border-zetma-border bg-zetma-surface"><div class="flex flex-wrap justify-between gap-3"><div><h2 class="font-bold">${escapeHtml(req.document_type.replaceAll('_',' '))}</h2><p class="text-xs text-stone-500 mt-1">Submitted ${escapeHtml(new Date(req.created_at).toLocaleString())}</p></div><span class="text-xs uppercase text-amber-500">Pending</span></div><dl class="grid sm:grid-cols-2 gap-2 text-sm my-4"><div><dt class="text-stone-500">Account ID</dt><dd class="break-all">${escapeHtml(req.user_id)}</dd></div><div><dt class="text-stone-500">Date of birth</dt><dd>${escapeHtml(req.date_of_birth)}</dd></div><div><dt class="text-stone-500">Document number</dt><dd>${escapeHtml(req.document_number)}</dd></div></dl><div class="flex flex-wrap gap-3 mb-4">${links.join('') || '<span class="text-xs text-stone-500">No document link available</span>'}</div><div class="flex flex-wrap gap-2"><button class="px-4 py-2 rounded-lg bg-zetma-primary text-white text-sm font-semibold" onclick="reviewVerificationRequest('${escapeJsAttr(req.id)}','approved')">Approve</button><button class="px-4 py-2 rounded-lg border border-red-500/40 text-red-500 text-sm font-semibold" onclick="reviewVerificationRequest('${escapeJsAttr(req.id)}','rejected')">Reject</button></div></article>`;
+      }));
+      list.innerHTML = cards.join('');
+    }
+
+    async function reviewVerificationRequest(requestId, status) {
+      const client = getSupabaseClient();
+      if (!client || !currentSession?.user || !['approved','rejected'].includes(status)) return;
+      let reason = null;
+      if (status === 'rejected') { reason = prompt('Enter a short reason for rejection:'); if (!reason?.trim()) return; }
+      const { error } = await client.from('verification_requests').update({status,reject_reason:reason,reviewed_by:currentSession.user.id,reviewed_at:new Date().toISOString()}).eq('id',requestId).eq('status','pending');
+      if (error) { showToast('Review failed: ' + error.message); return; }
+      showToast(status === 'approved' ? 'Verification approved.' : 'Verification rejected.');
+      await renderAdminVerificationView();
     }
 
     async function handleRoute() {
@@ -5666,6 +5923,8 @@ ${proposal}`);
         await renderProfileView();
       } else if (rawHash === '#/settings') {
         renderSettingsView();
+      } else if (rawHash === '#/admin/verifications') {
+        await renderAdminVerificationView();
       } else if (['#/help', '#/safety', '#/terms', '#/privacy'].includes(rawHash)) {
         renderStaticInfoView(rawHash.slice(2));
       } else {
