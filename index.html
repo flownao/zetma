@@ -1772,7 +1772,7 @@
       if (!window.supabase || !window.supabase.createClient) return null;
       try {
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-          auth: { autoRefreshToken: true }
+          auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
         });
       } catch (_) {
         sb = null;
@@ -2507,7 +2507,11 @@
       try {
         const { error } = await client.auth.signInWithOtp({
           email,
-          options: { shouldCreateUser: authMode === 'signup' }
+          options: {
+            shouldCreateUser: authMode === 'signup',
+            // Return the email confirmation/magic link to this deployed Zetma site.
+            emailRedirectTo: window.location.origin + window.location.pathname
+          }
         });
         if (error) { showAuthError(error); return; }
         if (authMode === 'signup') {
@@ -2518,7 +2522,7 @@
         otpGroup?.classList.add('hidden');
         if (otpInput) { otpInput.required = false; otpInput.value = ''; }
         otpPendingEmail = '';
-        showAuthSuccess('Done! Check your email to continue.');
+        showAuthSuccess('Email sent! Check your inbox and open the Zetma sign-in link to continue.');
         submitBtn.textContent = 'Email sent';
       } catch (err) {
         showAuthError(err);
