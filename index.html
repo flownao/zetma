@@ -1284,6 +1284,7 @@
                 </div>
                 <div class="my-1.5 border-t border-zetma-border/70"></div>
                 <a href="#/profile" onclick="closeAvatarMenu()" class="block w-[calc(100%-1rem)] mx-2 px-2.5 py-2 rounded-xl text-left font-medium text-zetma-dark hover:bg-zetma-subtle cursor-pointer" data-i18n="menu_profile">My profile</a>
+                <a href="#/business" onclick="closeAvatarMenu()" class="block w-[calc(100%-1rem)] mx-2 px-2.5 py-2 rounded-xl text-left font-semibold text-zetma-primary hover:bg-zetma-tint/60 cursor-pointer">Business Dashboard</a>
                 <a href="#/become-provider" onclick="closeAvatarMenu()" class="block w-[calc(100%-1rem)] mx-2 px-2.5 py-2 rounded-xl text-left font-medium text-zetma-primary hover:bg-zetma-tint/60 cursor-pointer">Provider Registration</a>
                 
                 <a href="#/messages" onclick="closeAvatarMenu()" class="w-[calc(100%-1rem)] mx-2 px-2.5 py-2 rounded-xl text-left font-medium text-zetma-dark hover:bg-zetma-subtle cursor-pointer flex items-center justify-between">
@@ -1336,6 +1337,40 @@
 
   <!-- MAIN ROUTER VIEWPORT -->
   <main id="appViewport" tabindex="-1" class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 focus:outline-none"></main>
+
+  <!-- ROLE SELECTION: shown before sign-in / sign-up -->
+  <div id="authRoleChooser" role="dialog" aria-modal="true" aria-labelledby="authRoleTitle" class="fixed inset-0 z-[60] hidden bg-black/55 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-3xl rounded-3xl bg-white border border-emerald-100 shadow-2xl p-5 sm:p-8 relative">
+      <button type="button" aria-label="Close" onclick="closeAuthRoleChooser()" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200">✕</button>
+      <div class="text-center pt-2">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#063B2C] text-[#50C878] font-black text-2xl mb-3">Z</div>
+        <h2 id="authRoleTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">Welcome to Zetma</h2>
+        <p class="mt-3 text-base sm:text-lg text-stone-500">Which describes what you want to do?</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mt-8">
+        <button type="button" onclick="chooseAuthEntryRole('client')" class="group text-left rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-5 hover:border-[#50C878] hover:shadow-lg transition focus:outline-none focus:ring-2 focus:ring-[#50C878]">
+          <div class="h-44 sm:h-52 rounded-xl bg-gradient-to-br from-emerald-100 via-green-100 to-lime-100 flex items-center justify-center text-[#063B2C]">
+            <svg viewBox="0 0 120 100" class="w-28 h-28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="20" r="12"/><path d="M15 78c2-20 12-30 27-30 8 0 14 3 19 8"/><rect x="61" y="51" width="43" height="34" rx="5"/><path d="M73 51v-8h19v8M61 65h43"/></svg>
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-xl sm:text-2xl font-bold text-stone-900">I'm hiring <span class="text-[#F28C28]">→</span></div>
+            <p class="mt-2 text-sm sm:text-base text-stone-500">Find workers, hire freelancers and discover rentals</p>
+          </div>
+        </button>
+        <button type="button" onclick="chooseAuthEntryRole('provider')" class="group text-left rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-5 hover:border-[#50C878] hover:shadow-lg transition focus:outline-none focus:ring-2 focus:ring-[#50C878]">
+          <div class="h-44 sm:h-52 rounded-xl bg-gradient-to-br from-emerald-100 via-lime-100 to-green-100 flex items-center justify-center text-[#063B2C]">
+            <svg viewBox="0 0 120 100" class="w-28 h-28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="20" r="12"/><path d="M15 78c2-20 12-30 27-30 8 0 14 3 19 8"/><path d="M57 57h49l-8 31H49z"/><circle cx="79" cy="72" r="2" fill="currentColor"/></svg>
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-xl sm:text-2xl font-bold text-stone-900">I'm a provider <span class="text-[#F28C28]">→</span></div>
+            <p class="mt-2 text-sm sm:text-base text-stone-500">Offer services, find gigs and list rentals</p>
+          </div>
+        </button>
+      </div>
+      <p class="mt-6 text-center text-sm text-stone-600">Already have an account? <button type="button" onclick="closeAuthRoleChooser();switchAuthMode('signin');openAuthDrawer();" class="font-semibold text-[#087443] underline underline-offset-2">Log in</button></p>
+      <p class="mt-2 text-center text-xs text-stone-400">You can use Zetma for both hiring and providing services.</p>
+    </div>
+  </div>
 
   <!-- AUTHENTICATION DRAWER -->
   <div id="authDrawer" role="dialog" aria-modal="true" aria-labelledby="authDrawerTitle" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
@@ -2379,13 +2414,35 @@
       if (hs && !hs.contains(e.target)) document.getElementById('heroLiveResults')?.classList.add('hidden');
     });
 
+    let authEntryRole = '';
     function openAuthDrawer() {
+      showAuthDrawerDirectly();
+    }
+    function showAuthDrawerDirectly() {
       const drawer = document.getElementById('authDrawer');
       if (!drawer) return;
       if (drawer.classList.contains('hidden')) {
         drawer.classList.remove('hidden');
         trapFocus(drawer);
       }
+    }
+    function closeAuthRoleChooser() {
+      const chooser = document.getElementById('authRoleChooser');
+      if (!chooser) return;
+      chooser.classList.add('hidden');
+      chooser.classList.remove('flex');
+      releaseFocus();
+    }
+    function chooseAuthEntryRole(role) {
+      authEntryRole = role === 'provider' ? 'provider' : 'client';
+      try { sessionStorage.setItem('zetma_entry_role', authEntryRole); } catch (e) {}
+      if (isAuthenticatedRealUser()) {
+        closeAuthRoleChooser();
+        window.location.hash = authEntryRole === 'provider' ? '#/become-provider' : '#/';
+        return;
+      }
+      closeAuthRoleChooser();
+      showAuthDrawerDirectly();
     }
     function closeAuthDrawer() {
       const drawer = document.getElementById('authDrawer');
@@ -2426,11 +2483,11 @@
       if (authMode === 'signin') {
         signInTab.className = 'py-2 rounded-lg text-xs font-bold transition bg-zetma-primary text-zetma-surface cursor-pointer';
         signUpTab.className = 'py-2 rounded-lg text-xs font-bold transition text-zetma-dark cursor-pointer';
-        submitBtn.textContent = 'Send Sign-In Code';
+        submitBtn.textContent = 'Send Sign-In Link';
       } else {
         signUpTab.className = 'py-2 rounded-lg text-xs font-bold transition bg-zetma-accent text-zetma-surface cursor-pointer';
         signInTab.className = 'py-2 rounded-lg text-xs font-bold transition text-zetma-dark cursor-pointer';
-        submitBtn.textContent = 'Send Sign-Up Code';
+        submitBtn.textContent = 'Send Sign-Up Link';
       }
     }
 
@@ -2444,39 +2501,25 @@
       }
       const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
       const submitBtn = document.getElementById('authSubmitBtn');
-      const otpInput = document.getElementById('authOtpInput');
       if (!email) { showAuthError('Enter your email address first.'); return; }
-
       submitBtn.disabled = true;
       submitBtn.classList.add('opacity-60');
       try {
-        if (otpPendingEmail === email) {
-          const token = String(otpInput?.value || '').trim();
-          if (!/^\\d{6}$/.test(token)) {
-            showAuthError('Enter the 6-digit code sent to your email.');
-            return;
-          }
-          const { data, error } = await client.auth.verifyOtp({ email, token, type: 'email' });
-          if (error) { showAuthError(error); return; }
-          otpPendingEmail = '';
-          isDemoUser = false;
-          await updateSessionUI(data.session);
-          closeAuthDrawer();
-          showToast('You are signed in to Zetma.');
-          handleRoute();
-        } else {
-          const { error } = await client.auth.signInWithOtp({
-            email,
-            options: { shouldCreateUser: authMode === 'signup' }
-          });
-          if (error) { showAuthError(error); return; }
-          otpPendingEmail = email;
-          otpInput.required = true;
-          document.getElementById('authOtpGroup')?.classList.remove('hidden');
-          submitBtn.textContent = 'Verify Email Code';
-          showAuthSuccess('Verification code sent to ' + email + '. Check your inbox and enter the 6-digit code.');
-          otpInput.focus();
+        const { error } = await client.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: authMode === 'signup' }
+        });
+        if (error) { showAuthError(error); return; }
+        if (authMode === 'signup') {
+          try { localStorage.setItem('zetma_pending_welcome_email', email); } catch (_) {}
         }
+        const otpGroup = document.getElementById('authOtpGroup');
+        const otpInput = document.getElementById('authOtpInput');
+        otpGroup?.classList.add('hidden');
+        if (otpInput) { otpInput.required = false; otpInput.value = ''; }
+        otpPendingEmail = '';
+        showAuthSuccess('Done! Check your email to continue.');
+        submitBtn.textContent = 'Email sent';
       } catch (err) {
         showAuthError(err);
       } finally {
@@ -3475,6 +3518,76 @@
       const input = document.getElementById('heroSearchInput');
       filters.q = input ? input.value.trim() : '';
       window.location.hash = filters.heroMode === 'rentals' ? '#/rentals' : '#/gigs';
+    }
+
+    function renderWelcomeRolePage() {
+      if (!isAuthenticatedRealUser()) {
+        document.getElementById('appViewport').innerHTML = `<section class="max-w-xl mx-auto py-16 text-center"><h1 class="font-display font-extrabold text-3xl text-zetma-dark">Welcome to Zetma</h1><p class="text-sm text-stone-600 mt-2">Please sign in to continue.</p><button onclick="openAuthDrawer()" class="mt-5 px-5 py-3 rounded-xl bg-zetma-primary text-white font-bold">Sign in</button></section>`;
+        return;
+      }
+      document.getElementById('appViewport').innerHTML = `
+        <section class="max-w-5xl mx-auto py-8 sm:py-14 text-center space-y-7 sm:space-y-9">
+          <div class="space-y-3">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-zetma-primary text-zetma-surface font-display font-extrabold text-2xl">Z</div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-zetma-dark">Welcome to Zetma</h1>
+            <p class="text-base sm:text-lg text-stone-600">Which describes you best?</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-3xl mx-auto text-left">
+            <button type="button" onclick="chooseAuthEntryRole('client')" class="group rounded-2xl bg-zetma-surface border border-zetma-border p-4 sm:p-5 text-left hover:border-zetma-primary hover:shadow-lg transition focus:outline-none focus:ring-2 focus:ring-zetma-primary">
+              <div class="h-44 sm:h-52 rounded-xl bg-gradient-to-br from-emerald-100 via-green-100 to-lime-100 flex items-center justify-center text-zetma-primary"><svg viewBox="0 0 120 100" class="w-28 h-28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="20" r="12"/><path d="M15 78c2-20 12-30 27-30 8 0 14 3 19 8"/><rect x="61" y="51" width="43" height="34" rx="5"/><path d="M73 51v-8h19v8M61 65h43"/></svg></div>
+              <div class="mt-4 text-center"><div class="font-display font-extrabold text-lg sm:text-xl text-zetma-dark">I'm hiring <span class="text-zetma-accent">→</span></div><p class="mt-2 text-sm text-stone-600">Find workers, hire freelancers and discover rentals.</p></div>
+            </button>
+            <button type="button" onclick="chooseAuthEntryRole('provider')" class="group rounded-2xl bg-zetma-surface border border-zetma-border p-4 sm:p-5 text-left hover:border-zetma-accent hover:shadow-lg transition focus:outline-none focus:ring-2 focus:ring-zetma-accent">
+              <div class="h-44 sm:h-52 rounded-xl bg-gradient-to-br from-emerald-100 via-lime-100 to-green-100 flex items-center justify-center text-zetma-primary"><svg viewBox="0 0 120 100" class="w-28 h-28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="20" r="12"/><path d="M15 78c2-20 12-30 27-30 8 0 14 3 19 8"/><path d="M57 57h49l-8 31H49z"/><circle cx="79" cy="72" r="2" fill="currentColor"/></svg></div>
+              <div class="mt-4 text-center"><div class="font-display font-extrabold text-lg sm:text-xl text-zetma-dark">I'm a provider <span class="text-zetma-accent">→</span></div><p class="mt-2 text-sm text-stone-600">Offer freelance services, list rentals and get customers.</p></div>
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-500">You can use Zetma for both hiring and providing services.</p>
+          <button type="button" onclick="window.location.hash='#/'" class="text-sm font-semibold text-zetma-primary hover:underline">Skip for now</button>
+        </section>`;
+    }
+
+    async function renderBusinessDashboardView() {
+      if (!isAuthenticatedRealUser()) { openAuthDrawer(); return; }
+      const uid = currentSession.user.id;
+      const myListings = liveListings.filter(item => String(item.ownerId) === String(uid));
+      const gigs = myListings.filter(item => item.type === 'gig');
+      const rentals = myListings.filter(item => item.type === 'rental');
+      let bookings = [];
+      const client = getSupabaseClient();
+      if (client) {
+        try {
+          const { data, error } = await client.from('bookings').select('id,listing_id,status,agreed_price,created_at,booking_type').eq('provider_id', uid).order('created_at', { ascending: false }).limit(200);
+          if (!error && Array.isArray(data)) bookings = data;
+          else if (error) console.warn('Business dashboard could not load bookings:', error);
+        } catch (error) { console.warn('Business dashboard could not load bookings:', error); }
+      }
+      const completed = bookings.filter(b => ['completed','complete','done'].includes(String(b.status || '').toLowerCase()));
+      const pending = bookings.filter(b => ['pending','requested','confirmed','accepted','in_progress'].includes(String(b.status || '').toLowerCase()));
+      const revenue = completed.reduce((sum,b) => sum + (Number(b.agreed_price) || 0), 0);
+      const reviews = myListings.flatMap(item => getCombinedReviews(item.id));
+      const average = reviews.length ? reviews.reduce((sum,r) => sum + (Number(r.stars) || 0),0) / reviews.length : null;
+      const completion = bookings.length ? Math.round(completed.length / bookings.length * 100) : null;
+      const views = myListings.reduce((sum,item) => sum + (Number(item.view_count ?? item.views) || 0),0);
+      const card = (label,value,sub,icon) => `<article class="rounded-2xl border border-zetma-border bg-zetma-surface p-4 sm:p-5"><div class="flex items-center justify-between"><span class="text-xs font-semibold text-stone-600">${label}</span><span class="text-zetma-primary font-bold">${icon}</span></div><p class="font-display font-extrabold text-2xl sm:text-3xl text-zetma-dark mt-3">${value}</p><p class="text-[11px] text-stone-500 mt-1">${sub}</p></article>`;
+      document.getElementById('appViewport').innerHTML = `
+        <div class="max-w-6xl mx-auto py-6 sm:py-10 space-y-6 sm:space-y-7">
+          <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-widest text-zetma-accent">Zetma provider tools</p><h1 class="font-display font-extrabold text-2xl sm:text-3xl text-zetma-dark mt-1">Business Dashboard</h1><p class="text-sm text-stone-600 mt-1">Your freelance and rental performance, all in one place.</p></div><div class="flex flex-wrap gap-2"><a href="#/profile" class="px-4 py-2.5 rounded-xl border border-zetma-border bg-zetma-surface text-xs font-bold text-zetma-dark">My profile</a><button type="button" onclick="openPostModal('gig')" class="px-4 py-2.5 rounded-xl bg-zetma-primary text-white text-xs font-bold">+ Add service</button><button type="button" onclick="openPostModal('rental')" class="px-4 py-2.5 rounded-xl bg-zetma-accent text-white text-xs font-bold">+ Add rental</button></div></header>
+          ${!isRegisteredProvider() ? `<div class="rounded-2xl p-4 bg-zetma-tint border border-zetma-sage text-zetma-primary text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><span>Complete provider registration to publish your services and rentals.</span><a href="#/become-provider" class="font-bold underline">Register as a provider →</a></div>` : ''}
+          <section class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+            ${card('Orders & bookings',String(bookings.length),`${pending.length} active or awaiting action`,'▣')}
+            ${card('Completed orders',String(completed.length),completion === null ? 'Completion rate appears after bookings' : `${completion}% completion rate`,'✓')}
+            ${card('Average rating',average === null ? '—' : average.toFixed(1) + ' / 5',`${reviews.length} customer reviews`,'★')}
+            ${card('Completed booking value',revenue ? 'ETB ' + formatETB(revenue) : '—',completed.length ? 'Total agreed value of completed bookings' : 'No completed booking value yet','ETB')}
+          </section>
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 rounded-2xl border border-zetma-border bg-zetma-surface p-5 sm:p-6 space-y-5"><div class="flex items-center justify-between gap-3"><div><h2 class="font-display font-extrabold text-lg text-zetma-dark">Performance overview</h2><p class="text-xs text-stone-500">Calculated from the data currently available to Zetma.</p></div><span class="rounded-full px-3 py-1 bg-zetma-tint text-zetma-primary text-xs font-bold">${average === null || completion === null ? 'Growing' : Math.round(average/5*60 + completion*.4) + ' / 100'}</span></div><div class="grid grid-cols-3 gap-3"><div class="rounded-xl bg-zetma-canvas p-3"><p class="text-[11px] text-stone-500">Freelance services</p><p class="text-2xl font-extrabold text-zetma-dark">${gigs.length}</p></div><div class="rounded-xl bg-zetma-canvas p-3"><p class="text-[11px] text-stone-500">Rentals</p><p class="text-2xl font-extrabold text-zetma-dark">${rentals.length}</p></div><div class="rounded-xl bg-zetma-canvas p-3"><p class="text-[11px] text-stone-500">Listing views</p><p class="text-2xl font-extrabold text-zetma-dark">${views || '—'}</p></div></div><div class="space-y-3"><div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-zetma-dark">Order completion</span><span class="text-stone-500">${completion === null ? 'No data' : completion + '%'}</span></div><div class="h-2.5 rounded-full bg-zetma-subtle overflow-hidden"><div class="h-full bg-zetma-primary rounded-full" style="width:${completion || 0}%"></div></div></div><div><div class="flex justify-between text-xs mb-1"><span class="font-semibold text-zetma-dark">Customer rating</span><span class="text-stone-500">${average === null ? 'No reviews' : average.toFixed(1) + ' / 5'}</span></div><div class="h-2.5 rounded-full bg-zetma-subtle overflow-hidden"><div class="h-full bg-zetma-accent rounded-full" style="width:${average === null ? 0 : average/5*100}%"></div></div></div></div></div>
+            <div class="rounded-2xl bg-zetma-primary text-white p-5 sm:p-6 space-y-4"><div><p class="text-xs text-white/70">Your provider workspace</p><h2 class="font-display font-extrabold text-xl mt-1">Build trust. Grow steadily.</h2><p class="text-xs text-white/75 mt-2">Keep listings clear, respond to customers and deliver reliable service.</p></div><div class="space-y-2"><a href="#/profile" class="block rounded-xl bg-white/10 px-4 py-3 text-xs font-bold">Manage listings →</a><a href="#/messages" class="block rounded-xl bg-white/10 px-4 py-3 text-xs font-bold">Open messages →</a><a href="#/become-provider" class="block rounded-xl bg-white/10 px-4 py-3 text-xs font-bold">Provider registration →</a></div></div>
+          </section>
+          <section class="rounded-2xl border border-zetma-border bg-zetma-surface p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between gap-3"><h2 class="font-display font-extrabold text-lg text-zetma-dark">Recent orders & bookings</h2><a href="#/profile" class="text-xs font-bold text-zetma-primary">View profile →</a></div>${bookings.length ? `<div class="divide-y divide-zetma-border">${bookings.slice(0,6).map(b => `<div class="py-3 flex items-center justify-between gap-3"><div><p class="text-sm font-bold text-zetma-dark">${b.booking_type === 'rental' ? 'Rental booking' : 'Freelance order'}</p><p class="text-[11px] text-stone-500">${b.created_at ? new Date(b.created_at).toLocaleDateString() : 'Recent'}</p></div><div class="text-right"><p class="text-xs font-bold text-zetma-primary">${escapeHtml(String(b.status || 'Pending'))}</p><p class="text-[11px] text-stone-500">ETB ${formatETB(Number(b.agreed_price) || 0)}</p></div></div>`).join('')}</div>` : `<div class="py-8 text-center"><p class="font-bold text-sm text-zetma-dark">Your orders will appear here</p><p class="text-xs text-stone-500 mt-1">When someone books your services or rentals, activity will be listed here.</p></div>`}</section>
+          <section class="rounded-2xl border border-zetma-border bg-zetma-surface p-5 sm:p-6 space-y-4"><div class="flex items-center justify-between"><h2 class="font-display font-extrabold text-lg text-zetma-dark">Customer ratings & reviews</h2><span class="text-xs text-stone-500">${reviews.length} reviews</span></div>${reviews.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${reviews.slice(0,6).map(r => `<article class="rounded-xl bg-zetma-canvas p-4"><p class="text-amber-500">${'★'.repeat(Math.max(1,Math.min(5,Number(r.stars)||0)))}</p><p class="text-sm text-zetma-dark mt-2">${escapeHtml(r.text || 'Customer review')}</p><p class="text-[11px] text-stone-500 mt-2">${escapeHtml(r.author || 'Zetma customer')} · ${escapeHtml(r.date || '')}</p></article>`).join('')}</div>` : `<p class="text-sm text-stone-500 text-center py-5">Your ratings and customer feedback will appear here as reviews come in.</p>`}</section>
+          <p class="text-[11px] text-stone-500">No sample statistics are shown. If a metric is not available in your current listing or booking data, it is displayed as unavailable.</p>
+        </div>`;
     }
 
     function renderHomeView() {
@@ -5186,6 +5299,7 @@ ${proposal}`);
             </div>
             <div class="flex flex-wrap gap-2">
               ${registered ? `
+                <a href="#/business" class="px-4 py-2.5 rounded-xl bg-zetma-tint border border-zetma-sage text-zetma-primary font-display font-bold text-xs">Business Dashboard</a>
                 <button type="button" onclick="openPostModal('gig')" class="px-4 py-2.5 rounded-xl bg-zetma-primary text-zetma-surface font-display font-bold text-xs cursor-pointer">+ Post Gig</button>
                 <button type="button" onclick="openPostModal('rental')" class="px-4 py-2.5 rounded-xl bg-zetma-accent text-zetma-surface font-display font-bold text-xs cursor-pointer">+ Post Rental</button>
                 <a href="#/become-provider" class="px-4 py-2.5 rounded-xl bg-zetma-subtle border border-zetma-border text-zetma-dark font-display font-bold text-xs">Provider Info</a>
@@ -5863,6 +5977,19 @@ ${proposal}`);
       await renderAdminVerificationView();
     }
 
+    function routeNewSignupToWelcome(session) {
+      try {
+        const pendingEmail = localStorage.getItem('zetma_pending_welcome_email');
+        const signedInEmail = String(session?.user?.email || '').toLowerCase();
+        if (pendingEmail && signedInEmail && pendingEmail === signedInEmail) {
+          localStorage.removeItem('zetma_pending_welcome_email');
+          if (window.location.hash !== '#/welcome') window.location.hash = '#/welcome';
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     async function handleRoute() {
       const currentHash = window.location.hash || '#/';
       let rawHash = isAuthCallbackHash(currentHash) ? '#/' : currentHash;
@@ -5911,6 +6038,10 @@ ${proposal}`);
         renderRentalsBrowseView();
       } else if (rawHash.startsWith('#/rental/')) {
         await renderRentalDetailView(decodeURIComponent(rawHash.slice('#/rental/'.length)));
+      } else if (rawHash === '#/welcome') {
+        renderWelcomeRolePage();
+      } else if (rawHash === '#/business') {
+        await renderBusinessDashboardView();
       } else if (rawHash === '#/become-provider') {
         renderBecomeProviderView();
       } else if (rawHash === '#/saved') {
@@ -5941,6 +6072,7 @@ ${proposal}`);
         try {
           const { data } = await client.auth.getSession();
           await updateSessionUI(data?.session || null);
+          if (data?.session) routeNewSignupToWelcome(data.session);
           client.auth.onAuthStateChange(async (event, session) => {
             if (event === 'INITIAL_SESSION') return;
             if (event === 'PASSWORD_RECOVERY') {
@@ -5951,6 +6083,7 @@ ${proposal}`);
             }
             if (event === 'SIGNED_IN' && session?.user) {
               isDemoUser = false;
+              routeNewSignupToWelcome(session);
             }
             if (!isDemoUser) {
               await updateSessionUI(session);
