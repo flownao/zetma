@@ -3006,7 +3006,6 @@
         sellerAvatar: safeImageUrl(row.profiles?.avatar_url || row.sellerAvatar || ''),
         rating: avgRating,
         reviewCount: listingRatings.length || row.reviewCount || 0,
-        accessCode: row.access_code || row.accessCode || '',
         createdAt: row.created_at || row.createdAt || new Date().toISOString()
       };
     }
@@ -5556,7 +5555,7 @@ ${proposal}`);
       try {
         if (!requireRealUser('post or edit listings')) return;
         if (!isRegisteredProvider()) {
-          showToast('Please complete Provider Registration before posting a listing.');
+          showToast('Provider Registration is required before you can post a gig or rental. Taking you to Provider Registration now.');
           window.location.hash = '#/become-provider';
           return;
         }
@@ -5662,6 +5661,13 @@ ${proposal}`);
             <textarea id="postDesc" rows="3" required placeholder="Describe deliverables, specifications, or rental terms..." class="w-full px-3.5 py-2.5 rounded-xl bg-zetma-canvas border border-zetma-border text-sm">${escapeHtml(existing?.description || '')}</textarea>
           </div>
 
+          <div class="space-y-2">
+            <label for="postPhotoFiles" class="block text-xs font-bold text-stone-700">Photos (up to 5, max 5 MB each)</label>
+            <input id="postPhotoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple class="block w-full text-xs text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-zetma-primary file:px-3 file:py-2 file:text-white file:font-semibold" />
+            <p class="text-[11px] text-stone-500">Choose JPG, PNG or WebP photos. When editing, existing photos are kept and new ones are added.</p>
+            <p id="postPhotoStatus" class="text-xs text-zetma-primary" aria-live="polite"></p>
+          </div>
+
           ${activeType === 'rental' ? `
             <div>
               <span class="block text-xs font-bold text-stone-700 mb-1.5">Included Amenities &amp; Features</span>
@@ -5763,6 +5769,12 @@ ${proposal}`);
     async function handlePostSubmit(e, type) {
       e.preventDefault();
       if (!requireRealUser('publish or edit listings')) return;
+      if (!isRegisteredProvider()) {
+        closePostModal();
+        showToast('Provider Registration is required before you can post a gig or rental. Taking you to Provider Registration now.');
+        window.location.hash = '#/become-provider';
+        return;
+      }
       const existing = editingListingId ? liveListings.find(i => String(i.id) === String(editingListingId)) : null;
       const ownerId = currentSession.user.id;
 
@@ -5784,8 +5796,27 @@ ${proposal}`);
         : [];
 
       const sellerName = myProfile?.full_name || currentSession.user.email?.split('@')[0] || 'Registered Provider';
-      const defaultCoverUrl = type === 'rental' ? ASSET_BOLE_APT : ASSET_DESIGN_GIG;
-      const preservedPhotos = existing?.photos?.length ? existing.photos : [defaultCoverUrl];
+      const preservedPhotos = Array.isArray(existing?.photos)
+        ? existing.photos.filter(photo => typeof photo === 'string' && photo && !photo.startsWith('data:'))
+        : [];
+      const photoInput = document.getElementById('postPhotoFiles');
+      const selectedPhotos = Array.from(photoInput?.files || []);
+      const photoStatus = document.getElementById('postPhotoStatus');
+      if (preservedPhotos.length + selectedPhotos.length > 5) {
+        showToast('A listing can have up to 5 photos in total.');
+        return;
+      }
+      if (!existing && selectedPhotos.length === 0) {
+        showToast('Please choose at least one photo for your listing.');
+        photoInput?.focus();
+        return;
+      }
+      for (const file of selectedPhotos) {
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+          showToast('Each photo must be JPG, PNG or WebP and no larger than 5 MB.');
+          return;
+        }
+      }
       const listingPackages = type === 'gig' ? {
         basic: { name: 'Basic', price, days: existing?.packages?.basic?.days || 3, revisions: existing?.packages?.basic?.revisions || 2, desc: description },
         standard: { name: 'Standard', price: Math.round(price * 1.8 / 100) * 100, days: existing?.packages?.standard?.days || 6, revisions: existing?.packages?.standard?.revisions || 4, desc: existing?.packages?.standard?.desc || 'Expanded scope + priority turnaround.' },
@@ -5798,10 +5829,36 @@ ${proposal}`);
         showToast('Please sign in again before publishing.');
         return;
       }
+      const uploadedPhotos = [];
+      try {
+        for (let index = 0; index < selectedPhotos.length; index++) {
+          const file = selectedPhotos[index];
+          if (photoStatus) photoStatus.textContent = `Uploading photo ${index + 1} of ${selectedPhotos.length}…`;
+          const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+          const objectPath = `${ownerId}/${crypto.randomUUID()}.${extension}`;
+          const { error: uploadError } = await client.storage
+            .from('listing-photos')
+            .upload(objectPath, file, { contentType: file.type, cacheControl: '31536000', upsert: false });
+          if (uploadError) throw uploadError;
+          const { data: publicData } = client.storage.from('listing-photos').getPublicUrl(objectPath);
+          if (!publicData?.publicUrl) throw new Error('Could not create the photo URL.');
+          uploadedPhotos.push({ path: objectPath, url: publicData.publicUrl });
+        }
+      } catch (uploadError) {
+        console.error('Listing photo upload failed:', uploadError);
+        if (uploadedPhotos.length) {
+          await client.storage.from('listing-photos').remove(uploadedPhotos.map(photo => photo.path)).catch(() => {});
+        }
+        if (photoStatus) photoStatus.textContent = '';
+        showToast(uploadError?.message || 'Photo upload failed. Please try again.');
+        return;
+      }
+      const finalPhotos = [...preservedPhotos, ...uploadedPhotos.map(photo => photo.url)];
+      if (photoStatus) photoStatus.textContent = '';
       const payload = {
         owner_id: ownerId, title, description, price, price_unit: priceUnit, landmark,
         category, type, bedrooms, amenities,
-        photos: preservedPhotos.filter(p => typeof p === 'string' && !p.startsWith('data:')),
+        photos: finalPhotos,
         packages: listingPackages, status: 'active'
       };
       let saveResult;
@@ -5817,12 +5874,18 @@ ${proposal}`);
         }
       } catch (err) {
         console.error('Listing save failed:', err);
-        showToast('Could not save listing. Please try again.');
+        const actualMessage = typeof err?.message === 'string' && err.message.trim()
+          ? err.message.trim()
+          : 'Unknown error. Please try again.';
+        showToast(`Could not save listing: ${actualMessage}`);
         return;
       }
       if (saveResult?.error || !saveResult?.data?.id) {
         console.error('Listing save rejected:', saveResult?.error);
-        showToast(saveResult?.error?.message || 'Listing was not saved. Check your verification approval and try again.');
+        if (uploadedPhotos.length) {
+          await client.storage.from('listing-photos').remove(uploadedPhotos.map(photo => photo.path)).catch(() => {});
+        }
+        showToast(saveResult?.error?.message || 'Listing was not saved. Check your provider registration and try again.');
         return;
       }
       finalId = saveResult.data.id;
@@ -5838,14 +5901,13 @@ ${proposal}`);
         category,
         type,
         bedrooms,
-        photos: preservedPhotos,
+        photos: finalPhotos,
         packages: listingPackages,
         amenities,
         sellerName,
         sellerVerified: isIdApprovedPublisher(),
         rating: existing?.rating ?? null,
         reviewCount: existing?.reviewCount ?? 0,
-        accessCode: existing?.accessCode || '',
         createdAt: existing?.createdAt || new Date().toISOString()
       });
 
