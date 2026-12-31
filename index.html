@@ -2144,6 +2144,51 @@
       }
     };
 
+    const SEARCH_I18N = {
+      en: {
+        subcity: 'Sub-city', all_ethiopia: 'All Ethiopia', city_subcity: 'City / Sub-city',
+        rental_search: 'Search rentals', gig_search: 'Search gigs',
+        rental_categories: 'Rental type', all_rentals: 'All Rentals', apartments: 'Apartments', houses: 'Houses', rooms: 'Rooms', cars: 'Cars', cameras: 'Cameras', equipment: 'Equipment',
+        amenity_wifi: 'Wi-Fi', amenity_generator: 'Backup generator', amenity_security: '24/7 security', amenity_parking: 'Parking', amenity_furnished: 'Furnished', amenity_driver: 'Driver included', amenity_delivery: 'Delivery available', amenity_ac: 'Air conditioning', amenity_insurance: 'Insurance included', amenity_workspace: 'Workspace desk',
+        filters: 'Filters', clear_filters: 'Clear filters', search_hint_gigs: 'Search skills, jobs, or cities...', search_hint_rentals: 'Search homes, cars, cameras, or equipment...'
+      },
+      am: {
+        subcity: 'ክፍለ ከተማ', all_ethiopia: 'መላው ኢትዮጵያ', city_subcity: 'ከተማ / ክፍለ ከተማ',
+        rental_search: 'ኪራይ ይፈልጉ', gig_search: 'ስራዎችን ይፈልጉ',
+        rental_categories: 'የኪራይ አይነት', all_rentals: 'ሁሉም ኪራዮች', apartments: 'አፓርታማዎች', houses: 'ቤቶች', rooms: 'ክፍሎች', cars: 'መኪናዎች', cameras: 'ካሜራዎች', equipment: 'መሳሪያዎች',
+        amenity_wifi: 'ዋይፋይ', amenity_generator: 'ጀነሬተር', amenity_security: '24/7 ደህንነት', amenity_parking: 'ማቆሚያ', amenity_furnished: 'የተሟላ ዕቃ', amenity_driver: 'ሹፌር ተካትቷል', amenity_delivery: 'ማድረስ ይቻላል', amenity_ac: 'አየር ማቀዝቀዣ', amenity_insurance: 'ኢንሹራንስ ተካትቷል', amenity_workspace: 'የስራ ጠረጴዛ',
+        filters: 'ማጣሪያዎች', clear_filters: 'ማጣሪያዎችን አጽዳ', search_hint_gigs: 'ክህሎት፣ ስራ ወይም ከተማ ይፈልጉ...', search_hint_rentals: 'ቤት፣ መኪና፣ ካሜራ ወይም መሳሪያ ይፈልጉ...'
+      },
+      om: {
+        subcity: 'Kutaa Magaalaa', all_ethiopia: 'Itoophiyaa Guutuu', city_subcity: 'Magaalaa / Kutaa Magaalaa',
+        rental_search: 'Kireessaa barbaadi', gig_search: 'Hojii barbaadi',
+        rental_categories: 'Gosa kireessaa', all_rentals: 'Kireessaa hunda', apartments: 'Apartimantii', houses: 'Manneen', rooms: 'Kutaalee', cars: 'Konkolaattota', cameras: 'Kaameraawwan', equipment: 'Meeshaalee',
+        amenity_wifi: 'Wi-Fi', amenity_generator: 'Jenereetara', amenity_security: 'Nageenya 24/7', amenity_parking: 'Iddoo konkolaataa', amenity_furnished: 'Meeshaalee guutuu', amenity_driver: 'Konkolaachisaa dabalata', amenity_delivery: 'Geessuun ni danda’ama', amenity_ac: 'Qabbaneessaa qilleensaa', amenity_insurance: 'Inshuraansii dabalata', amenity_workspace: 'Minjaala hojii',
+        filters: 'Calaltoota', clear_filters: 'Calaltoota qulqulleessi', search_hint_gigs: 'Dandeettii, hojii ykn magaalaa barbaadi...', search_hint_rentals: 'Mana, konkolaataa, kaameraa ykn meeshaa barbaadi...'
+      },
+      ti: {
+        subcity: 'ክፍለ ከተማ', all_ethiopia: 'ኩሉ ኢትዮጵያ', city_subcity: 'ከተማ / ክፍለ ከተማ',
+        rental_search: 'ክራይ ድለዩ', gig_search: 'ስራሕቲ ድለዩ',
+        rental_categories: 'ዓይነት ክራይ', all_rentals: 'ኩሉ ክራይ', apartments: 'ኣፓርታማታት', houses: 'ገዛውቲ', rooms: 'ክፍልታት', cars: 'መካይን', cameras: 'ካሜራታት', equipment: 'መሳርሒታት',
+        amenity_wifi: 'ዋይፋይ', amenity_generator: 'ጀነሬተር', amenity_security: '24/7 ድሕነት', amenity_parking: 'መዕረፊ መኪና', amenity_furnished: 'እተማልአ ኣቕሑ', amenity_driver: 'ሾፌር ተኻቲቱ', amenity_delivery: 'ምብጻሕ ይከኣል', amenity_ac: 'መቀዝቀዚ ኣየር', amenity_insurance: 'መድሕን ተኻቲቱ', amenity_workspace: 'ጠረጴዛ ስራሕ',
+        filters: 'መጻረዪታት', clear_filters: 'መጻረዪታት ኣጽርዩ', search_hint_gigs: 'ክእለት፣ ስራሕ ወይ ከተማ ድለዩ...', search_hint_rentals: 'ገዛ፣ መኪና፣ ካሜራ ወይ መሳርሒ ድለዩ...'
+      }
+    };
+
+    const AMENITY_I18N_KEYS = {
+      'High-speed WiFi': 'amenity_wifi', 'Backup Generator': 'amenity_generator', '24/7 Security': 'amenity_security',
+      'Parking': 'amenity_parking', 'Furnished': 'amenity_furnished', 'Driver Included': 'amenity_driver',
+      'Delivery Available': 'amenity_delivery', 'Air Conditioning': 'amenity_ac', 'Insurance Included': 'amenity_insurance',
+      'Workspace Desk': 'amenity_workspace'
+    };
+    function st(key) {
+      const lang = (userSettings && userSettings.lang) ? userSettings.lang : 'en';
+      return (SEARCH_I18N[lang] && SEARCH_I18N[lang][key]) || SEARCH_I18N.en[key] || key;
+    }
+    function amenityLabel(value) {
+      return st(AMENITY_I18N_KEYS[value] || value);
+    }
+
     function t(key) {
       const lang = (userSettings && userSettings.lang) ? userSettings.lang : 'en';
       const dict = I18N[lang] || I18N.en;
@@ -3310,9 +3355,9 @@
       return `
         <div class="pt-3 border-t border-zetma-border/80 flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-1.5 shrink-0">
-            <label for="${type}SubcitySelect" class="text-[11px] font-display font-bold text-stone-600">Sub-city:</label>
+            <label for="${type}SubcitySelect" class="text-[11px] font-display font-bold text-stone-600">${escapeHtml(st('subcity'))}:</label>
             <select id="${type}SubcitySelect" onchange="filters.location=this.value; renderBrowseGridOnly('${type}')" class="px-2.5 py-1.5 rounded-xl bg-zetma-canvas border border-zetma-border text-xs font-semibold text-zetma-dark cursor-pointer">
-              ${ETHIOPIA_CITIES.map(c => `<option value="${escapeHtml(c)}" ${filters.location === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              ${ETHIOPIA_CITIES.map(c => `<option value="${escapeHtml(c)}" ${filters.location === c ? 'selected' : ''}>${escapeHtml(c === 'All Ethiopia' ? st('all_ethiopia') : c)}</option>`).join('')}
             </select>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -3883,16 +3928,12 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h1 class="font-display font-extrabold text-xl sm:text-2xl text-zetma-dark">${escapeHtml(t('gigs_title'))}</h1>
-                <p class="text-xs text-stone-600 mt-0.5">
-                  ${escapeHtml(t('gigs_showing'))} <span id="browseCountLabel" class="font-bold text-zetma-dark">${items.length}</span> ${escapeHtml(filters.gigMode === 'apply' ? t('gigs_apply_sub') : t('gigs_hire_sub'))}
-                </p>
+                <p class="text-xs text-stone-500 mt-1">${escapeHtml(filters.gigMode === 'apply' ? t('gigs_apply_sub') : t('gigs_hire_sub'))}</p>
               </div>
-              <button id="browseResetBtn" type="button" onclick="resetAllFilters('gig')" class="${hasActiveFilters ? '' : 'hidden '}self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-bold text-zetma-accent hover:bg-zetma-subtle transition cursor-pointer">
-                ${escapeHtml(t('btn_reset'))}
-              </button>
+
             </div>
 
-            <form onsubmit="event.preventDefault(); renderBrowseGridOnly('gig')" class="rounded-2xl sm:rounded-full bg-zetma-canvas border border-zetma-border p-2 sm:pl-5 sm:pr-2 shadow-sm flex flex-col sm:flex-row sm:items-center gap-2">
+            <form onsubmit="event.preventDefault(); renderBrowseGridOnly('gig')" class="rounded-2xl sm:rounded-full bg-zetma-canvas border border-zetma-border p-2 sm:pl-5 sm:pr-2 shadow-sm flex flex-col sm:flex-row sm:items-center gap-2 focus-within:border-zetma-primary focus-within:ring-2 focus-within:ring-zetma-primary/10 transition">
               <div class="flex-1 py-1 sm:pr-3">
                 <label for="gigSimpleSearchInput" class="block text-[11px] font-display font-bold text-zetma-dark">${escapeHtml(t('gigs_search_label'))}</label>
                 <input
@@ -3900,7 +3941,7 @@
                   type="search"
                   value="${escapeHtml(filters.q)}"
                   oninput="debouncedFilterSearch(this.value, 'gig')"
-                  placeholder="${escapeHtml(t('gigs_search_ph'))}"
+                  placeholder="${escapeHtml(st('search_hint_gigs'))}"
                   class="w-full bg-transparent text-xs sm:text-sm text-zetma-dark placeholder:text-stone-400 focus:outline-none"
                 />
               </div>
@@ -3944,14 +3985,10 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h1 class="font-display font-extrabold text-xl sm:text-2xl text-zetma-dark">${escapeHtml(t('rentals_title'))}</h1>
-                <p class="text-xs text-stone-600 mt-0.5">
-                  ${escapeHtml(t('gigs_showing'))} <span id="browseCountLabel" class="font-bold text-zetma-dark">${items.length}</span> ${escapeHtml(t('rentals_sub'))}
-                </p>
+                <p class="text-xs text-stone-500 mt-1">${escapeHtml(t('rentals_sub'))}</p>
               </div>
 
-              <button id="browseResetBtn" type="button" onclick="resetAllFilters('rental')" class="${hasActiveFilters ? '' : 'hidden '}self-start sm:self-auto px-3 py-1.5 rounded-xl text-xs font-bold text-zetma-accent hover:bg-zetma-subtle transition cursor-pointer">
-                ${escapeHtml(t('btn_reset'))}
-              </button>
+
             </div>
 
             <!-- 2-Segment Pill Search Bar (Where + Sub-city/City + Search CTA) -->
@@ -3963,16 +4000,16 @@
                   type="text"
                   value="${escapeHtml(filters.q)}"
                   oninput="debouncedFilterSearch(this.value, 'rental')"
-                  placeholder="${escapeHtml(t('where_ph'))}"
+                  placeholder="${escapeHtml(st('search_hint_rentals'))}"
                   class="w-full bg-transparent text-xs sm:text-sm text-zetma-dark placeholder:text-stone-400 focus:outline-none"
                 />
               </div>
 
               <div class="py-1.5 sm:py-1 sm:pl-4 flex items-center justify-between gap-3 sm:min-w-[240px]">
                 <div class="flex-1 min-w-0">
-                  <label for="rentalCitySelect" class="block text-[11px] font-display font-bold text-zetma-dark">Sub-city / City</label>
+                  <label for="rentalCitySelect" class="block text-[11px] font-display font-bold text-zetma-dark">${escapeHtml(st('city_subcity'))}</label>
                   <select id="rentalCitySelect" onchange="filters.location=this.value; renderBrowseGridOnly('rental')" class="w-full bg-transparent text-xs sm:text-sm font-semibold text-zetma-dark focus:outline-none cursor-pointer">
-                    ${ETHIOPIA_CITIES.map(c => `<option value="${escapeHtml(c)}" ${filters.location === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                    ${ETHIOPIA_CITIES.map(c => `<option value="${escapeHtml(c)}" ${filters.location === c ? 'selected' : ''}>${escapeHtml(c === 'All Ethiopia' ? st('all_ethiopia') : c)}</option>`).join('')}
                   </select>
                 </div>
 
@@ -4009,7 +4046,7 @@
                   const active = filters.amenities.includes(a);
                   return `
                     <button type="button" onclick="toggleAmenityFilter('${escapeJsAttr(a)}', 'rental')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition text-left cursor-pointer ${active ? 'bg-zetma-primary border-zetma-primary text-zetma-surface' : 'bg-zetma-canvas border-zetma-border/80 text-zetma-dark hover:border-zetma-primary'}">
-                      <span>${escapeHtml(a)}</span>
+                      <span>${escapeHtml(amenityLabel(a))}</span>
                       <span class="text-[11px] font-bold">${active ? '&#10003;' : '+'}</span>
                     </button>
                   `;
